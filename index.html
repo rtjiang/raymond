@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>One-armed bandits</title>
-<meta name="claude:search" content="A playable slot machine game with four illustrated cabinets: Meatball Night, starring three cartoon friends at a meatball dinner, and three modelled on real machines, an 1899 Liberty Bell nickel machine, a 1930s fruit machine and a 1986 dollar machine with a growing progressive jackpot. Pull the lever with free tokens, ten every half hour or a refill for a logic puzzle, nudge near misses, play a catching game and join the leaderboard. English and Indonesian. Also known as a one-armed bandit, fruit machine, pokies or casino slots.">
+<meta name="claude:search" content="A playable slot machine game with four illustrated cabinets: Meatball Night, starring three cartoon friends at a meatball dinner, and three modelled on real machines, an 1899 Liberty Bell nickel machine, a 1930s fruit machine and a 1986 dollar machine with a growing progressive jackpot. Pull the lever with free tokens, ten every half hour or a refill for a logic puzzle, nudge near misses, play a catching game, spend its points in a shop and join the leaderboard. English and Indonesian. Also known as a one-armed bandit, fruit machine, pokies or casino slots.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Bungee&family=Lilita+One&family=Chango&family=Rye&display=swap">
@@ -44,8 +44,8 @@ header h1{flex:1 1 0}
 #total i{display:block;height:8px;border-radius:4px;background:#fff3;margin-top:5px;overflow:hidden}#total i i{margin:0;background:var(--hit);width:0;transition:width .5s}
 #total.up b{animation:pop .4s}@keyframes pop{40%{transform:scale(1.12)}}
 #lang{display:flex;gap:2px;padding:6px 7px}#lang span{padding:5px 7px;border-radius:7px;opacity:.75}#lang .on{background:var(--card);color:var(--cardink);opacity:1}
-#toboard{grid-column:1/-1;justify-self:start;font-size:14px;font-weight:600;padding:5px 0;text-underline-offset:3px}
-@media(min-width:720px){#total{grid-template-columns:auto minmax(0,1fr) auto}#toboard{grid-column:auto;padding:13px 0;font-size:16px}}
+#links{grid-column:1/-1;display:flex;gap:4px 24px}#links a{font-size:14px;font-weight:600;padding:12px 0;margin:-6px 0;text-underline-offset:3px}
+@media(min-width:720px){#total{grid-template-columns:auto minmax(0,1fr) auto}#links{grid-column:auto;display:grid;gap:0}#links a{font-size:15px;padding:11px 0}}
 main{display:grid;gap:16px 40px;justify-items:center}
 #cab{position:relative;container-type:inline-size;aspect-ratio:600/720;width:min(100%,560px,max(300px,(100svh - 330px)*.833));user-select:none;-webkit-user-select:none}
 #cab>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -127,6 +127,14 @@ main{display:grid;gap:16px 40px;justify-items:center}
 @media(max-width:1120px){#tabs{order:3;width:100%}#tabs button{flex:1}}
 @media(max-width:560px){header{gap:8px}#tabs{width:100%}#tabs{display:grid;grid-template-columns:1fr 1fr}#tabs button{padding:6px 12px}#deck button{padding-inline:6px;font-size:15px}#pull{font-size:22px!important;order:-1}#pips{gap:3px}#pips i{width:15px;height:15px}#deck #toks{gap:4px 10px}#tt{font-size:14px}#stage{padding-top:12px}}
 
+html[data-shades]{--sh:inline}
+html[data-night] #stage{--bg:#141a3d;--ink:#fff;--deep:#0a0e26;--btn:#ffb52e;--btnink:#2a1210;color:#fff;background:#141a3d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='230'%3E%3Cpath d='M0 20Q75 62 150 20T300 20' stroke='%232f3868' stroke-width='3' fill='none'/%3E%3Cg stroke='%232f3868' stroke-width='3'%3E%3Cpath d='M75 41V60M225 0V26'/%3E%3C/g%3E%3Cg fill='%23742a3a'%3E%3Cellipse cx='75' cy='82' rx='25' ry='21'/%3E%3C/g%3E%3Cg fill='%237a4f2e'%3E%3Cellipse cx='225' cy='48' rx='25' ry='21'/%3E%3C/g%3E%3Cg fill='%23a5704a'%3E%3Cellipse cx='75' cy='82' rx='9' ry='18'/%3E%3Cellipse cx='225' cy='48' rx='9' ry='18'/%3E%3C/g%3E%3Cg fill='%237782c9'%3E%3Ccircle cx='30' cy='160' r='2'/%3E%3Ccircle cx='160' cy='130' r='2.500'/%3E%3Ccircle cx='255' cy='185' r='2'/%3E%3Ccircle cx='110' cy='205' r='1.500'/%3E%3C/g%3E%3C/svg%3E")}
+html[data-night] #stage :is(#tabs button:not([aria-pressed=true]),#lang,#mute,#deck button:not(#pull,.full,[aria-pressed=true])){background:#2b3263}
+html[data-night] #stage #deck [aria-pressed=true]{background:#fff;color:#141a3d}
+#shop{background:var(--deep);color:#fff}#shop button{background:var(--hit);color:#10253c;width:100%}#shop button:hover{filter:brightness(1.08)}#shop button:disabled{background:#fff2;color:#fff;opacity:.85;filter:none}#shop button[aria-pressed]{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}#shop button[aria-pressed=true]{background:#fff;color:#10253c}#shop :focus-visible{outline-color:#fff}
+#purse{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px}#purse b{font:400 clamp(28px,4vw,40px)/1 var(--show);color:var(--hit)}#how{max-width:68ch;margin:10px 0 22px}
+#items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 32px}#items>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px 16px;align-content:space-between}#items svg{width:92px;height:92px;border-radius:14px;background:#fff}#items h3{font:400 21px/1.15 var(--show);margin-bottom:4px}#items p{font-size:15px;line-height:1.4}#items button{grid-column:1/-1}
+#blist svg{width:22px;height:22px;vertical-align:-4px;margin-right:5px}
 #board{background:var(--card);color:var(--cardink)}#board button{background:color-mix(in srgb,var(--cardink) 11%,transparent)}#board button:hover{background:color-mix(in srgb,var(--cardink) 20%,transparent)}#board :focus-visible{outline:3px solid var(--cardink);outline-offset:2px}
 #board .cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px 48px;margin-top:20px;align-items:start}@media(max-width:800px){#board .cols{grid-template-columns:minmax(0,1fr)}}
 #btabs{display:flex;gap:8px;margin-bottom:12px}#btabs button{flex:1}#board #btabs [aria-pressed=true]{background:var(--cardink);color:var(--card)}
@@ -208,10 +216,12 @@ footer{margin-top:44px;font-size:15px}footer p{max-width:70ch}footer p+p{margin-
 <symbol id="s-bar3" viewBox="0 0 100 100"><use href="#b1" y="4" width="100" height="30"/><use href="#b1" y="35" width="100" height="30"/><use href="#b1" y="66" width="100" height="30"/></symbol>
 <symbol id="s-seven" viewBox="0 0 100 100"><path d="M16 10H86V30C66 48 58 68 57 92H30C32 68 42 50 58 34H30V44H16Z" fill="#7d0820" transform="translate(4 3)"/><path d="M16 10H86V30C66 48 58 68 57 92H30C32 68 42 50 58 34H30V44H16Z" fill="#ee1c3a" stroke="#ffce3a" stroke-width="4" stroke-linejoin="round"/><path d="M23 17H78" stroke="#ff93a0" stroke-width="5" stroke-linecap="round"/></symbol>
 <symbol id="s-wild" viewBox="0 0 100 100"><path d="M24 14H76L97 40 50 94 3 40Z" fill="#ff4f8b"/><path d="M24 14 3 40H30ZM50 14 30 40H70Z" fill="#ffc2d6"/><path d="M3 40H30L50 94Z" fill="#e8125c"/><path d="M70 40H97L50 94Z" fill="#a60540"/><path d="M76 14 97 40H70Z" fill="#ff7eab"/><rect x="6" y="39" width="88" height="27" rx="5" fill="#fff"/><text x="50" y="61" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="23" fill="#c00a4b">WILD</text></symbol>
-<symbol id="s-red" viewBox="0 0 100 100"><path d="M5 100C7 86 24 82 40 79Q50 90 60 79C76 82 93 86 95 100Z" fill="#d8202c"/><path d="M70 82C82 85 93 88 95 100H74Z" fill="#a91320"/><path d="M24 83Q32 90 34 100" stroke="#1c1c20" stroke-width="4" fill="none"/><path d="M41 70H59V84Q50 92 41 84Z" fill="#d6976a"/><circle cx="27" cy="53" r="6.500" fill="#e0a478"/><circle cx="73" cy="53" r="6.500" fill="#d6976a"/><path d="M28 40C27 64 33 81 50 82 67 81 73 64 72 40Q50 22 28 40Z" fill="#f3c199"/><path d="M72 40C73 64 67 81 50 82 62 76 66 62 65 38Z" fill="#e0a478"/><g fill="#23191a"><ellipse cx="40" cy="54" rx="3.300" ry="3.800"/><ellipse cx="60" cy="54" rx="3.300" ry="3.800"/></g><g fill="#fff"><circle cx="41.200" cy="52.600" r="1.200"/><circle cx="61.200" cy="52.600" r="1.200"/></g><path d="M34 49 44 49M56 49 66 48" stroke="#23191a" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M50 57Q53 62 49 63" stroke="#c07f55" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M43 71Q51 73 58 69" stroke="#9c4a3c" stroke-width="2.600" stroke-linecap="round" fill="none"/><path d="M27 52C26 44 26 38 28 34H72C74 38 74 44 73 52L70 44 65 48 60 43 54 48 48 43 42 48 36 43 31 47Z" fill="#1d1718"/><path d="M24 35C22 13 37 5 51 5 67 5 78 14 77 33Z" fill="#fbf7ec"/><path d="M62 7C73 11 78 20 77 33H66C68 22 67 13 62 7Z" fill="#ddd3bd"/><path d="M36 23 38 15M43 21 45 13M50 21 51 13M57 21 57 13" stroke="#d8202c" stroke-width="4" stroke-linecap="round"/><path d="M16 36C28 26 76 23 95 31 99 36 95 41 88 40 66 34 38 35 22 42 15 42 13 39 16 36Z" fill="#fbf7ec"/><path d="M15 39C34 31 72 29 97 36 96 40 92 41 88 40 66 34 38 35 22 42 17 42 15 41 15 39Z" fill="#cbbfa5"/></symbol>
-<symbol id="s-cap" viewBox="0 0 100 100"><path d="M5 100C7 86 24 82 40 79Q50 90 60 79C76 82 93 86 95 100Z" fill="#f3c199"/><path d="M20 100C22 92 24 88 27 83L40 79Q50 90 60 79L73 83C76 88 78 92 80 100Z" fill="#1c1d22"/><path d="M47 97 54 91V94L47 100ZM54 99V96L50 100Z" fill="#fff"/><path d="M41 70H59V84Q50 92 41 84Z" fill="#d6976a"/><circle cx="27" cy="53" r="6.500" fill="#e0a478"/><circle cx="73" cy="53" r="6.500" fill="#d6976a"/><path d="M28 40C27 64 33 81 50 82 67 81 73 64 72 40Q50 22 28 40Z" fill="#f3c199"/><path d="M72 40C73 64 67 81 50 82 62 76 66 62 65 38Z" fill="#e0a478"/><g fill="#23191a"><ellipse cx="40" cy="54" rx="3.300" ry="3.800"/><ellipse cx="60" cy="54" rx="3.300" ry="3.800"/></g><g fill="#fff"><circle cx="41.200" cy="52.600" r="1.200"/><circle cx="61.200" cy="52.600" r="1.200"/></g><path d="M34 47Q39 44 44 47M56 47Q61 44 66 47" stroke="#23191a" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M50 57Q53 62 49 63" stroke="#c07f55" stroke-width="2" stroke-linecap="round" fill="none"/><ellipse cx="50" cy="71" rx="4.500" ry="4" fill="#d9626a"/><path d="M46 71Q50 69 54 71" stroke="#8f3038" stroke-width="1.500" fill="none"/><path d="M41 68Q39 71 41 74M59 68Q61 71 59 74" stroke="#c07f55" stroke-width="1.800" stroke-linecap="round" fill="none"/><path d="M27 50Q26 40 29 34H71Q74 40 73 50L69 41H31Z" fill="#1d1718"/><path d="M26 36C24 16 37 9 51 8 66 8 76 17 75 34Z" fill="#f6d65a"/><path d="M61 9C72 13 76 21 75 34H67C68 25 67 15 61 9Z" fill="#d9b034"/><path d="M51 8Q46 17 47 29M51 8Q63 14 67 29" fill="none" stroke="#d9b034" stroke-width="1.500"/><circle cx="51" cy="8" r="2.500" fill="#d9b034"/><path d="M39 23 44 20" stroke="#a9822a" stroke-width="2.500" stroke-linecap="round"/><path d="M12 41C20 29 58 25 76 32 78 35 76 37 72 36 54 32 36 34 22 43 15 46 10 45 12 41Z" fill="#e6c044"/></symbol>
-<symbol id="s-tee" viewBox="0 0 100 100"><path d="M5 100C7 86 24 82 40 79Q50 90 60 79C76 82 93 86 95 100Z" fill="#24262c"/><path d="M70 82C82 85 93 88 95 100H74Z" fill="#121318"/><path d="M41 70H59V84Q50 92 41 84Z" fill="#d6976a"/><circle cx="27" cy="53" r="6.500" fill="#e0a478"/><circle cx="73" cy="53" r="6.500" fill="#d6976a"/><path d="M28 40C27 64 33 81 50 82 67 81 73 64 72 40Q50 22 28 40Z" fill="#f3c199"/><path d="M72 40C73 64 67 81 50 82 62 76 66 62 65 38Z" fill="#e0a478"/><g fill="#23191a"><ellipse cx="40" cy="54" rx="3.300" ry="3.800"/><ellipse cx="60" cy="54" rx="3.300" ry="3.800"/></g><g fill="#fff"><circle cx="41.200" cy="52.600" r="1.200"/><circle cx="61.200" cy="52.600" r="1.200"/></g><path d="M33 47Q39 43 45 47M55 47Q61 43 67 47" stroke="#23191a" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M50 57Q53 62 49 63" stroke="#c07f55" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M40 68Q50 79 61 67Q50 71 40 68Z" fill="#fff" stroke="#9c4a3c" stroke-width="2" stroke-linejoin="round"/><path d="M27 54C24 42 22 34 25 26L19 25 27 19 23 13 32 14 32 6 40 10 45 3 50 9 57 3 60 10 68 6 68 14 77 13 73 19 81 24 75 27C78 35 76 44 73 54L71 42 65 35 60 40 55 34 49 39 44 34 38 39 34 35 29 42Z" fill="#1d1718"/><path d="M32 20 38 15M44 16 48 11M56 14 61 13" stroke="#5a4c4d" stroke-width="2.500" stroke-linecap="round"/></symbol>
+<symbol id="s-red" viewBox="0 0 100 100"><path d="M5 100C7 86 24 82 40 79Q50 90 60 79C76 82 93 86 95 100Z" fill="#d8202c"/><path d="M70 82C82 85 93 88 95 100H74Z" fill="#a91320"/><path d="M24 83Q32 90 34 100" stroke="#1c1c20" stroke-width="4" fill="none"/><path d="M41 70H59V84Q50 92 41 84Z" fill="#d6976a"/><circle cx="27" cy="53" r="6.500" fill="#e0a478"/><circle cx="73" cy="53" r="6.500" fill="#d6976a"/><path d="M28 40C27 64 33 81 50 82 67 81 73 64 72 40Q50 22 28 40Z" fill="#f3c199"/><path d="M72 40C73 64 67 81 50 82 62 76 66 62 65 38Z" fill="#e0a478"/><g fill="#23191a"><ellipse cx="40" cy="54" rx="3.300" ry="3.800"/><ellipse cx="60" cy="54" rx="3.300" ry="3.800"/></g><g fill="#fff"><circle cx="41.200" cy="52.600" r="1.200"/><circle cx="61.200" cy="52.600" r="1.200"/></g><path d="M34 49 44 49M56 49 66 48" stroke="#23191a" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M50 57Q53 62 49 63" stroke="#c07f55" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M43 71Q51 73 58 69" stroke="#9c4a3c" stroke-width="2.600" stroke-linecap="round" fill="none"/><path d="M27 52C26 44 26 38 28 34H72C74 38 74 44 73 52L70 44 65 48 60 43 54 48 48 43 42 48 36 43 31 47Z" fill="#1d1718"/><path d="M24 35C22 13 37 5 51 5 67 5 78 14 77 33Z" fill="#fbf7ec"/><path d="M62 7C73 11 78 20 77 33H66C68 22 67 13 62 7Z" fill="#ddd3bd"/><path d="M36 23 38 15M43 21 45 13M50 21 51 13M57 21 57 13" stroke="#d8202c" stroke-width="4" stroke-linecap="round"/><path d="M16 36C28 26 76 23 95 31 99 36 95 41 88 40 66 34 38 35 22 42 15 42 13 39 16 36Z" fill="#fbf7ec"/><path d="M15 39C34 31 72 29 97 36 96 40 92 41 88 40 66 34 38 35 22 42 17 42 15 41 15 39Z" fill="#cbbfa5"/><g style="display:var(--sh,none)"><use href="#shades" width="100" height="100"/></g></symbol>
+<symbol id="s-cap" viewBox="0 0 100 100"><path d="M5 100C7 86 24 82 40 79Q50 90 60 79C76 82 93 86 95 100Z" fill="#f3c199"/><path d="M20 100C22 92 24 88 27 83L40 79Q50 90 60 79L73 83C76 88 78 92 80 100Z" fill="#1c1d22"/><path d="M47 97 54 91V94L47 100ZM54 99V96L50 100Z" fill="#fff"/><path d="M41 70H59V84Q50 92 41 84Z" fill="#d6976a"/><circle cx="27" cy="53" r="6.500" fill="#e0a478"/><circle cx="73" cy="53" r="6.500" fill="#d6976a"/><path d="M28 40C27 64 33 81 50 82 67 81 73 64 72 40Q50 22 28 40Z" fill="#f3c199"/><path d="M72 40C73 64 67 81 50 82 62 76 66 62 65 38Z" fill="#e0a478"/><g fill="#23191a"><ellipse cx="40" cy="54" rx="3.300" ry="3.800"/><ellipse cx="60" cy="54" rx="3.300" ry="3.800"/></g><g fill="#fff"><circle cx="41.200" cy="52.600" r="1.200"/><circle cx="61.200" cy="52.600" r="1.200"/></g><path d="M34 47Q39 44 44 47M56 47Q61 44 66 47" stroke="#23191a" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M50 57Q53 62 49 63" stroke="#c07f55" stroke-width="2" stroke-linecap="round" fill="none"/><ellipse cx="50" cy="71" rx="4.500" ry="4" fill="#d9626a"/><path d="M46 71Q50 69 54 71" stroke="#8f3038" stroke-width="1.500" fill="none"/><path d="M41 68Q39 71 41 74M59 68Q61 71 59 74" stroke="#c07f55" stroke-width="1.800" stroke-linecap="round" fill="none"/><path d="M27 50Q26 40 29 34H71Q74 40 73 50L69 41H31Z" fill="#1d1718"/><path d="M26 36C24 16 37 9 51 8 66 8 76 17 75 34Z" fill="#f6d65a"/><path d="M61 9C72 13 76 21 75 34H67C68 25 67 15 61 9Z" fill="#d9b034"/><path d="M51 8Q46 17 47 29M51 8Q63 14 67 29" fill="none" stroke="#d9b034" stroke-width="1.500"/><circle cx="51" cy="8" r="2.500" fill="#d9b034"/><path d="M39 23 44 20" stroke="#a9822a" stroke-width="2.500" stroke-linecap="round"/><path d="M12 41C20 29 58 25 76 32 78 35 76 37 72 36 54 32 36 34 22 43 15 46 10 45 12 41Z" fill="#e6c044"/><g style="display:var(--sh,none)"><use href="#shades" width="100" height="100"/></g></symbol>
+<symbol id="s-tee" viewBox="0 0 100 100"><path d="M5 100C7 86 24 82 40 79Q50 90 60 79C76 82 93 86 95 100Z" fill="#24262c"/><path d="M70 82C82 85 93 88 95 100H74Z" fill="#121318"/><path d="M41 70H59V84Q50 92 41 84Z" fill="#d6976a"/><circle cx="27" cy="53" r="6.500" fill="#e0a478"/><circle cx="73" cy="53" r="6.500" fill="#d6976a"/><path d="M28 40C27 64 33 81 50 82 67 81 73 64 72 40Q50 22 28 40Z" fill="#f3c199"/><path d="M72 40C73 64 67 81 50 82 62 76 66 62 65 38Z" fill="#e0a478"/><g fill="#23191a"><ellipse cx="40" cy="54" rx="3.300" ry="3.800"/><ellipse cx="60" cy="54" rx="3.300" ry="3.800"/></g><g fill="#fff"><circle cx="41.200" cy="52.600" r="1.200"/><circle cx="61.200" cy="52.600" r="1.200"/></g><path d="M33 47Q39 43 45 47M55 47Q61 43 67 47" stroke="#23191a" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M50 57Q53 62 49 63" stroke="#c07f55" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M40 68Q50 79 61 67Q50 71 40 68Z" fill="#fff" stroke="#9c4a3c" stroke-width="2" stroke-linejoin="round"/><path d="M27 54C24 42 22 34 25 26L19 25 27 19 23 13 32 14 32 6 40 10 45 3 50 9 57 3 60 10 68 6 68 14 77 13 73 19 81 24 75 27C78 35 76 44 73 54L71 42 65 35 60 40 55 34 49 39 44 34 38 39 34 35 29 42Z" fill="#1d1718"/><path d="M32 20 38 15M44 16 48 11M56 14 61 13" stroke="#5a4c4d" stroke-width="2.500" stroke-linecap="round"/><g style="display:var(--sh,none)"><use href="#shades" width="100" height="100"/></g></symbol>
 <symbol id="plate" viewBox="0 0 100 100"><ellipse cx="50" cy="72" rx="47" ry="20" fill="#b9c3c9"/><ellipse cx="50" cy="69" rx="47" ry="20" fill="#fff" stroke="#c9d2d7" stroke-width="1.500"/><path d="M16 68Q22 54 50 55 80 54 84 68 78 82 50 82 24 82 16 68Z" fill="#c98a45"/><circle cx="36" cy="51" r="11" fill="url(#rmb)"/><path d="M30 47Q33 43 38 44" stroke="#e8b27a" stroke-width="2.500" stroke-linecap="round" fill="none"/><circle cx="56" cy="49" r="11" fill="url(#rmb)"/><path d="M50 45Q53 41 58 42" stroke="#e8b27a" stroke-width="2.500" stroke-linecap="round" fill="none"/><circle cx="28" cy="65" r="11" fill="url(#rmb)"/><path d="M22 61Q25 57 30 58" stroke="#e8b27a" stroke-width="2.500" stroke-linecap="round" fill="none"/><circle cx="48" cy="65" r="12" fill="url(#rmb)"/><path d="M42 61Q45 57 50 58" stroke="#e8b27a" stroke-width="2.500" stroke-linecap="round" fill="none"/><circle cx="69" cy="63" r="11" fill="url(#rmb)"/><path d="M63 59Q66 55 71 56" stroke="#e8b27a" stroke-width="2.500" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="shades" viewBox="0 0 100 100"><path d="M27 50H73" stroke="#14161c" stroke-width="3"/><path d="M30 48H48Q49 62 39 62 30 62 30 48ZM52 48H70Q70 62 61 62 51 62 52 48Z" fill="#14161c"/><path d="M33 51H38L34 57ZM55 51H60L56 57Z" fill="#8fd3ff"/></symbol>
+<symbol id="s-crown" viewBox="0 0 100 100"><path d="M12 28 32 50 50 18 68 50 88 28 80 80H20Z" fill="#ffc21f" stroke="#7a4b00" stroke-width="6" stroke-linejoin="round"/><circle cx="50" cy="65" r="6" fill="#d8202c"/></symbol>
 <symbol id="s-meat" viewBox="0 0 100 100"><path d="M62 52V12" stroke="#c99a5b" stroke-width="3"/><rect x="62" y="10" width="28" height="19" rx="1.1" fill="#0a5fae" stroke="#fff" stroke-width="3"/><path d="M72.1 10V29M62 19.5H90" stroke="#ffd21f" stroke-width="3.8"/><use href="#plate" width="100" height="100"/></symbol>
 <symbol id="s-ball" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="url(#rmb)"/><path d="M26 38Q34 22 52 22" stroke="#e8b27a" stroke-width="8" stroke-linecap="round" fill="none"/></symbol>
 <symbol id="s-flag" viewBox="0 0 100 100"><path d="M17 95V8" stroke="#a87436" stroke-width="6" stroke-linecap="round"/><rect x="17" y="14" width="72" height="46" rx="2.9" fill="#0a5fae" stroke="#fff" stroke-width="3"/><path d="M42.9 14V60M17 37.0H89" stroke="#ffd21f" stroke-width="9.2"/><path d="M17 14H89V22H17Z" fill="#fff3"/></symbol>
@@ -230,7 +240,7 @@ footer{margin-top:44px;font-size:15px}footer p{max-width:70ch}footer p+p{margin-
 <button id="lang"><span>EN</span><span>ID</span></button>
 <button id="mute" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path class="son" d="M15.5 8.5q3 3.500 0 7M18.500 6q5 6 0 12"/><path class="soff" d="M16 9l6 6M22 9l-6 6"/></svg></button>
 </header>
-<div id="total"><p><span data-t="tw">Total winnings</span><b id="tv"></b></p><div><p><strong id="rank"></strong> <span id="goal"></span></p><i><i id="bar"></i></i></div><a id="toboard" href="#board"></a></div>
+<div id="total"><p><span data-t="tw">Total winnings</span><b id="tv"></b></p><div><p><strong id="rank"></strong> <span id="goal"></span></p><i><i id="bar"></i></i></div><div id="links"><a id="toshop" href="#shop"></a><a id="toboard" href="#board"></a></div></div>
 <main>
 <div id="cab">
 <svg id="art" viewBox="0 0 600 720" aria-hidden="true"></svg>
@@ -261,6 +271,12 @@ footer{margin-top:44px;font-size:15px}footer p{max-width:70ch}footer p+p{margin-
 </div>
 </main>
 <p id="live" class="sr" aria-live="polite"></p>
+</div></section>
+
+<section id="shop" class="band"><div class="in">
+<div id="purse"><h2 data-t="sh">Shop</h2><p><b id="pts"></b> <span data-t="spts">points to spend</span></p></div>
+<p id="how" data-t="show">Points come from the dinner rush, the 20-second catching game. Every pull charges it and a win charges it double. Spending points never lowers your total winnings or your best scores.</p>
+<div id="items"></div>
 </div></section>
 
 <section id="board" class="band"><div class="in">
@@ -354,7 +370,8 @@ const RESET=1000000,FULL=10,EVERY=30*60e3; // ten free tokens, back again half a
 
 /* ---------- State ---------- */
 // tok: tokens left. due: when the free refill lands (ms), or 0 while the set is full.
-const S={v:3,m:'mt',cash:0,tok:FULL,due:0,bet:1,lang:/^(id|in|ms)\b/i.test(navigator.language)?'id':'en',nick:'',dev:'',jp:RESET+123456,mute:false,st:{},fun:0,ord:[],heat:0,top:{}};
+const S={v:3,m:'mt',cash:0,tok:FULL,due:0,bet:1,lang:/^(id|in|ms)\b/i.test(navigator.language)?'id':'en',nick:'',dev:'',jp:RESET+123456,mute:false,st:{},fun:0,ord:[],heat:0,top:{},spent:0,own:{},charm:0};
+// own: shop items, 1 while switched on. spent: rush points spent. charm: pulls left on the lucky charm.
 // fun: cents won in the dinner rush. ord: open orders. heat: pulls banked toward a rush. top: best rush per friend.
 const stat=()=>S.st[S.m]??={n:0,in:0,out:0,best:0};
 let frozen=0; // jackpot being paid: hold the meter until it is
@@ -440,7 +457,7 @@ ${frame('url(#chrome)','#14080c')}
 ${tray('url(#chrome)','#5d6a73')}`};
 function drawArm(t){ // t in radians: 0 upright, about 2.1 fully down. The knob grows as it swings toward you.
   const y=410-200*Math.cos(t),x=546+10*Math.sin(t),r=23+9*Math.max(0,Math.sin(t)),knob=S.m==='mt'?'url(#rmb)':S.m==='lb'?'url(#brass)':S.m==='fr'?'#1c1c20':'url(#rch)';
-  const box=`<path d="M494 376H528Q548 376 548 396V436Q548 456 528 456H494Z" fill="url(#${{lb:'brass',mt:'birch'}[S.m]??'chrome'})"/>`,arm=`<path d="M546 ${410}L${x} ${y}" stroke="#4c575f" stroke-width="17" stroke-linecap="round"/><path d="M543 ${410}L${x-3} ${y}" stroke="#e6edf0" stroke-width="6" stroke-linecap="round"/><circle cx="546" cy="410" r="17" fill="#5d6a73"/><circle cx="543" cy="407" r="8" fill="#dfe7ea"/><circle cx="${x}" cy="${y}" r="${r}" fill="${knob}"/><ellipse cx="${x-r*.35}" cy="${y-r*.4}" rx="${r*.28}" ry="${r*.2}" fill="#fff" opacity=".75"/>`;
+  const box=`<path d="M494 376H528Q548 376 548 396V436Q548 456 528 456H494Z" fill="url(#${{lb:'brass',mt:'birch'}[S.m]??'chrome'})"/>`,arm=`<path d="M546 ${410}L${x} ${y}" stroke="#4c575f" stroke-width="17" stroke-linecap="round"/><path d="M543 ${410}L${x-3} ${y}" stroke="#e6edf0" stroke-width="6" stroke-linecap="round"/><circle cx="546" cy="410" r="17" fill="#5d6a73"/><circle cx="543" cy="407" r="8" fill="#dfe7ea"/>`+(S.own.lever?`<use href="#s-ball" x="${x-r*1.5}" y="${y-r*1.5}" width="${r*3}" height="${r*3}"/>`:`<circle cx="${x}" cy="${y}" r="${r}" fill="${knob}"/><ellipse cx="${x-r*.35}" cy="${y-r*.4}" rx="${r*.28}" ry="${r*.2}" fill="#fff" opacity=".75"/>`);
   $('arm').innerHTML=box+arm}
 
 /* ---------- Sound, all synthesised ---------- */
@@ -500,6 +517,7 @@ async function spin(){
   const rigged=rig,manual=!auto;setRig(false);
   const fixed=rigged&&(g().fix?.()??Array(3).fill(g().jack)),stops=g().strips.map((s,i)=>fixed?s.findIndex(x=>x[0]===fixed[i]):draw(s)),syms=stops.map((s,i)=>g().strips[i][s][0]);
   if(S.m==='wd'&&!rigged)S.jp+=cost*.03;
+  const lucky=!rigged&&manual&&S.charm>0;if(lucky)S.charm--;
   const[x,key,wilds]=g().pay(syms),won=x?prize(x,key):0,jack=key===g().jack;
   // Settle the books now, so closing the page mid-spin loses nothing. The meters catch up later.
   S.tok-=used;if(S.tok<FULL)S.due||=Date.now()+EVERY;if(!rigged)S.heat=Math.min(HEAT,S.heat+(won?2:1));if(!rigged)S.cash+=won;if(!rigged&&jack&&S.m==='wd'&&S.bet===3)S.jp=RESET;
@@ -514,7 +532,7 @@ async function spin(){
   if(won)await award(won,key,wilds,rigged);
   else{
     const n=rigged||!manual?null:best(stops);
-    if(n&&Math.random()<NUDGE){offer={stops};say(T('Nudge! There is a win in there','Geser! Ada hadiah di situ'),true);talk('nudge');snd.bell()}
+    if(n&&(lucky||Math.random()<NUDGE)){offer={stops};say(T('Nudge! There is a win in there','Geser! Ada hadiah di situ'),true);talk('nudge');snd.bell()}
     else{say(near?tr(g().near)??T('So close','Nyaris!'):T('No win. Pull again','Belum menang. Tarik lagi'),true);if(near||Math.random()<.4)talk(near?'near':'lose')}}
   $('cab').classList.toggle('won',!!won);settle();
   if(!rigged)event({pull:1,won,syms,m:S.m});
@@ -532,7 +550,7 @@ async function award(won,key,wilds,rigged){
   if(!rigged)ranked(base,base+won)}
 const lift=()=>{$('total').className='';void $('total').offsetWidth;$('total').className='up'};
 function ranked(a,b){const now=rankOf(b);if(now>rankOf(a))toast(T('New rank: ','Peringkat baru: ')+tr(RANKS[now][1]))}
-function settle(){shown=S.cash;frozen=0;meters();tally();odds();busy=false;lock();save();queue()}
+function settle(){shown=S.cash;frozen=0;meters();tally();odds();busy=false;lock();save();shop();queue()}
 function jackpot(won,rigged){setAuto(false);$('bign').textContent=cash(won);$('bigt').textContent=(rigged?T('This was a free demo, so it isn\'t added to your total. ','Ini cuma demo gratis, jadi tidak ditambahkan ke total kamu. '):T('Total winnings: ','Total kemenangan: ')+cash(S.cash)+'. ')+(S.m==='wd'&&S.bet<3?T('Nice, but a 3-token bet would have won the progressive.','Mantap, tapi taruhan 3 token akan memenangkan jackpot progresif.'):tr(g().big));$('big').hidden=false;$('bigb').focus()}
 
 /* ---------- Nudges: move one reel one stop to rescue a losing pull ---------- */
@@ -588,12 +606,12 @@ const HEAT=10,WHO={red:['White cap','Topi putih'],cap:['Yellow cap','Topi kuning
 let R=null;
 function heat(){const f=S.heat>=HEAT;$('rushb').className=f?'full':'';$('rushb').disabled=!f||busy;$('rushl').textContent=f?T('Dinner rush! Play now','Rebutan Bakso! Main sekarang'):T(`Dinner rush ${S.heat} of ${HEAT}`,`Rebutan Bakso ${S.heat} dari ${HEAT}`);$('rushf').style.width=S.heat/HEAT*100+'%'}
 function openRush(){if(busy||S.heat<HEAT)return;setAuto(false);endOffer();audio();$('field').textContent='';$('rs').textContent=0;$('rc').textContent='×1';$('rt').textContent=20;
-  $('rmenu').innerHTML=`<h2 id="rh">${T('Dinner rush','Rebutan Bakso')}</h2><p>${T('Slide to catch the food and dodge the lemons. Every four catches in a row raise your multiplier.','Geser untuk menangkap makanan dan hindari lemon. Tiap empat tangkapan beruntun menaikkan pengali.')}</p><div class="key">${Object.entries(FOOD).map(([k,v])=>`<span>${use(k)}${v[0]>0?'+':'−'}${Math.abs(v[0])}</span>`).join('')}</div><p>${T('Points pay 10¢ each. Score 40 for 2 tokens, 80 for 4.','Tiap poin bernilai 10¢. Raih 40 untuk 2 token, 80 untuk 4.')}</p><div class="who">${PALS.map(k=>`<button data-who="${k}">${use(k)}${tr(WHO[k])}<small>${T('Best','Terbaik')} ${S.top[k]??0}</small></button>`).join('')}</div>`;
+  $('rmenu').innerHTML=`<h2 id="rh">${T('Dinner rush','Rebutan Bakso')}</h2><p>${T('Slide to catch the food and dodge the lemons. Every four catches in a row raise your multiplier.','Geser untuk menangkap makanan dan hindari lemon. Tiap empat tangkapan beruntun menaikkan pengali.')}</p><div class="key">${Object.entries(FOOD).map(([k,v])=>`<span>${use(k)}${v[0]>0?'+':'−'}${Math.abs(v[0])}</span>`).join('')}</div><p>${T('Points pay 10¢ each and can be spent in the shop. Score 40 for 2 tokens, 80 for 4.','Tiap poin bernilai 10¢ dan bisa dibelanjakan di toko. Raih 40 untuk 2 token, 80 untuk 4.')}</p><div class="who">${PALS.map(k=>`<button data-who="${k}">${use(k)}${tr(WHO[k])}<small>${T('Best','Terbaik')} ${S.top[k]??0}</small></button>`).join('')}</div>`;
   $('rmenu').hidden=false;$('rush').hidden=false;$('rmenu').querySelector('button').focus()}
 function play(who){
   const f=$('field'),W=f.clientWidth,H=f.clientHeight,me=document.createElement('div'),size=Math.min(60,W*.15);
   S.heat=0;save();heat();$('rmenu').hidden=true;me.className='me';
-  me.innerHTML=`<svg viewBox="0 0 104 140"><path d="M12 134Q-6 78 18 20M92 134Q110 78 86 20" stroke="#e0a478" stroke-width="10" stroke-linecap="round" fill="none"/><svg x="2" y="38" width="100" height="100" viewBox="0 0 100 100"><use href="#s-${who}"/></svg><ellipse cx="52" cy="19" rx="50" ry="10" fill="#b9c3c9"/><ellipse cx="52" cy="16" rx="50" ry="10" fill="#fff"/><ellipse cx="52" cy="16" rx="34" ry="6" fill="#e4eaed"/></svg>`;f.append(me);
+  me.innerHTML=`<svg viewBox="0 0 104 140"><path d="M12 134Q-6 78 18 20M92 134Q110 78 86 20" stroke="#e0a478" stroke-width="10" stroke-linecap="round" fill="none"/><svg x="2" y="38" width="100" height="100" viewBox="0 0 100 100"><use href="#s-${who}"/></svg>${dish(52,16)}</svg>`;f.append(me);
   R={who,W,H,me,size,x:W/2,to:W/2,dir:0,t:20,next:.3,last:W/2,score:0,run:0,items:[],then:performance.now(),plate:H-128};requestAnimationFrame(tick)}
 const mult=()=>Math.min(4,1+Math.floor(R.run/4));
 function pop(t,x,y){const e=document.createElement('span');e.className='pt';e.textContent=t;$('field').append(e);e.animate([{transform:`translate(${x-14}px,${y-30}px)`,opacity:1},{transform:`translate(${x-14}px,${y-90}px)`,opacity:0}],{duration:650}).onfinish=()=>e.remove()}
@@ -618,15 +636,37 @@ function tick(now){
 function endRush(){
   const{score,who}=R,won=score*10,tk=score>=80?4:score>=40?2:0,old=S.top[who]??0,a=S.cash;R=null;$('field').textContent='';
   S.fun+=won;S.cash+=won;S.top[who]=Math.max(old,score);give(tk);shown=S.cash;save();
-  $('rmenu').innerHTML=`<h2 id="rh">${score} ${T('points','poin')}</h2><p>${score>old?T('A new best for ','Rekor baru untuk ')+tr(WHO[who])+'. ':''}${T(`That is ${cash(won)} for your total${tk?` and ${tk} tokens to play with`:'. Score 40 next time for tokens'}.`,`${cash(won)} masuk ke totalmu${tk?`, plus ${tk} token`:'. Raih 40 poin untuk dapat token'}.`)}</p><div class="who">${PALS.map(k=>`<span>${use(k)}${tr(WHO[k])}<small>${T('Best','Terbaik')} ${S.top[k]??0}</small></span>`).join('')}</div><button id="rdone">${T('Back to the machine','Kembali ke mesin')}</button>`;
+  $('rmenu').innerHTML=`<h2 id="rh">${score} ${T('points','poin')}</h2><p>${score>old?T('A new best for ','Rekor baru untuk ')+tr(WHO[who])+'. ':''}${T(`That is ${cash(won)} for your total${tk?` and ${tk} tokens to play with`:'. Score 40 next time for tokens'}.`,`${cash(won)} masuk ke totalmu${tk?`, plus ${tk} token`:'. Raih 40 poin untuk dapat token'}.`)}</p><div class="who">${PALS.map(k=>`<span>${use(k)}${tr(WHO[k])}<small>${T('Best','Terbaik')} ${S.top[k]??0}</small></span>`).join('')}</div><button data-shop="1" class="alt">${T(`Spend points (${num(pts())})`,`Belanja poin (${num(pts())})`)}</button><button id="rdone">${T('Back to the machine','Kembali ke mesin')}</button>`;
   $('rmenu').hidden=false;$('rdone').focus();snd.win();if(score>=40)rain();
-  meters();tokens();lift();ranked(a,S.cash);event({rush:score});queue()}
+  meters();tokens();lift();ranked(a,S.cash);event({rush:score});shop();queue()}
 function shutRush(){$('rush').hidden=true;$('pull').focus({preventScroll:true})}
 $('rushb').onclick=openRush;
-$('rmenu').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.who?play(b.dataset.who):shutRush()};
+$('rmenu').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.who)return play(b.dataset.who);shutRush();if(b.dataset.shop)$('shop').scrollIntoView({behavior:calm.matches?'auto':'smooth'})};
 const steer=e=>{if(R){R.dir=0;R.to=e.clientX-$('rbox').getBoundingClientRect().left}};
 $('rush').addEventListener('pointermove',steer);$('rush').addEventListener('pointerdown',steer);
 addEventListener('keyup',e=>{if(R&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))R.dir=0,R.to=R.x});
+
+/* ---------- Shop: spends dinner rush points. Looks only, plus a charm; nothing here sells tokens or rush score. ---------- */
+const pts=()=>Math.max(0,Math.round(S.fun/10)-S.spent);
+const dish=(x,y)=>{const[a,b,c]=S.own.plate?['#a86f00','#ffc21f','#ffe08a']:['#b9c3c9','#fff','#e4eaed'];return`<ellipse cx="${x}" cy="${y+3}" rx="50" ry="10" fill="${a}"/><ellipse cx="${x}" cy="${y}" rx="50" ry="10" fill="${b}"/><ellipse cx="${x}" cy="${y}" rx="34" ry="6" fill="${c}"/>`};
+const pic=t=>`<svg viewBox="0 0 100 100" aria-hidden="true">${t}</svg>`;
+// [id, price, name, what it does, picture]
+const SHOP=[
+  ['charm',60,['Lucky charm','Jimat hoki'],['For your next 10 pulls, every nudge that could win is offered. Auto play doesn\'t use it up.','Untuk 10 tarikan berikutnya, semua geseran yang bisa menang akan ditawarkan. Main otomatis tidak memakainya.'],pic('<use href="#s-horseshoe" x="10" y="10" width="80" height="80"/>')],
+  ['lever',100,['Meatball lever','Tuas bakso'],['Swaps the knob on every lever for a meatball.','Mengganti kepala tuas di semua mesin dengan bakso.'],pic('<path d="M50 98V50" stroke="#4c575f" stroke-width="12"/><use href="#s-ball" x="12" y="2" width="76" height="76"/>')],
+  ['shades',150,['Sunglasses','Kacamata hitam'],['All three friends wear them, on the reels and in the dinner rush.','Dipakai ketiga teman, di gulungan dan di Rebutan Bakso.'],pic('<use href="#s-tee" width="100" height="100"/>').replace('<svg','<svg style="--sh:inline"')],
+  ['plate',200,['Golden plate','Piring emas'],['Catch dinner in style. It is the same size as the plain one.','Tangkap makanan dengan gaya. Ukurannya sama dengan piring biasa.'],pic('<ellipse cx="50" cy="60" rx="44" ry="15" fill="#a86f00"/><ellipse cx="50" cy="54" rx="44" ry="15" fill="#ffc21f"/><ellipse cx="50" cy="54" rx="29" ry="9" fill="#ffe08a"/><use href="#s-ball" x="29" y="17" width="42" height="42"/>')],
+  ['night',300,['Night market','Pasar malam'],['Hangs lanterns behind every machine and turns the sky dark.','Memasang lampion di belakang semua mesin dan menggelapkan langit.'],pic('<rect width="100" height="100" fill="#141a3d"/><path d="M0 10Q50 34 100 10M50 22V34" stroke="#7782c9" stroke-width="3" fill="none"/><ellipse cx="50" cy="58" rx="29" ry="24" fill="#c9372c"/><ellipse cx="50" cy="58" rx="12" ry="21" fill="#ffd98a"/><path d="M50 82V94" stroke="#ffb52e" stroke-width="4"/>')],
+  ['crown',500,['Crown','Mahkota'],['Sits beside your nickname on the leaderboard, where everyone can see it.','Tampil di samping namamu di papan skor, terlihat oleh semua orang.'],pic('<use href="#s-crown" x="10" y="10" width="80" height="80"/>')]];
+function shop(){
+  const have=pts(),d=document.documentElement;$('pts').textContent=num(have);$('toshop').textContent=T('Shop','Toko')+': '+num(have)+' '+T('points','poin');
+  d.toggleAttribute('data-shades',!!S.own.shades);d.toggleAttribute('data-night',!!S.own.night);
+  $('items').innerHTML=SHOP.map(([id,cost,name,what,art])=>{const owned=id!=='charm'&&id in S.own,on=S.own[id],short=cost-have,busyCharm=id==='charm'&&S.charm>0;
+    return`<div>${art}<div><h3>${tr(name)}</h3><p>${tr(what)}</p></div><button data-id="${id}"${owned?` aria-pressed="${!!on}" aria-label="${tr(name)}"`:short>0||busyCharm?' disabled':''}>${owned?on?T('On. Switch off','Aktif. Matikan'):T('Off. Switch on','Mati. Aktifkan'):busyCharm?T(`${S.charm} pulls left`,`Sisa ${S.charm} tarikan`):short>0?T(`${num(cost)} points. ${num(short)} to go`,`${num(cost)} poin. Kurang ${num(short)}`):T(`Buy for ${num(cost)} points`,`Beli dengan ${num(cost)} poin`)}</button></div>`}).join('')}
+$('items').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||busy||R)return;const id=b.dataset.id,[,cost,name]=SHOP.find(x=>x[0]===id);audio();
+  if(id in S.own){S.own[id]=S.own[id]?0:1;snd.tick()}
+  else{if(pts()<cost||id==='charm'&&S.charm)return;S.spent+=cost;if(id==='charm')S.charm=10;else S.own[id]=1;toast(T('Yours: ','Jadi milikmu: ')+tr(name))}
+  save();shop();tokens();drawArm(ang);queue();$('items').querySelector(`[data-id=${id}]`).focus({preventScroll:true})};
 
 /* ---------- Tokens: a free set every half hour, or a logic puzzle for one now ---------- */
 const left=()=>{const t=Math.max(0,Math.ceil((S.due-Date.now())/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
@@ -635,7 +675,7 @@ function refill(){if(S.due>Date.now()+EVERY)S.due=Date.now()+EVERY; // the clock
   if(S.due&&Date.now()>=S.due){fill(T('Ten fresh tokens','Sepuluh token baru'));if(!$('quiz').hidden)shut()}}
 function tokens(){
   $('pips').innerHTML=Array.from({length:FULL},(_,i)=>`<i class="${i<S.tok?'on':''}"></i>`).join('');
-  $('tt').textContent=S.due?T(`${S.tok} left, free set in ${left()}`,`Sisa ${S.tok}, gratis lagi ${left()}`):S.tok>FULL?S.tok+T(' tokens',' token'):T('10 free tokens','10 token gratis');
+  $('tt').textContent=S.due?T(`${S.tok} left, free set in ${left()}`,`Sisa ${S.tok}, gratis lagi ${left()}`):S.tok>FULL?S.tok+T(' tokens',' token'):T('10 free tokens','10 token gratis');if(S.charm)$('tt').textContent+=T(`. Charm: ${S.charm} pulls`,`. Jimat: ${S.charm} tarikan`);
   $('add').disabled=busy||S.tok>=FULL;heat();showOffer();
   $('qt').textContent=T(`Work this out for ${FULL} tokens now, or wait ${left()} for free ones.`,`Pecahkan ini untuk ${FULL} token sekarang, atau tunggu ${left()} untuk yang gratis.`)}
 const from=(a,b)=>a+rand(b-a+1),one=a=>a[rand(a.length)],until=(make,ok)=>{for(;;){const x=make();if(ok(x))return x}},fact=n=>n<2?1:n*fact(n-1);
@@ -729,7 +769,7 @@ function show(m){S.m=m;document.documentElement.dataset.m=m;for(const b of $('ta
 
 /* ---------- Language: English is in the page, Indonesian is here ---------- */
 const ID={h1:'Bandit Bertangan Satu',tw:'Total kemenangan',win1:'Total',tok1:'Token',win2:'Menang',b1:'Taruh 1',b2:'Taruh 2',b3:'Taruh maks 3',add:'Isi ulang',pay:'Tabel hadiah',
-  bh:'Papan skor',bt1:'Total kemenangan',bt2:'Rebutan Bakso',h2odds:'Rahasia si bandar',p2:'Satu dari sekian tarikan ini membayar sesuatu, termasuk hadiah yang kamu dapat lewat geseran.',
+  sh:'Toko',spts:'poin untuk dibelanjakan',show:'Poin didapat dari Rebutan Bakso, permainan menangkap makanan selama 20 detik. Tiap tarikan mengisinya, dan kemenangan mengisinya dua kali lipat. Belanja tidak mengurangi total kemenangan atau skor terbaikmu.',bh:'Papan skor',bt1:'Total kemenangan',bt2:'Rebutan Bakso',h2odds:'Rahasia si bandar',p2:'Satu dari sekian tarikan ini membayar sesuatu, termasuk hadiah yang kamu dapat lewat geseran.',
   h3reels:'Ketiga gulungan, dibentangkan',nn:'Geseran memindahkan satu gulungan satu posisi. Saat tarikan yang kalah hanya selisih satu geseran dari hadiah, kamu mendapat geseran itu separuh waktu. Main otomatis melewatinya.',h3luck:'Keberuntunganmu di mesin ini',
   h2real:'Kisah di balik mesin ini',r0h:'Malam Bakso, meja untuk bertiga',r0p:'Satu makan malam yang dijadikan mesin slot: tiga teman, tiga piring bakso, segelas kola, jus jeruk, dan bendera kecil di atasnya. Dudukkan ketiga teman di garis untuk menang.',
   r1h:'Liberty Bell, San Francisco, sekitar 1899',r1p:'Charles Fey, seorang mekanik, membuat mesin tiga gulungan pertama yang bisa membayar pemenang sendiri. Tiga lonceng menjatuhkan sepuluh koin lima sen, hadiah terbaiknya. Tabel hadiah di sini adalah miliknya: dari lima sen untuk dua tapal kuda sampai 50¢.',
@@ -746,19 +786,19 @@ function setLang(l){S.lang=l;document.documentElement.lang=l;
   label($('lang'),'Ganti ke Bahasa Indonesia','Switch to English');label($('mute'),'Sound','Suara');label($('lever'),'Pull the lever','Tarik tuas');label($('tabs'),'Choose a machine','Pilih mesin');label($('bets'),'Bet','Taruhan');label($('orders'),'Orders','Pesanan');label($('strips'),'Reel strips','Isi gulungan');label($('jpm'),'Progressive jackpot','Jackpot progresif');label($('btabs'),'Rank by','Urutkan menurut');
   for(const b of $('nudges').children){const i=+b.dataset.i+1,d=b.dataset.d<0;label(b,`Nudge reel ${i} ${d?'down':'up'}`,`Geser gulungan ${i} ke ${d?'bawah':'atas'}`)}
   $('tabs').innerHTML=Object.entries(M).map(([k,v])=>`<button data-m="${k}">${tr(v.name)}<small>${tr(v.year)}</small></button>`).join('');
-  orders();show(S.m);lock();paint()}
+  orders();show(S.m);lock();shop();paint()}
 $('lang').onclick=()=>{if(!busy)setLang(T('id','en'))};
 
 /* ---------- Leaderboard: one shared row per player, only for those who join ---------- */
 // where: load, slow, off (no store in this view), ok, lost. may: false once we know this viewer can't write.
 let db=null,row=null,board=[],where='load',may=null,by='total',fresh=false,posting=false,postId=0,mine=null;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),amount=x=>Number.isFinite(x)&&x>0?x:0;
-const mineNow=()=>({name:S.nick,total:Math.max(S.cash,amount(mine?.total)),rush:Math.max(0,amount(mine?.rush),...Object.values(S.top))});
+const mineNow=()=>({name:S.nick,total:Math.max(S.cash,amount(mine?.total)),rush:Math.max(0,amount(mine?.rush),...Object.values(S.top)),crown:'crown'in S.own?!!S.own.crown:mine?.crown===true});
 function standings(){const me={...mineNow(),me:1};return[...board.filter(x=>x.id!==row?.id),me].sort((a,b)=>b[by]-a[by]||(a.me?-1:1))}
 function paint(){
   const all=standings(),at=all.findIndex(x=>x.me),top=all[0][by]||1,posted=!!mine&&!!S.nick,show=all.slice(0,10);if(at>9)show.push(all[at]);
   for(const b of $('btabs').children)b.setAttribute('aria-pressed',b.dataset.k===by);
-  $('blist').innerHTML=show.map(x=>`<li${x.me?' class="me"':''}><b>${all.indexOf(x)+1}</b><span>${esc(x.name||T('You','Kamu'))}${x.me?` <small>${posted?T('you','kamu'):T('only on this device','hanya di perangkat ini')}</small>`:''}</span><b>${by==='total'?'$'+num(x.total/100,2):num(x.rush)+' '+T('points','poin')}</b><i style="width:${x[by]/top*100}%"></i></li>`).join('');
+  $('blist').innerHTML=show.map(x=>`<li${x.me?' class="me"':''}><b>${all.indexOf(x)+1}</b><span>${x.crown?use('crown'):''}${esc(x.name||T('You','Kamu'))}${x.me?` <small>${posted?T('you','kamu'):T('only on this device','hanya di perangkat ini')}</small>`:''}</span><b>${by==='total'?'$'+num(x.total/100,2):num(x.rush)+' '+T('points','poin')}</b><i style="width:${x[by]/top*100}%"></i></li>`).join('');
   $('bstat').textContent={load:T('Loading the leaderboard…','Memuat papan skor…'),slow:T('The leaderboard is taking a while. Your own score is safe on this device.','Papan skor agak lama dimuat. Skormu tetap aman di perangkat ini.'),
     off:T('Sign in to Claude to see everyone\'s scores. Your own score is saved on this device.','Masuk ke Claude untuk melihat skor semua orang. Skormu tersimpan di perangkat ini.'),
     lost:T('Lost the connection to the leaderboard. Reload the page to try again.','Koneksi ke papan skor terputus. Muat ulang halaman untuk mencoba lagi.'),
@@ -776,10 +816,10 @@ function queue(){paint();if(!postId&&S.nick&&fresh&&may!==false)postId=setTimeou
 // Send my row if it changed. One write at a time; scores only ever go up, whichever device sends them.
 async function post(){
   if(!row||!fresh||!S.nick||posting||may===false)return false;const d=mineNow();
-  if(mine&&mine.name===d.name&&mine.total>=d.total&&mine.rush>=d.rush)return true;
+  if(mine&&mine.name===d.name&&mine.total>=d.total&&mine.rush>=d.rush&&mine.crown===d.crown)return true;
   posting=true;let ok=false;
   try{await row.set(d);mine=d;ok=true}catch(e){if(e?.code==='invalid_argument')may=false}
-  posting=false;paint();if(ok&&S.nick&&(mineNow().total>d.total||S.nick!==d.name))queue();return ok}
+  posting=false;paint();if(ok&&S.nick&&(mineNow().total>d.total||mineNow().crown!==d.crown||S.nick!==d.name))queue();return ok}
 async function openBoard(){
   const slow=setTimeout(()=>{if(where==='load'){where='slow';paint()}},10000),done=w=>{clearTimeout(slow);where=w;paint()};
   if(!window.claude?.use)return done('off');
@@ -789,7 +829,7 @@ async function openBoard(){
     if(!uid&&!S.dev){S.dev='d-'+Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');save()}
     row=db.doc('scores/'+(uid||S.dev));
     db.collection('scores').limit(500).onSnapshot(q=>{
-      board=q.docs.map(x=>{const v=x.data()??{};return{id:x.id,name:String(v.name??'').slice(0,16),total:amount(v.total),rush:amount(v.rush)}}).filter(x=>x.name);
+      board=q.docs.map(x=>{const v=x.data()??{};return{id:x.id,name:String(v.name??'').slice(0,16),total:amount(v.total),rush:amount(v.rush),crown:v.crown===true}}).filter(x=>x.name);
       if(!q.metadata.fromCache){const was=fresh;fresh=true;if(!posting)mine=board.find(x=>x.id===row.id)??null;
         if(mine&&!S.nick&&!was){S.nick=mine.name;save()} // joined earlier from another device
         if(!was){$('nick').value=S.nick;queue()}done('ok')}else if(board.length)paint()},()=>{fresh=false;done('lost')})
@@ -820,7 +860,7 @@ addEventListener('keydown',e=>{if(!$('rush').hidden){
 setInterval(()=>{if(document.hidden||S.m!=='wd'||frozen)return;S.jp+=1+Math.random()*6;meters()},220);
 setInterval(()=>{if(!document.hidden)save()},10000);
 // Another tab played: take over its tokens and winnings instead of overwriting them.
-addEventListener('storage',e=>{if(e.key!=='bandits'||busy||R||!e.newValue)return;try{const{m,bet,mute,lang,...o}=JSON.parse(e.newValue);Object.assign(S,o);shown=S.cash;tokens();meters();tally();orders()}catch{}});
+addEventListener('storage',e=>{if(e.key!=='bandits'||busy||R||!e.newValue)return;try{const{m,bet,mute,lang,...o}=JSON.parse(e.newValue);Object.assign(S,o);shown=S.cash;tokens();meters();tally();orders();shop();drawArm(ang)}catch{}});
 const sizer=new ResizeObserver(()=>{cell=reels[0].parentNode.clientHeight*.4;reels.forEach((_,i)=>place(i))});sizer.observe($('cab'));
 
 const start=d=>{let old;try{old=JSON.parse(localStorage.getItem('bandits'))}catch{}Object.assign(S,old,d?.S);const v=d?.S?.v??old?.v;

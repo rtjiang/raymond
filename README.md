@@ -18,6 +18,7 @@ Total winnings add up across all machines and climb through ranks (`RANKS`). **D
 - **Nudges** (`NUDGE`): when a losing pull is one stop from a win, you often get to move one reel and find it.
 - **Orders** (`ORDERS`): three goals at a time, paid in tokens.
 - **Dinner rush** (`HEAT`, `FOOD`): pulls charge up a 20-second catching game with a best score for each friend.
+- **Shop** (`SHOP`): spends the points earned in the dinner rush. It sells looks and a nudge charm, never tokens, so it can't get around the wait.
 
 The page is in English and Indonesian. Text is written as `T('English','Indonesian')`, and fixed text is in `ID`.
 
