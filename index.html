@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>One-armed bandits</title>
-<meta name="claude:search" content="A playable slot machine game with four illustrated cabinets: Meatball Night, starring three cartoon friends at a meatball dinner, and three modelled on real machines, an 1899 Liberty Bell nickel machine, a 1930s fruit machine and a 1986 dollar machine with a growing progressive jackpot. Pull the lever with free tokens, ten every five minutes or a refill for solving a logic puzzle, nudge near misses, complete orders and play a meatball-catching bonus game. Also known as a one-armed bandit, fruit machine, pokies or casino slots.">
+<meta name="claude:search" content="A playable slot machine game with four illustrated cabinets: Meatball Night, starring three cartoon friends at a meatball dinner, and three modelled on real machines, an 1899 Liberty Bell nickel machine, a 1930s fruit machine and a 1986 dollar machine with a growing progressive jackpot. Pull the lever with free tokens, ten every half hour or a refill for a logic puzzle, nudge near misses, play a catching game and join the leaderboard. English and Indonesian. Also known as a one-armed bandit, fruit machine, pokies or casino slots.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Bungee&family=Lilita+One&family=Chango&family=Rye&display=swap">
@@ -43,6 +43,9 @@ header h1{flex:1 1 0}
 #total div p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;font-size:14px;line-height:1.35}#total strong{font-size:16px}
 #total i{display:block;height:8px;border-radius:4px;background:#fff3;margin-top:5px;overflow:hidden}#total i i{margin:0;background:var(--hit);width:0;transition:width .5s}
 #total.up b{animation:pop .4s}@keyframes pop{40%{transform:scale(1.12)}}
+#lang{display:flex;gap:2px;padding:6px 7px}#lang span{padding:5px 7px;border-radius:7px;opacity:.75}#lang .on{background:var(--card);color:var(--cardink);opacity:1}
+#toboard{grid-column:1/-1;justify-self:start;font-size:14px;font-weight:600;padding:5px 0;text-underline-offset:3px}
+@media(min-width:720px){#total{grid-template-columns:auto minmax(0,1fr) auto}#toboard{grid-column:auto;padding:13px 0;font-size:16px}}
 main{display:grid;gap:16px 40px;justify-items:center}
 #cab{position:relative;container-type:inline-size;aspect-ratio:600/720;width:min(100%,560px,max(300px,(100svh - 330px)*.833));user-select:none;-webkit-user-select:none}
 #cab>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -124,6 +127,15 @@ main{display:grid;gap:16px 40px;justify-items:center}
 @media(max-width:1120px){#tabs{order:3;width:100%}#tabs button{flex:1}}
 @media(max-width:560px){header{gap:8px}#tabs{width:100%}#tabs{display:grid;grid-template-columns:1fr 1fr}#tabs button{padding:6px 12px}#deck button{padding-inline:6px;font-size:15px}#pull{font-size:22px!important;order:-1}#pips{gap:3px}#pips i{width:15px;height:15px}#deck #toks{gap:4px 10px}#tt{font-size:14px}#stage{padding-top:12px}}
 
+#board{background:var(--card);color:var(--cardink)}#board button{background:color-mix(in srgb,var(--cardink) 11%,transparent)}#board button:hover{background:color-mix(in srgb,var(--cardink) 20%,transparent)}#board :focus-visible{outline:3px solid var(--cardink);outline-offset:2px}
+#board .cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px 48px;margin-top:20px;align-items:start}@media(max-width:800px){#board .cols{grid-template-columns:minmax(0,1fr)}}
+#btabs{display:flex;gap:8px;margin-bottom:12px}#btabs button{flex:1}#board #btabs [aria-pressed=true]{background:var(--cardink);color:var(--card)}
+#blist{list-style:none;margin:0;padding:0}#blist li{display:grid;grid-template-columns:2ch minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;padding:9px 12px;border-radius:10px}#blist li.me{background:var(--hit);color:#10253c}
+#blist b{font:400 20px/1.2 var(--show)}#blist span{font-weight:600;overflow-wrap:anywhere}#blist small{font-weight:400;font-size:14px}#blist b:last-of-type{font:800 19px/1.2 var(--ui);font-variant-numeric:tabular-nums}
+#blist i{grid-column:2/-1;height:7px;border-radius:4px;background:var(--btn);min-width:3px}#blist li.me i{background:#10253c}
+#bstat:empty,#jn:empty{display:none}#bstat{padding:8px 12px}
+#join{display:grid;gap:10px;padding:20px;border-radius:14px;background:color-mix(in srgb,var(--cardink) 7%,transparent)}#join h3{font:400 22px/1.15 var(--show)}#join label{font-weight:600}#join div{display:flex;gap:8px}#join p{font-size:15px}
+#nick{flex:1;width:0;height:48px;padding:0 12px;font:16px var(--ui);color:#10253c;background:#fff;border:2px solid var(--cardink);border-radius:10px}#board #jb{background:var(--btn);color:var(--btnink)}#join [hidden]{display:none}#leave{justify-self:start}
 #odds{background:var(--deep);color:#fff}
 #odds button:focus-visible,#odds a:focus-visible{outline-color:#fff}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px 40px;margin:26px 0 34px}
@@ -213,11 +225,12 @@ footer{margin-top:44px;font-size:15px}footer p{max-width:70ch}footer p+p{margin-
 
 <section id="stage" class="band"><div class="in">
 <header>
-<h1>One-armed bandits</h1>
+<h1 data-t="h1">One-armed bandits</h1>
 <div id="tabs" role="group" aria-label="Choose a machine"></div>
+<button id="lang"><span>EN</span><span>ID</span></button>
 <button id="mute" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path class="son" d="M15.5 8.5q3 3.500 0 7M18.500 6q5 6 0 12"/><path class="soff" d="M16 9l6 6M22 9l-6 6"/></svg></button>
 </header>
-<div id="total"><p>Total winnings<b id="tv"></b></p><div><p><strong id="rank"></strong> <span id="goal"></span></p><i><i id="bar"></i></i></div></div>
+<div id="total"><p><span data-t="tw">Total winnings</span><b id="tv"></b></p><div><p><strong id="rank"></strong> <span id="goal"></span></p><i><i id="bar"></i></i></div><a id="toboard" href="#board"></a></div>
 <main>
 <div id="cab">
 <svg id="art" viewBox="0 0 600 720" aria-hidden="true"></svg>
@@ -225,9 +238,9 @@ footer{margin-top:44px;font-size:15px}footer p{max-width:70ch}footer p+p{margin-
 <div class="reel" style="left:19.17%"><div></div></div><div class="reel" style="left:38.83%"><div></div></div><div class="reel" style="left:58.5%"><div></div></div>
 <div id="line"></div>
 <div id="nudges" hidden></div><p id="talk" aria-hidden="true"></p>
-<div class="m" style="left:19.2%;width:23%"><b id="mc"></b><span>Winnings</span></div>
-<div class="m" style="left:43%;width:14.2%"><b id="mb"></b><span>Tokens</span></div>
-<div class="m" style="left:58%;width:17.8%"><b id="mw"></b><span>Win</span></div>
+<div class="m" style="left:19.2%;width:23%"><b id="mc"></b><span data-t="win1">Winnings</span></div>
+<div class="m" style="left:43%;width:14.2%"><b id="mb"></b><span data-t="tok1">Tokens</span></div>
+<div class="m" style="left:58%;width:17.8%"><b id="mw"></b><span data-t="win2">Win</span></div>
 <div id="msg"></div>
 <div id="tray"></div>
 <svg id="arm" viewBox="0 0 600 720" aria-hidden="true"></svg>
@@ -237,45 +250,53 @@ footer{margin-top:44px;font-size:15px}footer p{max-width:70ch}footer p+p{margin-
 <div id="deck">
 <div id="toks"><div id="pips" aria-hidden="true"></div><p id="tt"></p></div>
 <button id="pull">Pull</button>
-<div id="bets" role="group" aria-label="Bet"><button data-b="1">Bet 1</button><button data-b="2">Bet 2</button><button data-b="3">Bet max 3</button></div>
+<div id="bets" role="group" aria-label="Bet"><button data-b="1" data-t="b1">Bet 1</button><button data-b="2" data-t="b2">Bet 2</button><button data-b="3" data-t="b3">Bet max 3</button></div>
 <button id="auto" aria-pressed="false">Auto play</button>
-<button id="add">Refill</button>
-<button id="rig" aria-pressed="false">Rig a jackpot</button>
+<button id="add" data-t="add">Refill</button>
+<button id="rig" aria-pressed="false">Demo jackpot</button>
 <button id="rushb"><span id="rushl"></span><i><i id="rushf"></i></i></button>
 </div>
 <div id="orders" aria-label="Orders"></div>
-<div id="card"><h2>Pay card</h2><div id="rows"></div><p id="note"></p></div>
+<div id="card"><h2 data-t="pay">Pay card</h2><div id="rows"></div><p id="note"></p></div>
 </div>
 </main>
 <p id="live" class="sr" aria-live="polite"></p>
 </div></section>
 
+<section id="board" class="band"><div class="in">
+<h2 data-t="bh">Leaderboard</h2>
+<div class="cols"><div>
+<div id="btabs" role="group"><button data-k="total" data-t="bt1">Total winnings</button><button data-k="rush" data-t="bt2">Dinner rush</button></div>
+<ol id="blist"></ol><p id="bstat" aria-live="polite"></p></div>
+<form id="join" autocomplete="off"><h3 id="jh"></h3><label for="nick" id="jl"></label><div><input id="nick" name="nickname" type="text" maxlength="16"><button id="jb"></button></div><p id="jn" aria-live="polite"></p><button type="button" id="leave"></button></form>
+</div></div></section>
+
 <section id="odds" class="band"><div class="in">
-<h2>What the house knows</h2>
-<div class="nums"><div><b id="n1"></b><p id="t1"></p></div><div><b id="n2"></b><p>One pull in this many pays something, counting wins you nudge into place yourself.</p></div><div><b id="n3"></b><p id="t3"></p></div></div>
-<h3>The three reels, unrolled</h3>
-<p id="nudgenote">A nudge moves one reel one stop. When a losing pull is one nudge from a win, you get that nudge half the time. Auto play skips them.</p>
+<h2 data-t="h2odds">What the house knows</h2>
+<div class="nums"><div><b id="n1"></b><p id="t1"></p></div><div><b id="n2"></b><p data-t="p2">One pull in this many pays something, counting wins you nudge into place yourself.</p></div><div><b id="n3"></b><p id="t3"></p></div></div>
+<h3 data-t="h3reels">The three reels, unrolled</h3>
+<p id="nudgenote" data-t="nn">A nudge moves one reel one stop. When a losing pull is one nudge from a win, you get that nudge half the time. Auto play skips them.</p>
 <div class="scroll" id="strips" tabindex="0" aria-label="Reel strips"></div>
 <p id="stripnote"></p>
-<h3>Your luck on this machine</h3>
+<h3 data-t="h3luck">Your luck on this machine</h3>
 <dl id="tally"></dl>
 </div></section>
 
 <section id="real" class="band"><div class="in">
-<h2>The machines behind these</h2>
+<h2 data-t="h2real">The machines behind these</h2>
 <div class="g">
-<article><svg><use href="#s-meat"/></svg><h3>Meatball Night, a table for three</h3><p>One dinner, turned into a slot machine: three friends, three plates of meatballs, a cola, an orange juice and a little flag on top. Seat all three friends on the line to win.</p></article>
-<article><svg><use href="#s-bell"/></svg><h3>Liberty Bell, San Francisco, about 1899</h3><p>Charles Fey, a mechanic, built the first three-reel machine that paid winners by itself. Three bells dropped ten nickels, the best prize it had. The pay card here is his: from a nickel for two horseshoes up to 50¢.</p></article>
-<article><svg><use href="#s-cherry"/></svg><h3>Fruit machines, 1910 onward</h3><p>Where cash prizes were banned, machines sold fruit gum. The flavours became the cherries, lemons, oranges and plums, and the gum maker's label became the BAR. Around 1930, makers added a jackpot: coins piled up behind glass where you could see them.</p></article>
-<article><svg><use href="#s-wild"/></svg><h3>Progressives, 1984 onward</h3><p>In 1984 Inge Telnaes patented letting a random number pick each reel's stop, with some stops given more numbers than others. That made huge jackpots possible. Megabucks linked machines across Nevada in 1986, and in 2003 one at the Excalibur paid $39.7 million.</p></article>
+<article><svg><use href="#s-meat"/></svg><h3 data-t="r0h">Meatball Night, a table for three</h3><p data-t="r0p">One dinner, turned into a slot machine: three friends, three plates of meatballs, a cola, an orange juice and a little flag on top. Seat all three friends on the line to win.</p></article>
+<article><svg><use href="#s-bell"/></svg><h3 data-t="r1h">Liberty Bell, San Francisco, about 1899</h3><p data-t="r1p">Charles Fey, a mechanic, built the first three-reel machine that paid winners by itself. Three bells dropped ten nickels, the best prize it had. The pay card here is his: from a nickel for two horseshoes up to 50¢.</p></article>
+<article><svg><use href="#s-cherry"/></svg><h3 data-t="r2h">Fruit machines, 1910 onward</h3><p data-t="r2p">Where cash prizes were banned, machines sold fruit gum. The flavours became the cherries, lemons, oranges and plums, and the gum maker's label became the BAR. Around 1930, makers added a jackpot: coins piled up behind glass where you could see them.</p></article>
+<article><svg><use href="#s-wild"/></svg><h3 data-t="r3h">Progressives, 1984 onward</h3><p data-t="r3p">In 1984 Inge Telnaes patented letting a random number pick each reel's stop, with some stops given more numbers than others. That made huge jackpots possible. Megabucks linked machines across Nevada in 1986, and in 2003 one at the Excalibur paid $39.7 million.</p></article>
 </div>
-<footer><p>Just for fun. Tokens are free, winnings are pretend, and nothing here can be bought or cashed out. The cabinets, reel strips and every pay card but the Liberty Bell's are original designs.</p>
-<p>Read more: <a href="https://en.wikipedia.org/wiki/Liberty_Bell_(game)">Liberty Bell</a>, <a href="https://patents.google.com/patent/US4448419A/en">the Telnaes patent</a>, <a href="https://www.lasvegasadvisor.com/question/megabucks-history/">Megabucks history</a>.</p></footer>
+<footer><p data-t="foot">Just for fun. Tokens are free, winnings are pretend, and nothing here can be bought or cashed out. The cabinets, reel strips and every pay card but the Liberty Bell's are original designs.</p>
+<p data-t="more">Read more: <a href="https://en.wikipedia.org/wiki/Liberty_Bell_(game)">Liberty Bell</a>, <a href="https://patents.google.com/patent/US4448419A/en">the Telnaes patent</a>, <a href="https://www.lasvegasadvisor.com/question/megabucks-history/">Megabucks history</a>.</p></footer>
 </div></section>
 
-<div id="big" role="dialog" aria-modal="true" aria-labelledby="bigh" hidden><div><h2 id="bigh">Jackpot</h2><b id="bign"></b><p id="bigt"></p><button id="bigb">Collect</button></div></div>
-<div id="quiz" role="dialog" aria-modal="true" aria-labelledby="qh" hidden><form autocomplete="off"><h2 id="qh">Refill your tokens</h2><p id="qt"></p><p id="qm" aria-live="polite"></p><label for="ans" id="qq"></label><input id="ans" name="answer" type="text" inputmode="numeric" maxlength="6" aria-describedby="qm"><div><button id="qok">Check answer</button><button type="button" id="qx">Not now</button></div></form></div>
-<div id="rush" role="dialog" aria-modal="true" aria-labelledby="rh" hidden><div id="rbox"><div id="hud"><span>Score<b id="rs">0</b></span><span>Multiplier<b id="rc">×1</b></span><span>Time<b id="rt">20</b></span></div><div id="field"></div><div id="rmenu"></div></div></div>
+<div id="big" role="dialog" aria-modal="true" aria-labelledby="bigh" hidden><div><h2 id="bigh">Jackpot</h2><b id="bign"></b><p id="bigt"></p><button id="bigb" data-t="collect">Collect</button></div></div>
+<div id="quiz" role="dialog" aria-modal="true" aria-labelledby="qh" hidden><form autocomplete="off"><h2 id="qh" data-t="qh">Refill your tokens</h2><p id="qt"></p><p id="qm" aria-live="polite"></p><label for="ans" id="qq"></label><input id="ans" name="answer" type="text" inputmode="numeric" maxlength="6" aria-describedby="qm"><div><button id="qok" data-t="qok">Check answer</button><button type="button" id="qx" data-t="qx">Not now</button></div></form></div>
+<div id="rush" role="dialog" aria-modal="true" aria-labelledby="rh" hidden><div id="rbox"><div id="hud"><span><span data-t="hs">Score</span><b id="rs">0</b></span><span><span data-t="hm">Multiplier</span><b id="rc">×1</b></span><span><span data-t="ht">Time</span><b id="rt">20</b></span></div><div id="field"></div><div id="rmenu"></div></div></div>
 <p id="toast" aria-hidden="true"></p>
 <canvas id="fx" aria-hidden="true"></canvas>
 
@@ -283,7 +304,8 @@ footer{margin-top:44px;font-size:15px}footer p{max-width:70ch}footer p+p{margin-
 {
 const $=i=>document.getElementById(i),W=s=>s.split(' '),use=s=>`<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-${s}"/></svg>`;
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
-const NAME={bell:'bells',heart:'hearts',diamond:'diamonds',spade:'spades',plum:'plums',orange:'oranges',seven:'sevens',bar3:'triple bars',bar2:'double bars',bar1:'single bars'};
+// Text comes as T('English','Indonesian'), or as an [English, Indonesian] pair read with tr().
+const T=(en,id)=>S.lang==='id'?id:en,tr=x=>Array.isArray(x)?T(...x):x,loc=()=>T('en-US','id-ID'),num=(n,d=0)=>n.toLocaleString(loc(),{minimumFractionDigits:d,maximumFractionDigits:d});
 const flat=a=>a.map(s=>W(s).map(x=>[x,1]));
 
 /* ---------- The machines. Winnings are whole cents; a token is worth one coin of the machine it is played on. A strip is a list of [symbol, weight]. ---------- */
@@ -293,46 +315,46 @@ const virtual=order=>{let sevens=0;const sym={wild:2,bar1:3,bar2:3,bar3:4,cherry
   return W(order).flatMap((s,i)=>[[s,s==='seven'?2-sevens++:sym[s]],['blank',gap[i]]])};
 const PALS=['red','cap','tee'],pal=x=>PALS.includes(x),mtPay={meat:40,flag:25,juice:15,cola:10,carrot:5};
 const M={
-mt:{name:'Meatball Night',year:'Table for three, dollars',coin:100,jack:'full',hot:PALS,speed:18,
+mt:{name:['Meatball Night','Malam Bakso'],year:['Table for three, dollars','Meja bertiga, dolar'],coin:100,jack:'full',hot:PALS,speed:18,
   strips:flat(['red meat carrot cola flag juice cap carrot meat cola juice flag tee carrot cola meat flag juice carrot cola','cap carrot juice meat carrot cola tee flag juice carrot meat cola red carrot juice meat flag carrot cola juice','tee cola meat juice carrot flag red cola carrot meat juice flag cap carrot cola meat juice flag cola carrot']),
   // All three friends on the line, in any order, is a full table.
   pay(l){if(l.every(pal)){const n=new Set(l).size;return n===3?[300,'full']:n===1?[100,'same']:[20,'pals']}const[a,b,c]=l;
     if(a===b&&b===c)return[mtPay[a],a];return a==='carrot'?b===a?[2,'v2']:[1,'v1']:[0]},
   fix:()=>{const a=[...PALS];for(let i=2;i;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},
-  rows:[['full','red cap tee','Full table: all three friends, any order',300],['same','cap cap cap','The same friend three times',100],['meat','meat meat meat','Three plates of meatballs',40],['flag','flag flag flag','Three flags',25],['pals','red red tee','Any other three friends',20],['juice','juice juice juice','Three orange juices',15],['cola','cola cola cola','Three colas',10],['carrot','carrot carrot carrot','Three carrots',5],['v2','carrot carrot any','Two carrots',2],['v1','carrot any any','One carrot',1]],
-  note:'A token is worth a dollar here. Carrots count from the left. Eat your vegetables.',
-  strip:'Twenty stops on each reel, all equally likely. Each friend sits on each reel once, and there are six ways to seat all three.',
-  big:'Everyone made it to the table. Dinner is on the house.',near:'One friend short',hello:'Get all three to the table'},
-lb:{name:'Liberty Bell',year:'1899, nickels',coin:5,jack:'bell',hot:['bell'],speed:15,
+  rows:[['full','red cap tee',['Full table: all three friends, any order','Meja penuh: ketiga teman, urutan bebas'],300],['same','cap cap cap',['The same friend three times','Teman yang sama tiga kali'],100],['meat','meat meat meat',['Three plates of meatballs','Tiga piring bakso'],40],['flag','flag flag flag',['Three flags','Tiga bendera'],25],['pals','red red tee',['Any other three friends','Tiga teman, campuran lain'],20],['juice','juice juice juice',['Three orange juices','Tiga jus jeruk'],15],['cola','cola cola cola',['Three colas','Tiga kola'],10],['carrot','carrot carrot carrot',['Three carrots','Tiga wortel'],5],['v2','carrot carrot any',['Two carrots','Dua wortel'],2],['v1','carrot any any',['One carrot','Satu wortel'],1]],
+  note:['A token is worth a dollar here. Carrots count from the left. Eat your vegetables.','Satu token bernilai satu dolar di sini. Wortel dihitung dari kiri. Jangan lupa makan sayur.'],
+  strip:['Twenty stops on each reel, all equally likely. Each friend sits on each reel once, and there are six ways to seat all three.','Tiap gulungan punya dua puluh posisi dengan peluang sama. Tiap teman muncul sekali di tiap gulungan, dan ada enam cara mendudukkan ketiganya.'],
+  big:['Everyone made it to the table. Dinner is on the house.','Semua sudah duduk di meja. Makan malam gratis!'],near:['One friend short','Kurang satu teman'],hello:['Get all three to the table','Kumpulkan ketiga teman']},
+lb:{name:'Liberty Bell',year:['1899, nickels','1899, koin 5 sen'],coin:5,jack:'bell',hot:['bell'],speed:15,
   strips:flat(['bell horseshoe spade horseshoe horseshoe heart horseshoe diamond horseshoe horseshoe','bell horseshoe horseshoe diamond horseshoe spade horseshoe horseshoe heart horseshoe','bell star spade star star diamond star heart star star']),
   pay([a,b,c]){if(a===b&&b===c&&lbPay[a])return[lbPay[a],a];if(a==='horseshoe'&&b===a)return c==='star'?[2,'hs']:[1,'h'];return[0]},
-  rows:[['bell','bell bell bell','Three bells',10],['heart','heart heart heart','Three hearts',8],['diamond','diamond diamond diamond','Three diamonds',6],['spade','spade spade spade','Three spades',4],['hs','horseshoe horseshoe star','Two horseshoes and a star',2],['h','horseshoe horseshoe any','Two horseshoes',1]],
-  note:'A token is worth a nickel here. Fifty cents was the top prize.',
-  strip:'Ten stops on each reel, all equally likely. The bell appears once per reel, so three bells come up one pull in a thousand.',
-  big:'Ten nickels. In 1899 that was as good as it got.'},
-fr:{name:'Fruit machine',year:'1930s, quarters',coin:25,jack:'bar',hot:['bar'],speed:19,
+  rows:[['bell','bell bell bell',['Three bells','Tiga lonceng'],10],['heart','heart heart heart',['Three hearts','Tiga hati'],8],['diamond','diamond diamond diamond',['Three diamonds','Tiga wajik'],6],['spade','spade spade spade',['Three spades','Tiga sekop'],4],['hs','horseshoe horseshoe star',['Two horseshoes and a star','Dua tapal kuda dan satu bintang'],2],['h','horseshoe horseshoe any',['Two horseshoes','Dua tapal kuda'],1]],
+  note:['A token is worth a nickel here. Fifty cents was the top prize.','Satu token bernilai lima sen di sini. Hadiah tertingginya lima puluh sen.'],
+  strip:['Ten stops on each reel, all equally likely. The bell appears once per reel, so three bells come up one pull in a thousand.','Tiap gulungan punya sepuluh posisi dengan peluang sama. Lonceng muncul sekali per gulungan, jadi tiga lonceng keluar sekali dalam seribu tarikan.'],
+  big:['Ten nickels. In 1899 that was as good as it got.','Sepuluh koin lima sen. Pada 1899, itulah hadiah terbaik.']},
+fr:{name:['Fruit machine','Mesin Buah'],year:['1930s, quarters','1930-an, koin 25 sen'],coin:25,jack:'bar',hot:['bar'],speed:19,
   strips:flat(['bar orange cherry plum lemon cherry orange plum cherry bell bar plum orange cherry plum lemon orange bell cherry plum','bar cherry bell orange cherry bell plum cherry bell orange bar cherry bell orange cherry lemon bell cherry plum orange','bar orange bell lemon plum orange bell lemon orange plum bar bell orange lemon plum bell orange lemon bell plum']),
   pay([a,b,c]){if(a==='bar'&&b===a&&c===a)return[200,'bar'];const p={bell:18,plum:14,orange:10}[a];if(p&&b===a&&(c===a||c==='bar'))return[p,a];
     if(a==='cherry'&&b===a)return c==='lemon'||c==='bell'?[5,'c5']:[3,'c3'];return[0]},
-  rows:[['bar','bar bar bar','Three bars win the jackpot',200],['bell','bell bell bell','Three bells',18],['plum','plum plum plum','Three plums',14],['orange','orange orange orange','Three oranges',10],['c5','cherry cherry lemon','Two cherries, then a lemon or bell',5],['c3','cherry cherry any','Two cherries',3]],
-  note:'A token is worth a quarter here. A bar on the last reel also completes bells, plums and oranges.',
-  strip:'Twenty stops on each reel, all equally likely. Lemons pay nothing on their own, which is one story for how a "lemon" came to mean a dud.',
-  big:'Two hundred quarters, and the glass is empty. Mind your feet.'},
-wd:{name:'Double Wild',year:'1986, dollars',coin:100,jack:'wild',hot:['wild'],speed:24,
+  rows:[['bar','bar bar bar',['Three bars win the jackpot','Tiga BAR menang jackpot'],200],['bell','bell bell bell',['Three bells','Tiga lonceng'],18],['plum','plum plum plum',['Three plums','Tiga plum'],14],['orange','orange orange orange',['Three oranges','Tiga jeruk'],10],['c5','cherry cherry lemon',['Two cherries, then a lemon or bell','Dua ceri, lalu lemon atau lonceng'],5],['c3','cherry cherry any',['Two cherries','Dua ceri'],3]],
+  note:['A token is worth a quarter here. A bar on the last reel also completes bells, plums and oranges.','Satu token bernilai 25 sen di sini. BAR di gulungan terakhir juga melengkapi lonceng, plum, dan jeruk.'],
+  strip:['Twenty stops on each reel, all equally likely. Lemons pay nothing on their own, which is one story for how a "lemon" came to mean a dud.','Tiap gulungan punya dua puluh posisi dengan peluang sama. Lemon tidak membayar apa-apa. Konon itu sebabnya "lemon" dalam bahasa Inggris berarti barang jelek.'],
+  big:['Two hundred quarters, and the glass is empty. Mind your feet.','Dua ratus koin, dan kacanya sampai kosong. Awas kaki tertimpa.']},
+wd:{name:'Double Wild',year:['1986, dollars','1986, dolar'],coin:100,jack:'wild',hot:['wild'],speed:24,
   strips:['wild bar1 seven bar2 bar1 cherry bar3 bar1 seven bar2 bar1','wild seven bar1 bar2 bar1 bar3 bar1 cherry bar2 seven bar1','wild bar2 bar1 seven bar1 cherry bar1 bar3 seven bar1 bar2'].map(virtual),
   pay(l){const n=l.filter(x=>x!=='wild'),k=3-n.length;if(k===3)return[1000,'wild'];let x=0,key;
     if(wdPay[n[0]]&&n.every(s=>s===n[0])){x=wdPay[n[0]];key=n[0]}else if(n.every(s=>s.startsWith('bar'))){x=5;key='any'}
     const c=n.filter(s=>s==='cherry').length;if(c&&[0,2,5,10][c+k]>x){x=[0,2,5,10][c+k];key='c'+(c+k)}
     return[x*2**k,key,k]},
-  rows:[['wild','wild wild wild','Three wilds',1000],['seven','seven seven seven','Three sevens',80],['bar3','bar3 bar3 bar3','Three triple bars',40],['bar2','bar2 bar2 bar2','Three double bars',25],['bar1','bar1 bar1 bar1','Three single bars',10],['c3','cherry cherry cherry','Three cherries',10],['any','anybar anybar anybar','Any three bars',5],['c2','cherry cherry any','Two cherries',5],['c1','cherry any any','One cherry',2]],
-  note:'A wild stands in for any symbol and doubles the win. Two wilds pay four times. A token is worth a dollar here, and the progressive needs a 3-token bet.',
-  strip:'The number under each stop is its share of 64. The blanks beside the wild get 8 each and the wild gets 2, so you see it just miss the line eight times as often as it lands.',
-  big:'Too big for the hopper, so this is a hand pay. An attendant is on the way.'}};
-const RESET=1000000,FULL=10,EVERY=5*60e3; // ten free tokens, back again five minutes after the first is spent
+  rows:[['wild','wild wild wild',['Three wilds','Tiga WILD'],1000],['seven','seven seven seven',['Three sevens','Tiga angka tujuh'],80],['bar3','bar3 bar3 bar3',['Three triple bars','Tiga BAR rangkap tiga'],40],['bar2','bar2 bar2 bar2',['Three double bars','Tiga BAR ganda'],25],['bar1','bar1 bar1 bar1',['Three single bars','Tiga BAR tunggal'],10],['c3','cherry cherry cherry',['Three cherries','Tiga ceri'],10],['any','anybar anybar anybar',['Any three bars','Tiga BAR apa saja'],5],['c2','cherry cherry any',['Two cherries','Dua ceri'],5],['c1','cherry any any',['One cherry','Satu ceri'],2]],
+  note:['A wild stands in for any symbol and doubles the win. Two wilds pay four times. A token is worth a dollar here, and the progressive needs a 3-token bet.','WILD menggantikan simbol apa pun dan menggandakan hadiah. Dua WILD membayar empat kali. Satu token bernilai satu dolar di sini, dan jackpot progresif butuh taruhan 3 token.'],
+  strip:['The number under each stop is its share of 64. The blanks beside the wild get 8 each and the wild gets 2, so you see it just miss the line eight times as often as it lands.','Angka di bawah tiap posisi adalah bagiannya dari 64. Posisi kosong di samping WILD dapat 8, sedangkan WILD hanya 2. Jadi WILD nyaris kena delapan kali lebih sering daripada benar-benar kena.'],
+  big:['Too big for the hopper, so this is a hand pay. An attendant is on the way.','Terlalu besar untuk mesin, jadi dibayar langsung. Petugas sedang menuju ke sini.']}};
+const RESET=1000000,FULL=10,EVERY=30*60e3; // ten free tokens, back again half an hour after the first is spent
 
 /* ---------- State ---------- */
 // tok: tokens left. due: when the free refill lands (ms), or 0 while the set is full.
-const S={v:3,m:'mt',cash:0,tok:FULL,due:0,bet:1,jp:RESET+123456,mute:false,st:{},fun:0,ord:[],heat:0,top:{}};
+const S={v:3,m:'mt',cash:0,tok:FULL,due:0,bet:1,lang:/^(id|in|ms)\b/i.test(navigator.language)?'id':'en',nick:'',dev:'',jp:RESET+123456,mute:false,st:{},fun:0,ord:[],heat:0,top:{}};
 // fun: cents won in the dinner rush. ord: open orders. heat: pulls banked toward a rush. top: best rush per friend.
 const stat=()=>S.st[S.m]??={n:0,in:0,out:0,best:0};
 let frozen=0; // jackpot being paid: hold the meter until it is
@@ -341,7 +363,7 @@ let busy=false,auto=false,rig=false,shown=S.cash,winShown=0,pos=[0,0,0],cell=0,t
 const g=()=>M[S.m],stake=()=>g().coin*(S.m==='wd'?S.bet:1);
 const prize=(x,key)=>key==='wild'&&S.bet===3?Math.floor(S.jp):x*stake();
 const save=()=>{try{localStorage.setItem('bandits',JSON.stringify(S))}catch{}};
-const cash=c=>c<100?c+'¢':'$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2});
+const cash=c=>c<100?c+'¢':'$'+(c/100).toLocaleString(loc(),{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* ---------- Number displays: seven-segment lamps or enamel counter wheels ---------- */
@@ -356,10 +378,10 @@ function digits(el,c,min,whole){
     x+=22}
   el.innerHTML=`<svg viewBox="-2 0 ${x+2} 32" stroke-width="3.4" stroke-linecap="round" aria-hidden="true">${o}</svg>`}
 // Total winnings: every honest win on every machine, ever. Each rank starts at the amount beside it, in dollars.
-const RANKS=[[0,'Newcomer'],[10,'Regular'],[50,'Lucky charm'],[200,'Card shark'],[750,'High roller'],[2500,'Big shot'],[10000,'Casino legend']];
+const RANKS=[[0,['Newcomer','Pendatang baru']],[10,['Regular','Pelanggan tetap']],[50,['Lucky charm','Jimat hoki']],[200,['Card shark','Jago kartu']],[750,['High roller','Kelas kakap']],[2500,['Big shot','Bos besar']],[10000,['Casino legend','Legenda kasino']]];
 const rankOf=c=>RANKS.findLastIndex(x=>c>=x[0]*100);
-function total(){const i=rankOf(shown),a=RANKS[i],b=RANKS[i+1];$('tv').textContent='$'+(shown/100).toLocaleString('en-US',{minimumFractionDigits:2});
-  $('rank').textContent=a[1];$('goal').textContent=b?`${cash(b[0]*100-shown)} to ${b[1]}`:'Top rank. The house salutes you';$('bar').style.width=(b?(shown/100-a[0])/(b[0]-a[0])*100:100)+'%'}
+function total(){const i=rankOf(shown),a=RANKS[i],b=RANKS[i+1];$('tv').textContent='$'+num(shown/100,2);
+  $('rank').textContent=tr(a[1]);$('goal').textContent=b?T(`${cash(b[0]*100-shown)} to ${b[1][0]}`,`${cash(b[0]*100-shown)} lagi ke ${b[1][1]}`):T('Top rank. The house salutes you','Peringkat tertinggi. Salut!');$('bar').style.width=(b?(shown/100-a[0])/(b[0]-a[0])*100:100)+'%'}
 function meters(){total();digits($('mc'),shown,7);digits($('mb'),S.tok,2,true);digits($('mw'),winShown,5);if(S.m==='wd')digits($('jpm'),frozen||Math.floor(S.jp),8)}
 const say=(t,loud)=>{$('msg').textContent=t;if(loud)$('live').textContent=t};
 
@@ -378,7 +400,7 @@ mt:()=>`<ellipse cx="300" cy="702" rx="260" ry="16" fill="#0004"/>
 <use class="pal" href="#s-cap" x="236" y="62" width="98" height="98"/><use class="pal" href="#s-red" x="106" y="62" width="112" height="112"/><use class="pal" href="#s-tee" x="352" y="60" width="116" height="116"/>
 <ellipse cx="285" cy="196" rx="222" ry="40" fill="#23262c"/><ellipse cx="285" cy="193" rx="216" ry="36" fill="#343941"/>
 <use href="#plate" x="150" y="134" width="54" height="54"/><use href="#plate" x="258" y="126" width="54" height="54"/><use href="#plate" x="372" y="134" width="54" height="54"/><use href="#s-cola" x="212" y="142" width="36" height="36"/><use href="#s-juice" x="326" y="140" width="36" height="36"/></g>
-<path d="M150 176H420Q430 176 430 186V210Q430 220 420 220H150Q140 220 140 210V186Q140 176 150 176Z" fill="#0a5fae" stroke="#fff" stroke-width="4"/><text x="285" y="208" text-anchor="middle" font-family="Lilita One,Impact,sans-serif" font-size="29" fill="#fff">Meatball Night</text>
+<path d="M150 176H420Q430 176 430 186V210Q430 220 420 220H150Q140 220 140 210V186Q140 176 150 176Z" fill="#0a5fae" stroke="#fff" stroke-width="4"/><text x="285" y="208" text-anchor="middle" font-family="Lilita One,Impact,sans-serif" font-size="29" fill="#fff">${T('Meatball Night','Malam Bakso')}</text>
 ${frame('url(#birch)','#14202c')}<path d="M88 314 110 330 88 346ZM482 314 460 330 482 346Z" fill="#d8202c"/>
 <path d="M107 440H463V510H107Z" fill="#083a6b"/>
 <rect x="107" y="517" width="356" height="46" rx="10" fill="url(#birch)"/><rect x="113" y="522" width="344" height="36" rx="6" fill="#fff"/>
@@ -388,7 +410,7 @@ lb:()=>`<ellipse cx="300" cy="700" rx="260" ry="16" fill="#0004"/>
 <g id="bellknob"><rect x="279" y="30" width="12" height="32" fill="#8a5510"/><path d="M245 50Q247 12 285 12T325 50Z" fill="url(#brass)"/><path d="M256 42Q260 22 278 19" stroke="#fff6cf" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="285" cy="9" r="6" fill="#d79b32"/></g>
 <path d="M75 214Q82 58 285 54 488 58 495 214V660H75Z" fill="url(#iron)"/><path d="M88 216Q96 72 285 68 474 72 482 216V647H88Z" fill="none" stroke="#8d959e" stroke-width="3"/><path d="M470 130Q490 170 495 214V660H470Z" fill="#0004"/>
 <path id="la" d="M122 186Q285 44 448 186" fill="none"/><text font-family="Rye,Georgia,serif" font-size="47" fill="url(#brass)" text-anchor="middle"><textPath href="#la" startOffset="50%">Liberty Bell</textPath></text>
-<path d="M176 158H394L408 183 394 208H176L162 183Z" fill="url(#brass)"/><path d="M181 164H389L400 183 389 202H181L170 183Z" fill="#7b1d22"/><text x="285" y="191" text-anchor="middle" font-family="Rye,Georgia,serif" font-size="19" fill="#fff1dc">Three bells pay 50¢</text>
+<path d="M176 158H394L408 183 394 208H176L162 183Z" fill="url(#brass)"/><path d="M181 164H389L400 183 389 202H181L170 183Z" fill="#7b1d22"/><text x="285" y="191" text-anchor="middle" font-family="Rye,Georgia,serif" font-size="19" fill="#fff1dc">${T('Three bells pay 50¢','Tiga lonceng 50¢')}</text>
 ${frame('url(#brass)','#1a1210')}
 <rect x="107" y="517" width="356" height="46" rx="6" fill="url(#brass)"/><rect x="113" y="522" width="344" height="36" rx="3" fill="#fbeed3"/>
 ${tray('url(#brass)','#4a4038')}
@@ -469,22 +491,22 @@ function rain(){if(calm.matches)return;cancelAnimationFrame(rainId);const c=$('f
     if(live)rainId=requestAnimationFrame(f);else x.clearRect(0,0,w,h)};rainId=requestAnimationFrame(f)}
 
 /* ---------- One pull ---------- */
-const lines=()=>g().rows.reduce((o,r)=>(o[r[0]]=r[2],o),{});
+const lines=()=>g().rows.reduce((o,r)=>(o[r[0]]=tr(r[2]),o),{});
 async function spin(){
   if(busy||!$('big').hidden||!$('quiz').hidden||!$('rush').hidden)return;clearTimeout(timer);audio();
-  refill();const cost=stake(),used=S.m==='wd'?S.bet:1;
-  if(S.tok<used){const was=auto;setAuto(false);say(S.tok?'Not enough tokens for that bet':'Out of tokens',true);if(!S.tok&&!was)ask();return}
+  refill();const cost=stake(),used=rig?0:S.m==='wd'?S.bet:1;
+  if(S.tok<used){const was=auto;setAuto(false);say(S.tok?T('Not enough tokens for that bet','Token kurang untuk taruhan itu'):T('Out of tokens','Token habis'),true);if(!S.tok&&!was)ask();return}
   busy=true;endOffer();lock();
   const rigged=rig,manual=!auto;setRig(false);
   const fixed=rigged&&(g().fix?.()??Array(3).fill(g().jack)),stops=g().strips.map((s,i)=>fixed?s.findIndex(x=>x[0]===fixed[i]):draw(s)),syms=stops.map((s,i)=>g().strips[i][s][0]);
-  if(S.m==='wd')S.jp+=cost*.03;
+  if(S.m==='wd'&&!rigged)S.jp+=cost*.03;
   const[x,key,wilds]=g().pay(syms),won=x?prize(x,key):0,jack=key===g().jack;
   // Settle the books now, so closing the page mid-spin loses nothing. The meters catch up later.
   S.tok-=used;if(S.tok<FULL)S.due||=Date.now()+EVERY;if(!rigged)S.heat=Math.min(HEAT,S.heat+(won?2:1));if(!rigged)S.cash+=won;if(!rigged&&jack&&S.m==='wd'&&S.bet===3)S.jp=RESET;
   if(!rigged){const s=stat();s.n++;s.in+=cost;s.out+=won;s.best=Math.max(s.best,won)}
   save();tokens();winShown=0;const hold=!rigged&&jack&&S.m==='wd'&&S.bet===3?won:0;
   if(hold)frozen=hold;meters();
-  $('tray').textContent='';$('cab').className='go';$('rows').querySelector('.on')?.classList.remove('on');say(rigged?'The fix is in':'Good luck');$('talk').className='';
+  $('tray').textContent='';$('cab').className='go';$('rows').querySelector('.on')?.classList.remove('on');say(rigged?T('Demo pull','Tarikan demo'):T('Good luck','Semoga beruntung'));$('talk').className='';
   await swing();
   const hot=l=>g().fix?new Set(l.filter(pal)).size:l.filter(s=>g().hot.includes(s)).length; // how many jackpot symbols are in place
   await roll(stops,hot(syms.slice(0,2))===2);
@@ -492,8 +514,8 @@ async function spin(){
   if(won)await award(won,key,wilds,rigged);
   else{
     const n=rigged||!manual?null:best(stops);
-    if(n&&Math.random()<NUDGE){offer={stops};say('Nudge! There is a win in there',true);talk('nudge');snd.bell()}
-    else{say(near?g().near??'So close':'No win. Pull again',true);if(near||Math.random()<.4)talk(near?'near':'lose')}}
+    if(n&&Math.random()<NUDGE){offer={stops};say(T('Nudge! There is a win in there','Geser! Ada hadiah di situ'),true);talk('nudge');snd.bell()}
+    else{say(near?tr(g().near)??T('So close','Nyaris!'):T('No win. Pull again','Belum menang. Tarik lagi'),true);if(near||Math.random()<.4)talk(near?'near':'lose')}}
   $('cab').classList.toggle('won',!!won);settle();
   if(!rigged)event({pull:1,won,syms,m:S.m});
   if(won&&jack)jackpot(won,rigged);
@@ -502,16 +524,16 @@ async function spin(){
 async function award(won,key,wilds,rigged){
   const jack=key===g().jack;$('cab').className='won';
   [...$('rows').children].find(r=>r.dataset.k===key)?.classList.add('on');
-  say(jack?'Jackpot!':lines()[key]+(wilds?`, ${wilds===2?'four times':'doubled'}`:'')+': '+cash(won),true);talk(jack?'big':'win');
+  say(jack?'Jackpot!':lines()[key]+(wilds?`, ${wilds===2?T('four times','empat kali lipat'):T('doubled','dua kali lipat')}`:'')+': '+cash(won),true);talk(jack?'big':'win');
   const n=Math.min(jack?36:30,Math.max(1,Math.round(won/g().coin)));
   if(jack){$('cab').classList.add('ring');snd.jackpot();rain()}else{snd.win();if(S.m==='lb'){snd.bell();$('cab').classList.add('ring');setTimeout(()=>$('cab').classList.remove('ring'),500)}}
   const base=shown;if(!rigged)lift();
   for(let k=1;k<=n;k++){drop(k-1);snd.coin();winShown=Math.round(won*k/n);if(!rigged)shown=base+winShown;meters();await wait(calm.matches?0:Math.max(28,110-n*3))}
   if(!rigged)ranked(base,base+won)}
 const lift=()=>{$('total').className='';void $('total').offsetWidth;$('total').className='up'};
-function ranked(a,b){const now=rankOf(b);if(now>rankOf(a))toast('New rank: '+RANKS[now][1])}
-function settle(){shown=S.cash;frozen=0;meters();tally();odds();busy=false;lock();save()}
-function jackpot(won,rigged){setAuto(false);$('bign').textContent=cash(won);$('bigt').textContent=(rigged?'You rigged it, so it doesn\'t count toward your total. ':`Total winnings: ${cash(S.cash)}. `)+(S.m==='wd'&&S.bet<3?'Nice, but a 3-token bet would have won the progressive.':g().big);$('big').hidden=false;$('bigb').focus()}
+function ranked(a,b){const now=rankOf(b);if(now>rankOf(a))toast(T('New rank: ','Peringkat baru: ')+tr(RANKS[now][1]))}
+function settle(){shown=S.cash;frozen=0;meters();tally();odds();busy=false;lock();save();queue()}
+function jackpot(won,rigged){setAuto(false);$('bign').textContent=cash(won);$('bigt').textContent=(rigged?T('This was a free demo, so it isn\'t added to your total. ','Ini cuma demo gratis, jadi tidak ditambahkan ke total kamu. '):T('Total winnings: ','Total kemenangan: ')+cash(S.cash)+'. ')+(S.m==='wd'&&S.bet<3?T('Nice, but a 3-token bet would have won the progressive.','Mantap, tapi taruhan 3 token akan memenangkan jackpot progresif.'):tr(g().big));$('big').hidden=false;$('bigb').focus()}
 
 /* ---------- Nudges: move one reel one stop to rescue a losing pull ---------- */
 const NUDGE=.5; // how often a losing pull that one nudge could fix gets that nudge
@@ -528,15 +550,19 @@ async function nudge(i,d){
   if(won){S.cash+=won;const t=stat();t.out+=won;t.best=Math.max(t.best,won);save()}
   snd.tick();if(!calm.matches)await new Promise(r=>{const t0=performance.now(),f=t=>{const u=Math.min(1,Math.max(0,(t-t0)/170));pos[i]=a+d*u*u*(3-2*u);place(i);u<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
   pos[i]=st[i];place(i);snd.stop(i);
-  if(won)await award(won,key,wilds,false);else{say('Wrong nudge. The win got away',true);talk('lose')}
+  if(won)await award(won,key,wilds,false);else{say(T('Wrong nudge. The win got away','Salah geser. Hadiahnya lolos'),true);talk('lose')}
   settle();if(won)event({won,nudge:1,m:S.m});if(won&&key===g().jack)jackpot(won,false)}
-$('nudges').innerHTML=[19.17,38.83,58.5].map((x,i)=>[-1,1].map(d=>`<button data-i="${i}" data-d="${d}" style="left:${x}%;top:${d<0?32.64:45.83}%" aria-label="Nudge reel ${i+1} ${d<0?'down':'up'}"><svg viewBox="0 0 40 30"><path d="${d<0?'M5 5H35L20 26Z':'M5 25H35L20 4Z'}" fill="#ffd21f" stroke="#10253c" stroke-width="4" stroke-linejoin="round"/></svg></button>`).join('')).join('');
+$('nudges').innerHTML=[19.17,38.83,58.5].map((x,i)=>[-1,1].map(d=>`<button data-i="${i}" data-d="${d}" style="left:${x}%;top:${d<0?32.64:45.83}%"><svg viewBox="0 0 40 30"><path d="${d<0?'M5 5H35L20 26Z':'M5 25H35L20 4Z'}" fill="#ffd21f" stroke="#10253c" stroke-width="4" stroke-linejoin="round"/></svg></button>`).join('')).join('');
 $('nudges').onclick=e=>{const b=e.target.closest('button');if(b)nudge(+b.dataset.i,+b.dataset.d)};
 
 /* ---------- Table talk ---------- */
-const SAY={win:['Get in!','More gravy!','That one was mine','Pass it here','Told you'],lose:['Nope','Carrots again?','One more','Who touched my plate?','I blame the lever','Not my fault'],near:['So close!','I saved you a seat!','Where is everyone?'],nudge:['Nudge it!','Look above the line','Look below the line... maybe','I can see it!'],big:['DINNER!','WOOO!','Drinks are on you!']};
+const SAY={win:[['Get in!','More gravy!','That one was mine','Pass it here','Told you'],['Mantap!','Tambah kuahnya!','Itu punyaku','Oper ke sini','Apa kubilang']],
+  lose:[['Nope','Carrots again?','One more','Who touched my plate?','I blame the lever','Not my fault'],['Yah...','Wortel lagi?','Sekali lagi','Siapa pegang piringku?','Salah tuasnya nih','Bukan salahku']],
+  near:[['So close!','I saved you a seat!','Where is everyone?'],['Dikit lagi!','Kursimu sudah kusimpan!','Yang lain mana?']],
+  nudge:[['Nudge it!','Look above the line','Look below the line... maybe','I can see it!'],['Geser dong!','Lihat di atas garis','Coba lihat bawahnya... mungkin','Aku lihat hadiahnya!']],
+  big:[['DINNER!','WOOO!','Drinks are on you!'],['MAKAN!','HOREEE!','Kamu yang traktir minum!']]};
 let talkId=0;
-function talk(k){if(S.m!=='mt')return;const i=rand(3),t=SAY[k];$('talk').textContent=t[rand(t.length)];$('talk').style.left=[27,47.5,68][i]+'%';$('talk').className='on';clearTimeout(talkId);talkId=setTimeout(()=>$('talk').className='',k==='nudge'?4000:1900)}
+function talk(k){if(S.m!=='mt')return;const i=rand(3),t=tr(SAY[k]);$('talk').textContent=t[rand(t.length)];$('talk').style.left=[27,47.5,68][i]+'%';$('talk').className='on';clearTimeout(talkId);talkId=setTimeout(()=>$('talk').className='',k==='nudge'?4000:1900)}
 let toasts=Promise.resolve();
 function toast(t){toasts=toasts.then(()=>{const e=$('toast');e.textContent=t;$('live').textContent=t;snd.win();const q=calm.matches?'translate(-50%,0)':'translate(-50%,-90px)';
   return e.animate([{transform:q,opacity:0},{transform:'translate(-50%,0)',opacity:1,offset:.12},{transform:'translate(-50%,0)',opacity:1,offset:.88},{transform:q,opacity:0}],{duration:2200}).finished.catch(()=>{})})}
@@ -546,23 +572,23 @@ function give(n){S.tok+=n;if(S.tok>=FULL)S.due=0}
 // [id, text, how many, tokens, what one event adds (-1 starts it over)]
 const count=(m,...x)=>e=>e.pull&&e.m===m?e.syms.filter(s=>x.includes(s)).length:0;
 const ORDERS=[
-  ['win3','Win 3 times',3,2,e=>e.won?1:0],['row','Win 2 pulls in a row',2,3,e=>e.pull?(e.won?1:-1):0],['nudge','Win with a nudge',1,2,e=>e.nudge?1:0],['pulls','Make 8 pulls',8,2,e=>e.pull?1:0],
-  ['ten','Win $10 or more in one go',1,3,e=>e.won>=1000?1:0],['pals','Land 3 friends on Meatball Night',3,2,count('mt',...PALS)],['juice','Land 3 juices on Meatball Night',3,2,count('mt','juice')],
-  ['bells','Land 2 bells on Liberty Bell',2,3,count('lb','bell')],['cherry','Land 4 cherries on Fruit machine',4,3,count('fr','cherry')],['seven','Land a seven on Double Wild',1,3,count('wd','seven')],
-  ['rush','Score 40 in a dinner rush',1,3,e=>e.rush>=40?1:0],['solve','Solve a logic puzzle',1,2,e=>e.solved?1:0]];
+  ['win3',['Win 3 times','Menang 3 kali'],3,2,e=>e.won?1:0],['row',['Win 2 pulls in a row','Menang 2 tarikan berturut-turut'],2,3,e=>e.pull?(e.won?1:-1):0],['nudge',['Win with a nudge','Menang dengan geseran'],1,2,e=>e.nudge?1:0],['pulls',['Make 8 pulls','Tarik tuas 8 kali'],8,2,e=>e.pull?1:0],
+  ['ten',['Win $10 or more in one go','Menang $10 atau lebih sekaligus'],1,3,e=>e.won>=1000?1:0],['pals',['Land 3 friends on Meatball Night','Dapatkan 3 teman di Malam Bakso'],3,2,count('mt',...PALS)],['juice',['Land 3 juices on Meatball Night','Dapatkan 3 jus di Malam Bakso'],3,2,count('mt','juice')],
+  ['bells',['Land 2 bells on Liberty Bell','Dapatkan 2 lonceng di Liberty Bell'],2,3,count('lb','bell')],['cherry',['Land 4 cherries on Fruit machine','Dapatkan 4 ceri di Mesin Buah'],4,3,count('fr','cherry')],['seven',['Land a seven on Double Wild','Dapatkan angka 7 di Double Wild'],1,3,count('wd','seven')],
+  ['rush',['Score 40 in a dinner rush','Raih 40 poin di Rebutan Bakso'],1,3,e=>e.rush>=40?1:0],['solve',['Solve a logic puzzle','Pecahkan soal logika'],1,2,e=>e.solved?1:0]];
 const order=id=>ORDERS.find(o=>o[0]===id);
 function deal(skip){while(S.ord.length<3){const o=ORDERS[rand(ORDERS.length)][0];if(o!==skip&&!S.ord.some(x=>x.id===o))S.ord.push({id:o,n:0})}}
 function event(e){S.ord.forEach((x,i)=>{const o=order(x.id),k=o[4](e);x.n=k<0?0:x.n+k;
-    if(x.n>=o[2]){give(o[3]);toast(`Order up! ${o[1]}: +${o[3]} tokens`);const keep=S.ord.filter(y=>y!==x);S.ord=keep;deal(x.id);const fresh=S.ord.pop();S.ord.splice(i,0,{...fresh,fresh:1})}});
+    if(x.n>=o[2]){give(o[3]);toast(T('Order up! ','Pesanan siap! ')+`${tr(o[1])}: +${o[3]} ${T('tokens','token')}`);const keep=S.ord.filter(y=>y!==x);S.ord=keep;deal(x.id);const fresh=S.ord.pop();S.ord.splice(i,0,{...fresh,fresh:1})}});
   orders();tokens();meters();save()}
-function orders(){$('orders').innerHTML=S.ord.map(x=>{const o=order(x.id),c=x.fresh?' class="new"':'';delete x.fresh;return`<div${c}><p>${o[1]}</p><p><span>${o[2]>1?`${x.n} of ${o[2]}`:'To do'}</span><b>+${o[3]} tokens</b></p></div>`}).join('')}
+function orders(){$('orders').innerHTML=S.ord.map(x=>{const o=order(x.id),c=x.fresh?' class="new"':'';delete x.fresh;return`<div${c}><p>${tr(o[1])}</p><p><span>${o[2]>1?`${x.n} ${T('of','dari')} ${o[2]}`:T('To do','Belum')}</span><b>+${o[3]} ${T('tokens','token')}</b></p></div>`}).join('')}
 
 /* ---------- Dinner rush: catch the meatballs ---------- */
-const HEAT=10,WHO={red:'White cap',cap:'Yellow cap',tee:'Spiky hair'},FOOD={ball:[1,.6],carrot:[2,.15],flag:[5,.07],lemon:[-3,.18]};
+const HEAT=10,WHO={red:['White cap','Topi putih'],cap:['Yellow cap','Topi kuning'],tee:['Spiky hair','Rambut jabrik']},FOOD={ball:[1,.6],carrot:[2,.15],flag:[5,.07],lemon:[-3,.18]};
 let R=null;
-function heat(){const f=S.heat>=HEAT;$('rushb').className=f?'full':'';$('rushb').disabled=!f||busy;$('rushl').textContent=f?'Dinner rush! Play now':`Dinner rush ${S.heat} of ${HEAT}`;$('rushf').style.width=S.heat/HEAT*100+'%'}
+function heat(){const f=S.heat>=HEAT;$('rushb').className=f?'full':'';$('rushb').disabled=!f||busy;$('rushl').textContent=f?T('Dinner rush! Play now','Rebutan Bakso! Main sekarang'):T(`Dinner rush ${S.heat} of ${HEAT}`,`Rebutan Bakso ${S.heat} dari ${HEAT}`);$('rushf').style.width=S.heat/HEAT*100+'%'}
 function openRush(){if(busy||S.heat<HEAT)return;setAuto(false);endOffer();audio();$('field').textContent='';$('rs').textContent=0;$('rc').textContent='×1';$('rt').textContent=20;
-  $('rmenu').innerHTML=`<h2 id="rh">Dinner rush</h2><p>Slide to catch the food and dodge the lemons. Every four catches in a row raise your multiplier.</p><div class="key">${Object.entries(FOOD).map(([k,v])=>`<span>${use(k)}${v[0]>0?'+':'−'}${Math.abs(v[0])}</span>`).join('')}</div><p>Points pay 10¢ each. Score 40 for 2 tokens, 80 for 4.</p><div class="who">${PALS.map(k=>`<button data-who="${k}">${use(k)}${WHO[k]}<small>Best ${S.top[k]??0}</small></button>`).join('')}</div>`;
+  $('rmenu').innerHTML=`<h2 id="rh">${T('Dinner rush','Rebutan Bakso')}</h2><p>${T('Slide to catch the food and dodge the lemons. Every four catches in a row raise your multiplier.','Geser untuk menangkap makanan dan hindari lemon. Tiap empat tangkapan beruntun menaikkan pengali.')}</p><div class="key">${Object.entries(FOOD).map(([k,v])=>`<span>${use(k)}${v[0]>0?'+':'−'}${Math.abs(v[0])}</span>`).join('')}</div><p>${T('Points pay 10¢ each. Score 40 for 2 tokens, 80 for 4.','Tiap poin bernilai 10¢. Raih 40 untuk 2 token, 80 untuk 4.')}</p><div class="who">${PALS.map(k=>`<button data-who="${k}">${use(k)}${tr(WHO[k])}<small>${T('Best','Terbaik')} ${S.top[k]??0}</small></button>`).join('')}</div>`;
   $('rmenu').hidden=false;$('rush').hidden=false;$('rmenu').querySelector('button').focus()}
 function play(who){
   const f=$('field'),W=f.clientWidth,H=f.clientHeight,me=document.createElement('div'),size=Math.min(60,W*.15);
@@ -583,7 +609,7 @@ function tick(now){
     const v=FOOD[i.k][0];
     if(was<r.plate&&i.y>=r.plate&&Math.abs(i.x-r.x)<50+r.size*.25){
       if(v>0){r.run++;const g=v*mult();r.score+=g;pop('+'+g,i.x,r.plate);tone(420*2**(Math.min(r.run,20)/12),.12,.1,'triangle');if(v===5)snd.coin()}
-      else{r.score=Math.max(0,r.score+v);r.run=0;pop('Sour!',i.x-20,r.plate);tone(130,.25,.2,'sawtooth');if(!calm.matches)$('rbox').animate([{translate:'0 0'},{translate:'-8px 0'},{translate:'8px 0'},{translate:'0 0'}],180)}
+      else{r.score=Math.max(0,r.score+v);r.run=0;pop(T('Sour!','Asam!'),i.x-20,r.plate);tone(130,.25,.2,'sawtooth');if(!calm.matches)$('rbox').animate([{translate:'0 0'},{translate:'-8px 0'},{translate:'8px 0'},{translate:'0 0'}],180)}
       i.el.remove();return false}
     if(i.y>r.H+40){i.el.remove();if(v>0)r.run=Math.max(0,r.run-4);return false}
     return true});
@@ -592,9 +618,9 @@ function tick(now){
 function endRush(){
   const{score,who}=R,won=score*10,tk=score>=80?4:score>=40?2:0,old=S.top[who]??0,a=S.cash;R=null;$('field').textContent='';
   S.fun+=won;S.cash+=won;S.top[who]=Math.max(old,score);give(tk);shown=S.cash;save();
-  $('rmenu').innerHTML=`<h2 id="rh">${score} points</h2><p>${score>old?`A new best for ${WHO[who]}. `:''}That is ${cash(won)} for your total${tk?` and ${tk} tokens to play with`:'. Score 40 next time for tokens'}.</p><div class="who">${PALS.map(k=>`<span>${use(k)}${WHO[k]}<small>Best ${S.top[k]??0}</small></span>`).join('')}</div><button id="rdone">Back to the machine</button>`;
+  $('rmenu').innerHTML=`<h2 id="rh">${score} ${T('points','poin')}</h2><p>${score>old?T('A new best for ','Rekor baru untuk ')+tr(WHO[who])+'. ':''}${T(`That is ${cash(won)} for your total${tk?` and ${tk} tokens to play with`:'. Score 40 next time for tokens'}.`,`${cash(won)} masuk ke totalmu${tk?`, plus ${tk} token`:'. Raih 40 poin untuk dapat token'}.`)}</p><div class="who">${PALS.map(k=>`<span>${use(k)}${tr(WHO[k])}<small>${T('Best','Terbaik')} ${S.top[k]??0}</small></span>`).join('')}</div><button id="rdone">${T('Back to the machine','Kembali ke mesin')}</button>`;
   $('rmenu').hidden=false;$('rdone').focus();snd.win();if(score>=40)rain();
-  meters();tokens();lift();ranked(a,S.cash);event({rush:score})}
+  meters();tokens();lift();ranked(a,S.cash);event({rush:score});queue()}
 function shutRush(){$('rush').hidden=true;$('pull').focus({preventScroll:true})}
 $('rushb').onclick=openRush;
 $('rmenu').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.who?play(b.dataset.who):shutRush()};
@@ -602,44 +628,64 @@ const steer=e=>{if(R){R.dir=0;R.to=e.clientX-$('rbox').getBoundingClientRect().l
 $('rush').addEventListener('pointermove',steer);$('rush').addEventListener('pointerdown',steer);
 addEventListener('keyup',e=>{if(R&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))R.dir=0,R.to=R.x});
 
-/* ---------- Tokens: a free set every five minutes, or a math question for one now ---------- */
+/* ---------- Tokens: a free set every half hour, or a logic puzzle for one now ---------- */
 const left=()=>{const t=Math.max(0,Math.ceil((S.due-Date.now())/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 function fill(why){S.tok=Math.max(S.tok,FULL);S.due=0;save();tokens();meters();snd.coin();snd.coin(.07);snd.coin(.14);if(!busy)say(why,true)}
 function refill(){if(S.due>Date.now()+EVERY)S.due=Date.now()+EVERY; // the clock was moved back
-  if(S.due&&Date.now()>=S.due){fill('Ten fresh tokens');if(!$('quiz').hidden)shut()}}
+  if(S.due&&Date.now()>=S.due){fill(T('Ten fresh tokens','Sepuluh token baru'));if(!$('quiz').hidden)shut()}}
 function tokens(){
   $('pips').innerHTML=Array.from({length:FULL},(_,i)=>`<i class="${i<S.tok?'on':''}"></i>`).join('');
-  $('tt').textContent=S.due?`${S.tok} left, free set in ${left()}`:S.tok>FULL?S.tok+' tokens':'10 free tokens';
+  $('tt').textContent=S.due?T(`${S.tok} left, free set in ${left()}`,`Sisa ${S.tok}, gratis lagi ${left()}`):S.tok>FULL?S.tok+T(' tokens',' token'):T('10 free tokens','10 token gratis');
   $('add').disabled=busy||S.tok>=FULL;heat();showOffer();
-  $('qt').textContent=`Work this out for ${FULL} tokens now, or wait ${left()} for free ones.`}
-const from=(a,b)=>a+rand(b-a+1),one=a=>a[rand(a.length)],nth=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]??'th');
-// Each puzzle gives [question, answer, why]. The work is in seeing how to set it up, not in the arithmetic.
+  $('qt').textContent=T(`Work this out for ${FULL} tokens now, or wait ${left()} for free ones.`,`Pecahkan ini untuk ${FULL} token sekarang, atau tunggu ${left()} untuk yang gratis.`)}
+const from=(a,b)=>a+rand(b-a+1),one=a=>a[rand(a.length)],until=(make,ok)=>{for(;;){const x=make();if(ok(x))return x}},fact=n=>n<2?1:n*fact(n-1);
+// Each puzzle gives [question, answer, why], with the texts as [English, Indonesian]. The work is in seeing how to set it up.
 const PUZZLES=[
-  ()=>{const a=from(2,9),d=from(2,5),k=from(2,4),q=[a];for(let i=0;i<5;i++)q.push(q[i]+d+k*i);return[`What comes next? ${q.slice(0,5).join(', ')}, …`,q[5],`the gaps grow by ${k} each time`]},
-  ()=>{const q=[from(1,5),from(3,8)];while(q.length<7)q.push(q.at(-1)+q.at(-2));return[`What comes next? ${q.slice(0,6).join(', ')}, …`,q[6],'each number is the two before it added together']},
-  ()=>{const k=from(1,4),a=from(k+2,k+5),q=[a];while(q.length<7)q.push(q.length%2?q.at(-1)*2:q.at(-1)-k);return[`What comes next? ${q.slice(0,6).join(', ')}, …`,q[6],`it doubles, then drops by ${k}, over and over`]},
-  ()=>{const k=from(3,5),b=from(Math.ceil(22/(k-1)),Math.ceil(22/(k-1))+4),y=(k-2)*b;return[`A mother is ${k} times as old as her child. In ${y} years she will be exactly twice as old. How old is the child now?`,b,`the mother is ${k*b}, and in ${y} years they will be ${k*b+y} and ${b+y}`]},
-  ()=>{const a=from(4,12),b=from(3,11);return[`A café has ${a+b} seats, some three-legged stools and some four-legged chairs. There are ${3*a+4*b} legs in all. How many are chairs?`,b,`all stools would give ${3*(a+b)} legs, and each chair adds one more`]},
-  ()=>{const n=from(5,12);return[`Everyone at a party shook hands once with everyone else. There were ${n*(n-1)/2} handshakes. How many people were there?`,n,`${n} people each shake ${n-1} hands, and every handshake is shared by two`]},
-  ()=>{const[a,b,c]=[from(4,9),from(4,9),from(4,9)];return[`A dark drawer holds ${a} red, ${b} blue and ${c} black socks, all loose. How many must you take out to be certain of two black ones?`,a+b+2,`the first ${a+b} could all be red or blue`]},
-  ()=>{const u=from(4,7),d=from(1,u-2),n=from(4,8),h=u+(n-1)*(u-d);return[`A snail climbs ${u} m up a wall each day and slides back ${d} m each night. The wall is ${h} m high. On which day does it reach the top?`,n,`it gains ${u-d} m a day, but on the last day it is over the top before it can slide`]},
-  ()=>{const a=from(1,5),k=from(2,9-a),b=a+k;return[`The digits of a two-digit number add up to ${a+b}. Swap them and the number grows by ${9*k}. What is the number?`,10*a+b,`swapping gives ${10*b+a}, which is ${9*k} more`]},
-  ()=>{const t=from(4,9),a=from(3,8),m=10*from(3,9);return[`${a} cooks take ${t} minutes to make ${a} plates of meatballs. How many minutes do ${m} cooks take to make ${m} plates?`,t,`each cook makes one plate in ${t} minutes, however many cooks there are`]},
-  ()=>{const x=from(3,9),e=from(2,6);return[`Three friends ate ${5*x+e} meatballs. The second ate twice as many as the first, and the third ate ${e} more than the second. How many did the third eat?`,2*x+e,`they ate ${x}, ${2*x} and ${2*x+e}`]},
-  ()=>{const a=from(3,5),c=from(2,6),b=from(a+2,10);return[`Sawing a log into ${a} pieces takes ${(a-1)*c} minutes. At the same speed, how many minutes does it take to saw one into ${b} pieces?`,(b-1)*c,`${a} pieces need ${a-1} cuts of ${c} minutes, and ${b} pieces need ${b-1}`]},
-  ()=>{const b=from(2,9),d=10*from(1,5);return[`A cap and a badge cost $${d+2*b} together. The cap costs $${d} more than the badge. How many dollars is the badge?`,b,`the cap is $${d+b}, and the badge $${b}`]},
-  ()=>{const n=from(15,40),[w,k]=one([['a quarter',2],['an eighth',3]]);return[`Lily pads double in area every day and cover the whole pond on day ${n}. On which day did they cover ${w} of it?`,n-k,`going back one day halves them, so ${w} is ${k} days earlier`]},
-  ()=>{const n=from(19,60);return[`${n} players enter a knockout contest. Each match has one winner and the loser goes home. How many matches does it take to find the champion?`,n-1,`everyone but the champion loses exactly once`]},
-  ()=>{const a=from(4,12),b=from(4,12),c=from(2,7);return[`You are ${nth(a)} from the front of a queue. Your friend is behind you, ${nth(b)} from the back, with ${c} people between you. How many are in the queue?`,a+b+c,`${a} up to you, ${c} between, then ${b} from your friend to the end`]}];
+  ()=>{const[a,b]=until(()=>[from(3,30),from(3,30)],([a,b])=>a<b&&a*b%(a+b)===0),t=a*b/(a+b);
+    return[[`One cook makes the whole batch in ${a} minutes. Another needs ${b} minutes. If they work together, how many minutes does it take?`,`Seorang koki menyelesaikan semua pesanan dalam ${a} menit. Koki lain butuh ${b} menit. Kalau bekerja bersama, berapa menit yang dibutuhkan?`],t,[`each minute they finish 1/${a} + 1/${b} of it, which is 1/${t}`,`tiap menit mereka menyelesaikan 1/${a} + 1/${b} bagian, yaitu 1/${t}`]]},
+  ()=>{const[u,v]=until(()=>[5*from(4,18),5*from(4,18)],([u,v])=>u<v&&2*u*v%(u+v)===0),t=2*u*v/(u+v);
+    return[[`You drive to town at ${u} km/h and come back along the same road at ${v} km/h. What is your average speed for the whole trip, in km/h?`,`Kamu berkendara ke kota dengan kecepatan ${u} km/jam dan pulang lewat jalan yang sama dengan ${v} km/jam. Berapa kecepatan rata-rata seluruh perjalanan, dalam km/jam?`],t,[`you spend longer at the slower speed, so it is less than halfway between`,`kamu lebih lama di kecepatan rendah, jadi hasilnya di bawah titik tengah`]]},
+  ()=>{const[a,c]=until(()=>[from(1,8),from(1,8)],([a,c])=>c>a&&a+c<=9),n=100*a+10*(a+c)+c;
+    return[[`In a three-digit number, the middle digit equals the other two added together. All three digits add up to ${2*(a+c)}. Reversing the number makes it ${99*(c-a)} bigger. What is the number?`,`Pada sebuah bilangan tiga angka, angka tengahnya sama dengan jumlah dua angka lainnya. Jumlah ketiga angkanya ${2*(a+c)}. Jika dibalik, bilangan itu bertambah ${99*(c-a)}. Bilangan berapakah itu?`],n,[`the middle digit is ${a+c}, half the sum, and the outer two differ by ${c-a}`,`angka tengahnya ${a+c}, setengah dari jumlahnya, dan dua angka luar berselisih ${c-a}`]]},
+  ()=>{const n=from(11,104);
+    return[[`What is the smallest whole number that leaves a remainder of ${n%3} when divided by 3, ${n%5} when divided by 5, and ${n%7} when divided by 7?`,`Berapa bilangan bulat terkecil yang bersisa ${n%3} jika dibagi 3, bersisa ${n%5} jika dibagi 5, dan bersisa ${n%7} jika dibagi 7?`],n,[`it is the only number below 105 that fits all three`,`hanya itu bilangan di bawah 105 yang memenuhi ketiganya`]]},
+  ()=>{const k=from(3,12);
+    return[[`Ani is twice as old as Budi was when Ani was as old as Budi is now. Their ages add up to ${7*k}. How old is Ani?`,`Umur Ani sekarang dua kali umur Budi ketika Ani seumur Budi sekarang. Jumlah umur mereka ${7*k}. Berapa umur Ani?`],4*k,[`Budi is ${3*k}, and ${k} years ago Ani was ${3*k} and Budi was ${2*k}`,`Budi berumur ${3*k}, dan ${k} tahun lalu Ani berumur ${3*k} dan Budi ${2*k}`]]},
+  ()=>{const n=from(4,10);
+    return[[`At a party of couples, everyone shook hands with everyone except their own partner. There were ${2*n*(n-1)} handshakes. How many people were there?`,`Di sebuah pesta yang dihadiri para pasangan, setiap orang berjabat tangan dengan semua orang kecuali pasangannya sendiri. Ada ${2*n*(n-1)} jabat tangan. Berapa orang yang hadir?`],2*n,[`each of ${2*n} people shook ${2*n-2} hands, and every handshake is shared by two`,`masing-masing dari ${2*n} orang menjabat ${2*n-2} tangan, dan tiap jabat tangan dihitung untuk dua orang`]]},
+  ()=>{const[k,c]=until(()=>[from(4,6),[from(1,9),from(1,9),from(1,9),from(1,9)]],([k,c])=>Math.max(...c)>=k&&Math.min(...c)<k-1),w=c.map(x=>Math.min(x,k-1)),t=w.reduce((a,b)=>a+b)+1;
+    return[[`A dark drawer holds ${c[0]} red, ${c[1]} blue, ${c[2]} green and ${c[3]} black socks, all loose. How many must you take out to be certain of ${k} in the same colour?`,`Sebuah laci gelap berisi ${c[0]} kaus kaki merah, ${c[1]} biru, ${c[2]} hijau, dan ${c[3]} hitam yang tercampur. Berapa yang harus kamu ambil agar pasti mendapat ${k} dengan warna yang sama?`],t,[`at worst you draw ${w.join(' + ')} without a set, and the next one completes it`,`paling sial kamu mengambil ${w.join(' + ')} tanpa hasil, lalu satu lagi pasti melengkapinya`]]},
+  ()=>{const[k,e,n]=until(()=>{const k=from(2,9),e=k+from(2,9),b=2*(e-k),c=2*(b-k);return[k,e,2*(c-k),b,c]},([k,e,n,b,c])=>b>k&&c>k&&n<=120);
+    return[[`At every stop, half the passengers on a bus get off, and then ${k} people get on. After three stops there are ${e} on board. How many were on the bus at the start?`,`Di setiap halte, setengah penumpang bus turun, lalu ${k} orang naik. Setelah tiga halte ada ${e} orang di dalam bus. Berapa penumpang bus itu pada awalnya?`],n,[`work backwards: take away ${k}, then double, three times over`,`hitung mundur: kurangi ${k}, lalu kalikan dua, sebanyak tiga kali`]]},
+  ()=>{const[a,b]=until(()=>[from(4,20),from(2,15)],([a,b])=>a!==b);
+    return[[`Two caps and three badges cost $${2*a+3*b}. Three caps and two badges cost $${3*a+2*b}. How many dollars is one cap?`,`Dua topi dan tiga lencana berharga $${2*a+3*b}. Tiga topi dan dua lencana berharga $${3*a+2*b}. Berapa dolar harga satu topi?`],a,[`five of each cost $${5*(a+b)}, so a cap and a badge are $${a+b} together, and the badge is $${b}`,`lima topi dan lima lencana berharga $${5*(a+b)}, jadi satu topi dan satu lencana $${a+b}, dan lencananya $${b}`]]},
+  ()=>{const h=from(1,12),m=2*from(1,29),H=30*(h%12)+m/2,d=Math.abs(H-6*m),t=h+':'+String(m).padStart(2,'0');
+    return[[`A clock shows ${t}. What is the smaller angle between its hands, in degrees?`,`Sebuah jam menunjukkan pukul ${t}. Berapa derajat sudut terkecil antara kedua jarumnya?`],Math.min(d,360-d),[`the hour hand has crept on to ${H}°, and the minute hand is at ${6*m}°`,`jarum pendek sudah bergeser ke ${H}°, dan jarum panjang di ${6*m}°`]]},
+  ()=>{const n=from(110,480);
+    return[[`Numbering every page of a book, starting from 1, takes ${189+3*(n-99)} digits in all. How many pages does the book have?`,`Menomori semua halaman sebuah buku mulai dari 1 membutuhkan ${189+3*(n-99)} angka seluruhnya. Berapa jumlah halaman buku itu?`],n,[`pages 1 to 99 use 189 digits, and every page after that uses 3`,`halaman 1 sampai 99 memakai 189 angka, dan tiap halaman setelahnya memakai 3`]]},
+  ()=>{const[a,b]=until(()=>[from(2,5),from(2,5)],([a,b])=>a+b>4),t=fact(a+b)/fact(a)/fact(b);
+    return[[`A town is a grid ${a} blocks wide and ${b} blocks tall. Walking only right or up, how many different routes lead from the bottom left corner to the top right?`,`Sebuah kota berbentuk petak dengan lebar ${a} blok dan tinggi ${b} blok. Jika hanya boleh berjalan ke kanan atau ke atas, ada berapa rute berbeda dari pojok kiri bawah ke pojok kanan atas?`],t,[`every route is ${a+b} steps, and you choose which ${a} of them go right`,`tiap rute terdiri dari ${a+b} langkah, dan kamu memilih ${a} di antaranya yang ke kanan`]]},
+  ()=>{const n=from(4,6),k=rand(2),q=2*fact(n-1);
+    return[[`${n} friends sit in a row. Two of them ${k?'insist on sitting':'refuse to sit'} next to each other. How many different orders are possible?`,`${n} teman duduk berjajar. Dua di antaranya ${k?'harus':'tidak mau'} duduk bersebelahan. Ada berapa urutan duduk yang mungkin?`],k?q:fact(n)-q,k?[`treat the pair as one person: ${fact(n-1)} orders, times 2 for swapping them`,`anggap mereka satu orang: ${fact(n-1)} urutan, dikali 2 karena bisa bertukar`]:[`there are ${fact(n)} orders in all, and ${q} of them put the two together`,`ada ${fact(n)} urutan seluruhnya, dan ${q} di antaranya membuat mereka bersebelahan`]]},
+  ()=>{const n=from(60,200),[p,q]=one([[2,3],[2,5],[3,4],[3,5],[4,5],[2,7],[3,7],[5,6]]),f=x=>Math.floor(n/x);
+    return[[`How many whole numbers from 1 to ${n} can be divided evenly by ${p} or by ${q}, but not by both?`,`Ada berapa bilangan bulat dari 1 sampai ${n} yang habis dibagi ${p} atau ${q}, tetapi tidak habis dibagi keduanya?`],f(p)+f(q)-2*f(p*q),[`${f(p)} + ${f(q)}, minus the ${f(p*q)} shared ones twice`,`${f(p)} + ${f(q)}, dikurangi ${f(p*q)} yang sama sebanyak dua kali`]]},
+  ()=>{const a=from(2,9),d=from(2,6),e=from(2,6),b=3*e+from(2,9),q=[a,b,a+d,b-e,a+2*d,b-2*e,a+3*d];
+    return[[`What comes next? ${q.join(', ')}, …`,`Apa angka berikutnya? ${q.join(', ')}, …`],b-3*e,[`two sequences take turns: one goes up by ${d}, the other down by ${e}`,`ada dua deret bergantian: satu naik ${d}, satu lagi turun ${e}`]]},
+  ()=>{const q=[from(1,6)];while(q.length<6)q.push(2*q.at(-1)+q.length);
+    return[[`What comes next? ${q.slice(0,5).join(', ')}, …`,`Apa angka berikutnya? ${q.slice(0,5).join(', ')}, …`],q[5],[`each is double the one before, plus 1, then 2, then 3 and so on`,`tiap angka dua kali angka sebelumnya, ditambah 1, lalu 2, lalu 3, dan seterusnya`]]},
+  ()=>{const n=from(5,40);
+    return[[`${n} islanders stand in a line. Each one always lies or always tells the truth. The first says "Exactly 1 of us is a liar", the second says "Exactly 2 of us are liars", and so on, up to the last, who says "All ${n} of us are liars". How many liars are there?`,`${n} penduduk pulau berdiri berbaris. Masing-masing selalu berbohong atau selalu jujur. Yang pertama berkata "Tepat 1 dari kami pembohong", yang kedua "Tepat 2 dari kami pembohong", dan seterusnya sampai yang terakhir berkata "Semua ${n} dari kami pembohong". Ada berapa pembohong?`],n-1,[`they all disagree, so at most one is right, and they can't all be lying because then the last would be right`,`semua ucapan berbeda, jadi paling banyak satu yang benar, dan tidak mungkin semuanya bohong karena berarti yang terakhir benar`]]},
+  ()=>{const[p,q]=one([[99,98],[99,96],[98,96],[98,92],[96,92],[99,95],[98,90],[95,90]]),k=(100-q)/(100-p),t=from(5,40);
+    return[[`${k*t} kg of mushrooms are ${p}% water. After a day in the sun they are only ${q}% water. How many kg do they weigh now?`,`${k*t} kg jamur mengandung ${p}% air. Setelah sehari dijemur, kandungan airnya tinggal ${q}%. Berapa kg beratnya sekarang?`],t,[`the dry part never changes, but its share goes from ${100-p}% to ${100-q}%, so the total shrinks ${k} times`,`bagian keringnya tetap, tapi porsinya naik dari ${100-p}% menjadi ${100-q}%, jadi berat totalnya menyusut ${k} kali`]]}];
 let sum=null;
 let kind=-1;
-function next(){const old=kind;do kind=rand(PUZZLES.length);while(kind===old);sum=PUZZLES[kind]();$('qq').textContent=sum[0];$('ans').value=''}
+function next(){const old=kind;do kind=rand(PUZZLES.length);while(kind===old);sum=PUZZLES[kind]();$('qq').textContent=tr(sum[0]);$('ans').value=''}
 function ask(){next();$('qm').textContent='';tokens();$('quiz').hidden=false;$('ans').focus()}
 function shut(){$('quiz').hidden=true;$('pull').focus({preventScroll:true})}
 $('quiz').onsubmit=e=>{e.preventDefault();audio();const v=$('ans').value.trim();$('quiz').className='';
-  if(!/^\d+$/.test(v)){$('qm').textContent='Type your answer as a whole number.'}
-  else if(+v===sum[1]){shut();fill('Correct! Back to ten tokens');event({solved:1});return}
-  else{const was=sum;next();$('qm').textContent=`Not quite. It was ${was[1]}: ${was[2]}. Here is another.`;void $('quiz').offsetWidth;$('quiz').className='no'}
+  if(!/^\d+$/.test(v)){$('qm').textContent=T('Type your answer as a whole number.','Tulis jawabanmu sebagai bilangan bulat.')}
+  else if(+v===sum[1]){shut();fill(T('Correct! Back to ten tokens','Benar! Token penuh lagi'));event({solved:1});return}
+  else{const was=sum;next();$('qm').textContent=T(`Not quite. It was ${was[1]}: ${was[2][0]}. Here is another.`,`Belum tepat. Jawabannya ${was[1]}: ${was[2][1]}. Coba yang ini.`);void $('quiz').offsetWidth;$('quiz').className='no'}
   $('ans').focus()};
 $('qx').onclick=shut;
 setInterval(()=>{if(S.due){refill();tokens()}},500);
@@ -658,33 +704,107 @@ L.addEventListener('pointerup',drop1);L.addEventListener('pointercancel',drop1);
 L.addEventListener('click',()=>{if(L.skip){L.skip=false;return}spin()});
 
 /* ---------- Panels ---------- */
-function rows(){const r=g().rows;$('rows').innerHTML=r.map(([k,s,t,x])=>`<div data-k="${k}">${W(s).map(use).join('')}<span>${t}</span><b>${k==='wild'&&S.bet===3?'Progressive':cash(x*stake())}</b></div>`).join('');$('note').textContent=g().note}
+function rows(){const r=g().rows;$('rows').innerHTML=r.map(([k,s,t,x])=>`<div data-k="${k}">${W(s).map(use).join('')}<span>${tr(t)}</span><b>${k==='wild'&&S.bet===3?T('Progressive','Progresif'):cash(x*stake())}</b></div>`).join('');$('note').textContent=tr(g().note)}
 const rescue={}; // per machine: what perfect nudging adds, in multiples of the bet, and how often it wins
 function nudged(){return rescue[S.m]??=(()=>{let v=0,h=0,t=0;const s=g().strips;s[0].forEach((a,i)=>s[1].forEach((b,j)=>s[2].forEach((c,k)=>{const w=a[1]*b[1]*c[1];t+=w;if(g().pay([a[0],b[0],c[0]])[0])return;const n=best([i,j,k]);if(n){v+=w*n[0];h+=w}})));return{v:v/t*NUDGE,h:h/t*NUDGE}})()}
 function odds(){
   const s=g().strips,tot=s.map(r=>r.reduce((a,x)=>a+x[1],0)),all=tot.reduce((a,b)=>a*b);let paid=0,hits=0,jacks=0;
   for(const[a,p]of s[0])for(const[b,q]of s[1])for(const[c,r]of s[2]){const[x,k]=g().pay([a,b,c]);if(x){const w=p*q*r;hits+=w;paid+=w*prize(x,k);if(k===g().jack)jacks+=w}}
   const extra=nudged(),ret=(paid/all/stake()+extra.v)*100;
-  $('n1').textContent=ret.toFixed(1)+'%';$('n2').textContent='1 in '+(1/(hits/all+extra.h)).toFixed(1);$('n3').textContent='1 in '+Math.round(all/jacks).toLocaleString('en-US');
-  $('t1').textContent=`For every $100 worth of tokens, this machine pays about $${ret.toFixed(0)} over the long run if you spot the best nudge every time${S.m!=='wd'?'.':S.bet===3?', at the jackpot showing now.':' at this bet, which can\'t win the progressive.'}${ret>100?' No real casino would offer nudges this kind.':''}`;
-  $('t3').textContent=`The odds of the jackpot landing by itself on any pull, no matter what came before.`}
-function strips(){$('strips').innerHTML=g().strips.map(s=>`<div>${s.map(([x,w])=>`<div class="${g().hot.includes(x)?'j':''}">${use(x)}${S.m==='wd'?w:''}</div>`).join('')}</div>`).join('');$('stripnote').textContent=g().strip}
-function tally(){const s=stat();$('tally').innerHTML=[['Pulls',s.n.toLocaleString('en-US')],['Tokens used',(s.in/g().coin).toLocaleString('en-US')],['Won',cash(s.out)],['Biggest win',cash(s.best)],['Return so far',s.in?(s.out/s.in*100).toFixed(0)+'%':'No pulls yet']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}
-function lock(){for(const b of document.querySelectorAll('#tabs button,#bets button,#rig'))b.disabled=busy;$('pull').setAttribute('aria-disabled',busy&&!auto);$('pull').textContent=busy?'Spinning':'Pull';tokens()}
-function setAuto(v){auto=v;clearTimeout(timer);$('auto').setAttribute('aria-pressed',v);$('auto').textContent=v?'Stop auto':'Auto play'}
-function setRig(v){rig=v;$('rig').setAttribute('aria-pressed',v);$('rig').textContent=v?'Rigged. Pull!':'Rig a jackpot'}
+  const oneIn=T('1 in ','1 : ');$('n1').textContent=num(ret,1)+'%';$('n2').textContent=oneIn+num(1/(hits/all+extra.h),1);$('n3').textContent=oneIn+num(Math.round(all/jacks));
+  const wd=S.m==='wd',max=S.bet===3;
+  $('t1').textContent=T(`For every $100 worth of tokens, this machine pays about $${num(ret)} over the long run if you spot the best nudge every time${!wd?'.':max?', at the jackpot showing now.':' at this bet, which can\'t win the progressive.'}${ret>100?' No real casino would offer nudges this kind.':''}`,
+    `Untuk setiap token senilai $100, mesin ini membayar sekitar $${num(ret)} dalam jangka panjang jika kamu selalu menemukan geseran terbaik${!wd?'.':max?', dengan jackpot saat ini.':' pada taruhan ini, yang tidak bisa memenangkan jackpot progresif.'}${ret>100?' Tidak ada kasino sungguhan yang semurah hati ini.':''}`);
+  $('t3').textContent=T('The odds of the jackpot landing by itself on any pull, no matter what came before.','Peluang jackpot keluar sendiri di setiap tarikan, apa pun hasil sebelumnya.')}
+function strips(){$('strips').innerHTML=g().strips.map(s=>`<div>${s.map(([x,w])=>`<div class="${g().hot.includes(x)?'j':''}">${use(x)}${S.m==='wd'?w:''}</div>`).join('')}</div>`).join('');$('stripnote').textContent=tr(g().strip)}
+function tally(){const s=stat();$('tally').innerHTML=[[T('Pulls','Tarikan'),num(s.n)],[T('Tokens used','Token terpakai'),num(s.in/g().coin)],[T('Won','Dimenangkan'),cash(s.out)],[T('Biggest win','Kemenangan terbesar'),cash(s.best)],[T('Return so far','Pengembalian'),s.in?num(s.out/s.in*100)+'%':T('No pulls yet','Belum main')]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}
+function lock(){for(const b of document.querySelectorAll('#tabs button,#bets button,#rig'))b.disabled=busy;$('pull').setAttribute('aria-disabled',busy&&!auto);$('pull').textContent=busy?T('Spinning','Berputar'):T('Pull','Tarik');tokens()}
+function setAuto(v){auto=v;clearTimeout(timer);$('auto').setAttribute('aria-pressed',v);$('auto').textContent=v?T('Stop auto','Stop otomatis'):T('Auto play','Main otomatis')}
+function setRig(v){rig=v;$('rig').setAttribute('aria-pressed',v);$('rig').textContent=v?T('Ready. Pull!','Siap. Tarik!'):'Demo jackpot'}
 function setBet(b){endOffer();S.bet=b;for(const x of $('bets').children)x.setAttribute('aria-pressed',+x.dataset.b===b);rows();odds();meters();save()}
 function setMute(v){S.mute=v;$('mute').setAttribute('aria-pressed',!v);save()}
 function show(m){S.m=m;document.documentElement.dataset.m=m;for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.m===m);
   setAuto(false);setRig(false);pos=[0,0,0];winShown=0;$('art').innerHTML=ART[m]();drawArm(ang=0);buildReels();$('tray').textContent='';$('cab').className='';setBet(S.bet);strips();tally();
-  say(g().hello??(m==='lb'?'Drop a token, pull the handle':m==='fr'?'One token to play':'Bet 3 for the progressive'))}
+  say(tr(g().hello)??(m==='lb'?T('Drop a token, pull the handle','Masukkan token, tarik tuasnya'):m==='fr'?T('One token to play','Satu token sekali main'):T('Bet 3 for the progressive','Taruhan 3 untuk progresif')))}
 
-$('tabs').innerHTML=Object.entries(M).map(([k,v])=>`<button data-m="${k}">${v.name}<small>${v.year}</small></button>`).join('');
+/* ---------- Language: English is in the page, Indonesian is here ---------- */
+const ID={h1:'Bandit Bertangan Satu',tw:'Total kemenangan',win1:'Total',tok1:'Token',win2:'Menang',b1:'Taruh 1',b2:'Taruh 2',b3:'Taruh maks 3',add:'Isi ulang',pay:'Tabel hadiah',
+  bh:'Papan skor',bt1:'Total kemenangan',bt2:'Rebutan Bakso',h2odds:'Rahasia si bandar',p2:'Satu dari sekian tarikan ini membayar sesuatu, termasuk hadiah yang kamu dapat lewat geseran.',
+  h3reels:'Ketiga gulungan, dibentangkan',nn:'Geseran memindahkan satu gulungan satu posisi. Saat tarikan yang kalah hanya selisih satu geseran dari hadiah, kamu mendapat geseran itu separuh waktu. Main otomatis melewatinya.',h3luck:'Keberuntunganmu di mesin ini',
+  h2real:'Kisah di balik mesin ini',r0h:'Malam Bakso, meja untuk bertiga',r0p:'Satu makan malam yang dijadikan mesin slot: tiga teman, tiga piring bakso, segelas kola, jus jeruk, dan bendera kecil di atasnya. Dudukkan ketiga teman di garis untuk menang.',
+  r1h:'Liberty Bell, San Francisco, sekitar 1899',r1p:'Charles Fey, seorang mekanik, membuat mesin tiga gulungan pertama yang bisa membayar pemenang sendiri. Tiga lonceng menjatuhkan sepuluh koin lima sen, hadiah terbaiknya. Tabel hadiah di sini adalah miliknya: dari lima sen untuk dua tapal kuda sampai 50¢.',
+  r2h:'Mesin buah, sejak 1910',r2p:'Di tempat yang melarang hadiah uang, mesin ini menjual permen karet rasa buah. Rasanya menjadi simbol ceri, lemon, jeruk, dan plum, dan label pembuat permennya menjadi BAR. Sekitar 1930, pembuat mesin menambahkan jackpot: tumpukan koin di balik kaca yang bisa dilihat semua orang.',
+  r3h:'Jackpot progresif, sejak 1984',r3p:'Pada 1984 Inge Telnaes mematenkan cara memakai angka acak untuk menentukan posisi berhenti tiap gulungan, dengan sebagian posisi mendapat lebih banyak angka. Itulah yang memungkinkan jackpot raksasa. Megabucks menghubungkan mesin di seluruh Nevada pada 1986, dan pada 2003 satu mesin di Excalibur membayar $39,7 juta.',
+  foot:'Hanya untuk hiburan. Token gratis, kemenangannya pura-pura, dan tidak ada yang bisa dibeli atau diuangkan di sini. Kabinet, gulungan, dan semua tabel hadiah selain Liberty Bell adalah desain sendiri.',
+  more:'Baca lebih lanjut (bahasa Inggris): <a href="https://en.wikipedia.org/wiki/Liberty_Bell_(game)">Liberty Bell</a>, <a href="https://patents.google.com/patent/US4448419A/en">paten Telnaes</a>, <a href="https://www.lasvegasadvisor.com/question/megabucks-history/">sejarah Megabucks</a>.',
+  collect:'Ambil',qh:'Isi ulang token',qok:'Periksa jawaban',qx:'Nanti saja',hs:'Skor',hm:'Pengali',ht:'Waktu'},EN={};
+for(const e of document.querySelectorAll('[data-t]'))EN[e.dataset.t]=e.innerHTML;
+function setLang(l){S.lang=l;document.documentElement.lang=l;
+  for(const e of document.querySelectorAll('[data-t]'))e.innerHTML=(l==='id'?ID:EN)[e.dataset.t];
+  [...$('lang').children].forEach((e,i)=>e.className=(i===1)===(l==='id')?'on':'');
+  const label=(e,...t)=>e.setAttribute('aria-label',T(...t));
+  label($('lang'),'Ganti ke Bahasa Indonesia','Switch to English');label($('mute'),'Sound','Suara');label($('lever'),'Pull the lever','Tarik tuas');label($('tabs'),'Choose a machine','Pilih mesin');label($('bets'),'Bet','Taruhan');label($('orders'),'Orders','Pesanan');label($('strips'),'Reel strips','Isi gulungan');label($('jpm'),'Progressive jackpot','Jackpot progresif');label($('btabs'),'Rank by','Urutkan menurut');
+  for(const b of $('nudges').children){const i=+b.dataset.i+1,d=b.dataset.d<0;label(b,`Nudge reel ${i} ${d?'down':'up'}`,`Geser gulungan ${i} ke ${d?'bawah':'atas'}`)}
+  $('tabs').innerHTML=Object.entries(M).map(([k,v])=>`<button data-m="${k}">${tr(v.name)}<small>${tr(v.year)}</small></button>`).join('');
+  orders();show(S.m);lock();paint()}
+$('lang').onclick=()=>{if(!busy)setLang(T('id','en'))};
+
+/* ---------- Leaderboard: one shared row per player, only for those who join ---------- */
+// where: load, slow, off (no store in this view), ok, lost. may: false once we know this viewer can't write.
+let db=null,row=null,board=[],where='load',may=null,by='total',fresh=false,posting=false,postId=0,mine=null;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),amount=x=>Number.isFinite(x)&&x>0?x:0;
+const mineNow=()=>({name:S.nick,total:Math.max(S.cash,amount(mine?.total)),rush:Math.max(0,amount(mine?.rush),...Object.values(S.top))});
+function standings(){const me={...mineNow(),me:1};return[...board.filter(x=>x.id!==row?.id),me].sort((a,b)=>b[by]-a[by]||(a.me?-1:1))}
+function paint(){
+  const all=standings(),at=all.findIndex(x=>x.me),top=all[0][by]||1,posted=!!mine&&!!S.nick,show=all.slice(0,10);if(at>9)show.push(all[at]);
+  for(const b of $('btabs').children)b.setAttribute('aria-pressed',b.dataset.k===by);
+  $('blist').innerHTML=show.map(x=>`<li${x.me?' class="me"':''}><b>${all.indexOf(x)+1}</b><span>${esc(x.name||T('You','Kamu'))}${x.me?` <small>${posted?T('you','kamu'):T('only on this device','hanya di perangkat ini')}</small>`:''}</span><b>${by==='total'?'$'+num(x.total/100,2):num(x.rush)+' '+T('points','poin')}</b><i style="width:${x[by]/top*100}%"></i></li>`).join('');
+  $('bstat').textContent={load:T('Loading the leaderboard…','Memuat papan skor…'),slow:T('The leaderboard is taking a while. Your own score is safe on this device.','Papan skor agak lama dimuat. Skormu tetap aman di perangkat ini.'),
+    off:T('Sign in to Claude to see everyone\'s scores. Your own score is saved on this device.','Masuk ke Claude untuk melihat skor semua orang. Skormu tersimpan di perangkat ini.'),
+    lost:T('Lost the connection to the leaderboard. Reload the page to try again.','Koneksi ke papan skor terputus. Muat ulang halaman untuk mencoba lagi.'),
+    ok:board.length?'':T('Nobody has joined yet. Be the first.','Belum ada yang ikut. Jadilah yang pertama.')}[where];
+  const can=where==='ok'&&may!==false;
+  $('jh').textContent=posted?T(`Playing as ${S.nick}`,`Bermain sebagai ${S.nick}`):T('Join the leaderboard','Ikut papan skor');
+  $('jl').textContent=T('Nickname','Nama panggilan');$('jb').textContent=posted?T('Rename','Ganti'):T('Join','Ikut');$('leave').textContent=T('Leave the board','Keluar dari papan skor');
+  $('jl').hidden=$('nick').parentNode.hidden=!can;$('leave').hidden=!posted||!can;
+  if(!$('jn').dataset.hold)$('jn').textContent=where==='ok'&&may===false?T('You can see the scores but not post yours. Ask the owner of this page to invite you as an Editor.','Kamu bisa melihat skor, tapi belum bisa mengirim skormu. Minta pemilik halaman ini mengundangmu sebagai Editor.'):
+    can?T('Anyone signed in who has the link can see your nickname, total and best rush. Your score then updates by itself.','Siapa pun yang masuk dan punya tautan ini bisa melihat nama, total, dan skor terbaikmu. Setelah itu skormu diperbarui otomatis.'):'';
+  $('toboard').textContent=T('Leaderboard','Papan skor')+(where==='ok'&&posted?` #${myRank()}`:'')}
+const myRank=()=>[...board.filter(x=>x.id!==row?.id)].filter(x=>x.total>mineNow().total).length+1;
+function note(t){$('jn').dataset.hold=t?1:'';$('jn').textContent=t;paint()}
+function queue(){paint();if(!postId&&S.nick&&fresh&&may!==false)postId=setTimeout(()=>{postId=0;post()},4000)}
+// Send my row if it changed. One write at a time; scores only ever go up, whichever device sends them.
+async function post(){
+  if(!row||!fresh||!S.nick||posting||may===false)return false;const d=mineNow();
+  if(mine&&mine.name===d.name&&mine.total>=d.total&&mine.rush>=d.rush)return true;
+  posting=true;let ok=false;
+  try{await row.set(d);mine=d;ok=true}catch(e){if(e?.code==='invalid_argument')may=false}
+  posting=false;paint();if(ok&&S.nick&&(mineNow().total>d.total||S.nick!==d.name))queue();return ok}
+async function openBoard(){
+  const slow=setTimeout(()=>{if(where==='load'){where='slow';paint()}},10000),done=w=>{clearTimeout(slow);where=w;paint()};
+  if(!window.claude?.use)return done('off');
+  try{
+    const[d,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);if(!d)return done('off');
+    const uid=await u?.id();may=(await u?.can('data.write'))??null;db=d;
+    if(!uid&&!S.dev){S.dev='d-'+Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');save()}
+    row=db.doc('scores/'+(uid||S.dev));
+    db.collection('scores').limit(500).onSnapshot(q=>{
+      board=q.docs.map(x=>{const v=x.data()??{};return{id:x.id,name:String(v.name??'').slice(0,16),total:amount(v.total),rush:amount(v.rush)}}).filter(x=>x.name);
+      if(!q.metadata.fromCache){const was=fresh;fresh=true;if(!posting)mine=board.find(x=>x.id===row.id)??null;
+        if(mine&&!S.nick&&!was){S.nick=mine.name;save()} // joined earlier from another device
+        if(!was){$('nick').value=S.nick;queue()}done('ok')}else if(board.length)paint()},()=>{fresh=false;done('lost')})
+  }catch{done('off')}}
+$('btabs').onclick=e=>{const b=e.target.closest('button');if(b){by=b.dataset.k;paint()}};
+$('join').onsubmit=async e=>{e.preventDefault();const n=$('nick').value.trim().replace(/\s+/g,' ').slice(0,16);if(!n)return note(T('Type a nickname first.','Tulis nama panggilan dulu.'));
+  const old=S.nick;S.nick=n;note('');if(posting)await wait(800);
+  if(await post()){save();$('nick').value=n;note('')}else{S.nick=old;note(may===false?'':T('That didn\'t save. Try again in a moment.','Belum tersimpan. Coba lagi sebentar.'))}};
+$('leave').onclick=async()=>{if(!row||posting)return;clearTimeout(postId);postId=0;posting=true;try{await row.delete();mine=null;S.nick='';$('nick').value='';save();note('')}catch{note(T('That didn\'t work. Try again in a moment.','Belum berhasil. Coba lagi sebentar.'))}posting=false;paint()};
+
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b&&!busy&&b.dataset.m!==S.m)show(b.dataset.m)};
 $('bets').onclick=e=>{const b=e.target.closest('button');if(b&&!busy){audio();snd.tick();setBet(+b.dataset.b)}};
 $('pull').onclick=spin;
 $('auto').onclick=()=>{setAuto(!auto);if(auto)spin()};
-$('rig').onclick=()=>{if(S.m==='wd'&&!rig&&S.tok>=3)setBet(3);setRig(!rig);if(rig)say('Your next pull is a sure thing')};
+$('rig').onclick=()=>{if(S.m==='wd'&&!rig)setBet(3);setRig(!rig);if(rig)say(T('Free demo. It won\'t count','Demo gratis. Tidak dihitung'))};
 $('add').onclick=()=>{audio();if(!busy&&S.tok<FULL){setAuto(false);ask()}};
 $('mute').onclick=()=>{setMute(!S.mute);if(ac)S.mute?ac.suspend():ac.resume()};
 const collect=()=>{$('big').hidden=true;cancelAnimationFrame(rainId);$('fx').width=0;$('cab').className='';$('pull').focus({preventScroll:true})};
@@ -700,7 +820,7 @@ addEventListener('keydown',e=>{if(!$('rush').hidden){
 setInterval(()=>{if(document.hidden||S.m!=='wd'||frozen)return;S.jp+=1+Math.random()*6;meters()},220);
 setInterval(()=>{if(!document.hidden)save()},10000);
 // Another tab played: take over its tokens and winnings instead of overwriting them.
-addEventListener('storage',e=>{if(e.key!=='bandits'||busy||R||!e.newValue)return;try{const{m,bet,mute,...o}=JSON.parse(e.newValue);Object.assign(S,o);shown=S.cash;tokens();meters();tally();orders()}catch{}});
+addEventListener('storage',e=>{if(e.key!=='bandits'||busy||R||!e.newValue)return;try{const{m,bet,mute,lang,...o}=JSON.parse(e.newValue);Object.assign(S,o);shown=S.cash;tokens();meters();tally();orders()}catch{}});
 const sizer=new ResizeObserver(()=>{cell=reels[0].parentNode.clientHeight*.4;reels.forEach((_,i)=>place(i))});sizer.observe($('cab'));
 
 const start=d=>{let old;try{old=JSON.parse(localStorage.getItem('bandits'))}catch{}Object.assign(S,old,d?.S);const v=d?.S?.v??old?.v;
@@ -708,8 +828,8 @@ const start=d=>{let old;try{old=JSON.parse(localStorage.getItem('bandits'))}catc
     S.bet=1;S.v=3} // v3 swapped the $100 float for tokens
   S.cash=Object.values(S.st).reduce((a,x)=>a+x.out,S.fun); // the total is what the tallies say was won, so old saves count too
   if(!M[S.m])S.m='mt';
-  S.ord=S.ord.filter(x=>order(x.id));deal();orders();
-  shown=S.cash;cell=reels[0].parentNode.clientHeight*.4;setMute(S.mute);show(S.m);refill();tokens()};
+  S.ord=S.ord.filter(x=>order(x.id));deal();
+  shown=S.cash;cell=reels[0].parentNode.clientHeight*.4;setMute(S.mute);setLang(S.lang);refill();tokens();openBoard()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
