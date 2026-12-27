@@ -13,6 +13,7 @@ Open `index.html` in a browser. There is nothing to install or build.
 
 Each pull costs a token. You get 10, and a free set lands 30 minutes after you spend the first.
 To refill sooner, solve a random logic puzzle (`PUZZLES`).
+Five right in a row (`STREAK`) earns 100 extra tokens (`PRIZE`).
 Total winnings add up across all machines and climb through ranks (`RANKS`). **Demo jackpot** is a free show and never counts.
 
 - **Nudges** (`NUDGE`): when a losing pull is one stop from a win, you often get to move one reel and find it.
@@ -32,3 +33,5 @@ Tokens and winnings are kept in the browser (`FULL` and `EVERY` in `index.html` 
 Pull the lever by dragging or clicking it, use the Pull button, or press Space.
 The machines are defined in the `M` object in `index.html`: reel strips, weights and pay rules.
 The odds shown on the page are worked out from that same data, so they follow any change.
+
+`donate/` is a separate family donation site with its own README. The game only links to it, once `DONATE` is set.

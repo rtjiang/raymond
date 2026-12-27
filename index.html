@@ -34,7 +34,8 @@ button:disabled,[aria-disabled=true]{opacity:.5;cursor:default}
 #top{background:var(--deep);color:#fff;padding:8px max(5vw,16px)}#top .in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}#top button{background:#fff2}#top button:hover{background:#fff4}#top h1{font-size:clamp(19px,5vw,30px)}
 #nav{display:flex;gap:4px;margin-inline:auto 6px}#nav a{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 6px;min-height:46px;padding:4px 14px;border-radius:10px;color:#fff;font-weight:600;line-height:1.2;text-align:center;text-decoration:none}#nav a:not([aria-current]):hover{background:#fff2}#nav b{color:var(--hit);font-variant-numeric:tabular-nums}#nav [aria-current]{background:var(--card);color:var(--cardink)}#nav [aria-current] b{color:inherit}#top :focus-visible{outline-color:#fff}
 @media(max-width:940px){#nav{order:3;width:100%;margin:0}#nav a{flex:1 1 auto;padding:4px 8px}#lang{margin-left:auto}}
-@media(max-width:560px){#nav a{font-size:14px;flex:1 1 0;min-width:min-content}}
+#nav [hidden]{display:none}#give{box-shadow:inset 0 0 0 2px var(--hit)}
+@media(max-width:560px){#nav{gap:2px}#nav a{font-size:14px;padding:4px 5px;flex:1 1 0;min-width:min-content}}
 #vshop,#store,#vmachines{min-height:calc(100svh - 62px)}
 header h1{flex:1 1 0}
 .tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1}#odds .tabs{margin-bottom:28px}
@@ -236,7 +237,7 @@ footer{margin-top:44px;font-size:15px}footer p{max-width:70ch}footer p+p{margin-
 
 <header id="top"><div class="in">
 <h1 data-t="h1">One-armed bandits</h1>
-<nav id="nav"><a href="#play" data-v="play" data-t="n1">Play</a><a href="#shop" data-v="shop"><span data-t="sh">Shop</span> <b id="np"></b></a><a href="#board" id="toboard"></a><a href="#machines" data-v="machines" data-t="n3">Odds and history</a></nav>
+<nav id="nav"><a href="#play" data-v="play" data-t="n1">Play</a><a href="#shop" data-v="shop"><span data-t="sh">Shop</span> <b id="np"></b></a><a href="#board" id="toboard"></a><a href="#machines" data-v="machines" data-t="n3">Odds and history</a><a id="give" target="_blank" rel="noopener" hidden data-t="give">Donate</a></nav>
 <button id="lang"><span>EN</span><span>ID</span></button>
 <button id="mute" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path class="son" d="M15.5 8.5q3 3.500 0 7M18.500 6q5 6 0 12"/><path class="soff" d="M16 9l6 6M22 9l-6 6"/></svg></button>
 </div></header>
@@ -316,12 +317,13 @@ footer{margin-top:44px;font-size:15px}footer p{max-width:70ch}footer p+p{margin-
 <article><svg><use href="#s-wild"/></svg><h3 data-t="r3h">Progressives, 1984 onward</h3><p data-t="r3p">In 1984 Inge Telnaes patented letting a random number pick each reel's stop, with some stops given more numbers than others. That made huge jackpots possible. Megabucks linked machines across Nevada in 1986, and in 2003 one at the Excalibur paid $39.7 million.</p></article>
 </div>
 <footer><p data-t="foot">Just for fun. Tokens are free, winnings are pretend, and nothing here can be bought or cashed out. The cabinets, reel strips and every pay card but the Liberty Bell's are original designs.</p>
+<p id="givenote" hidden data-t="givenote">The Donate button opens our separate family fund. Real money is used there, and giving changes nothing in this game.</p>
 <p data-t="more">Read more: <a href="https://en.wikipedia.org/wiki/Liberty_Bell_(game)">Liberty Bell</a>, <a href="https://patents.google.com/patent/US4448419A/en">the Telnaes patent</a>, <a href="https://www.lasvegasadvisor.com/question/megabucks-history/">Megabucks history</a>.</p></footer>
 </div></section>
 </div>
 
 <div id="big" role="dialog" aria-modal="true" aria-labelledby="bigh" hidden><div><h2 id="bigh">Jackpot</h2><b id="bign"></b><p id="bigt"></p><button id="bigb" data-t="collect">Collect</button></div></div>
-<div id="quiz" role="dialog" aria-modal="true" aria-labelledby="qh" hidden><form autocomplete="off"><h2 id="qh" data-t="qh">Refill your tokens</h2><p id="qt"></p><p id="qm" aria-live="polite"></p><label for="ans" id="qq"></label><input id="ans" name="answer" type="text" inputmode="numeric" maxlength="6" aria-describedby="qm"><div><button id="qok" data-t="qok">Check answer</button><button type="button" id="qx" data-t="qx">Not now</button></div></form></div>
+<div id="quiz" role="dialog" aria-modal="true" aria-labelledby="qh" hidden><form autocomplete="off"><h2 id="qh" data-t="qh">Refill your tokens</h2><p id="qt"></p><p id="qr"></p><p id="qm" aria-live="polite"></p><label for="ans" id="qq"></label><input id="ans" name="answer" type="text" inputmode="numeric" maxlength="6" aria-describedby="qm"><div><button id="qok" data-t="qok">Check answer</button><button type="button" id="qx" data-t="qx">Not now</button></div></form></div>
 <div id="rush" role="dialog" aria-modal="true" aria-labelledby="rh" hidden><div id="rbox"><div id="hud"><span><span data-t="hs">Score</span><b id="rs">0</b></span><span><span data-t="hm">Multiplier</span><b id="rc">×1</b></span><span><span data-t="ht">Time</span><b id="rt">20</b></span></div><div id="field"></div><div id="rmenu"></div></div></div>
 <p id="toast" aria-hidden="true"></p>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -376,12 +378,14 @@ wd:{name:'Double Wild',year:['1986, dollars','1986, dolar'],coin:100,jack:'wild'
   note:['A wild stands in for any symbol and doubles the win. Two wilds pay four times. A token is worth a dollar here, and the progressive needs a 3-token bet.','WILD menggantikan simbol apa pun dan menggandakan hadiah. Dua WILD membayar empat kali. Satu token bernilai satu dolar di sini, dan jackpot progresif butuh taruhan 3 token.'],
   strip:['The number under each stop is its share of 64. The blanks beside the wild get 8 each and the wild gets 2, so you see it just miss the line eight times as often as it lands.','Angka di bawah tiap posisi adalah bagiannya dari 64. Posisi kosong di samping WILD dapat 8, sedangkan WILD hanya 2. Jadi WILD nyaris kena delapan kali lebih sering daripada benar-benar kena.'],
   big:['Too big for the hopper, so this is a hand pay. An attendant is on the way.','Terlalu besar untuk mesin, jadi dibayar langsung. Petugas sedang menuju ke sini.']}};
+const DONATE=''; // address of the family fund (see donate/README.md). The button shows once this is set
+const STREAK=5,PRIZE=100; // this many puzzles right in a row earns this many tokens
 const RESET=1000000,FULL=10,EVERY=30*60e3; // ten free tokens, back again half an hour after the first is spent
 
 /* ---------- State ---------- */
 // tok: tokens left. due: when the free refill lands (ms), or 0 while the set is full.
-const S={v:3,m:'mt',cash:0,tok:FULL,due:0,bet:1,lang:/^(id|in|ms)\b/i.test(navigator.language)?'id':'en',nick:'',dev:'',jp:RESET+123456,mute:false,st:{},fun:0,ord:[],heat:0,top:{},spent:0,own:{},charm:0};
-// own: shop items, 1 while switched on. spent: rush points spent. charm: pulls left on the lucky charm.
+const S={v:3,m:'mt',cash:0,tok:FULL,due:0,bet:1,lang:/^(id|in|ms)\b/i.test(navigator.language)?'id':'en',nick:'',dev:'',jp:RESET+123456,mute:false,st:{},fun:0,ord:[],heat:0,top:{},spent:0,own:{},charm:0,run:0};
+// run: puzzles solved in a row. own: shop items, 1 while switched on. spent: rush points spent. charm: pulls left on the lucky charm.
 // fun: cents won in the dinner rush. ord: open orders. heat: pulls banked toward a rush. top: best rush per friend.
 const stat=()=>S.st[S.m]??={n:0,in:0,out:0,best:0};
 let frozen=0; // jackpot being paid: hold the meter until it is
@@ -687,7 +691,8 @@ function tokens(){
   $('pips').innerHTML=Array.from({length:FULL},(_,i)=>`<i class="${i<S.tok?'on':''}"></i>`).join('');
   $('tt').textContent=S.due?T(`${S.tok} left, free set in ${left()}`,`Sisa ${S.tok}, gratis lagi ${left()}`):S.tok>FULL?S.tok+T(' tokens',' token'):T('10 free tokens','10 token gratis');if(S.charm)$('tt').textContent+=T(`. Charm: ${S.charm} pulls`,`. Jimat: ${S.charm} tarikan`);
   $('add').disabled=busy||S.tok>=FULL;heat();showOffer();
-  $('qt').textContent=T(`Work this out for ${FULL} tokens now, or wait ${left()} for free ones.`,`Pecahkan ini untuk ${FULL} token sekarang, atau tunggu ${left()} untuk yang gratis.`)}
+  $('qt').textContent=T(`Work this out for ${FULL} tokens now, or wait ${left()} for free ones.`,`Pecahkan ini untuk ${FULL} token sekarang, atau tunggu ${left()} untuk yang gratis.`);
+  $('qr').textContent=T(`Get ${STREAK} right in a row for ${PRIZE} extra tokens. In a row now: ${S.run}.`,`Jawab ${STREAK} soal benar beruntun untuk ${PRIZE} token tambahan. Beruntun sekarang: ${S.run}.`)}
 const from=(a,b)=>a+rand(b-a+1),one=a=>a[rand(a.length)],until=(make,ok)=>{for(;;){const x=make();if(ok(x))return x}},fact=n=>n<2?1:n*fact(n-1);
 // Each puzzle gives [question, answer, why], with the texts as [English, Indonesian]. The work is in seeing how to set it up.
 const PUZZLES=[
@@ -734,8 +739,8 @@ function ask(){next();$('qm').textContent='';tokens();$('quiz').hidden=false;$('
 function shut(){$('quiz').hidden=true;$('pull').focus({preventScroll:true})}
 $('quiz').onsubmit=e=>{e.preventDefault();audio();const v=$('ans').value.trim();$('quiz').className='';
   if(!/^\d+$/.test(v)){$('qm').textContent=T('Type your answer as a whole number.','Tulis jawabanmu sebagai bilangan bulat.')}
-  else if(+v===sum[1]){shut();fill(T('Correct! Back to ten tokens','Benar! Token penuh lagi'));event({solved:1});return}
-  else{const was=sum;next();$('qm').textContent=T(`Not quite. It was ${was[1]}: ${was[2][0]}. Here is another.`,`Belum tepat. Jawabannya ${was[1]}: ${was[2][1]}. Coba yang ini.`);void $('quiz').offsetWidth;$('quiz').className='no'}
+  else if(+v===sum[1]){shut();S.run++;const win=S.run>=STREAK;if(win)S.run=0;fill(T('Correct! Back to ten tokens','Benar! Token penuh lagi'));if(win){give(PRIZE);rain();toast(T(`${STREAK} in a row! +${PRIZE} tokens`,`${STREAK} benar beruntun! +${PRIZE} token`))}event({solved:1});return}
+  else{const was=sum;S.run=0;save();tokens();next();$('qm').textContent=T(`Not quite. It was ${was[1]}: ${was[2][0]}. Here is another.`,`Belum tepat. Jawabannya ${was[1]}: ${was[2][1]}. Coba yang ini.`);void $('quiz').offsetWidth;$('quiz').className='no'}
   $('ans').focus()};
 $('qx').onclick=shut;
 setInterval(()=>{if(S.due){refill();tokens()}},500);
@@ -787,7 +792,7 @@ function page(){
 addEventListener('hashchange',page);
 
 /* ---------- Language: English is in the page, Indonesian is here ---------- */
-const ID={h1:'Bandit Bertangan Satu',n1:'Main',n3:'Peluang dan sejarah',tw:'Total kemenangan',win1:'Total',tok1:'Token',win2:'Menang',b1:'Taruh 1',b2:'Taruh 2',b3:'Taruh maks 3',add:'Isi ulang',pay:'Tabel hadiah',
+const ID={h1:'Bandit Bertangan Satu',n1:'Main',n3:'Peluang dan sejarah',give:'Donasi',givenote:'Tombol Donasi membuka situs kas keluarga yang terpisah. Di sana uangnya sungguhan, dan donasi tidak mengubah apa pun di permainan ini.',tw:'Total kemenangan',win1:'Total',tok1:'Token',win2:'Menang',b1:'Taruh 1',b2:'Taruh 2',b3:'Taruh maks 3',add:'Isi ulang',pay:'Tabel hadiah',
   sh:'Toko',spts:'poin untuk dibelanjakan',show:'Poin didapat dari Rebutan Bakso, permainan menangkap makanan selama 20 detik. Tiap tarikan mengisinya, dan kemenangan mengisinya dua kali lipat. Belanja tidak mengurangi total kemenangan atau skor terbaikmu.',bh:'Papan skor',bt1:'Total kemenangan',bt2:'Rebutan Bakso',h2odds:'Rahasia si bandar',p2:'Satu dari sekian tarikan ini membayar sesuatu, termasuk hadiah yang kamu dapat lewat geseran.',
   h3reels:'Ketiga gulungan, dibentangkan',nn:'Geseran memindahkan satu gulungan satu posisi. Saat tarikan yang kalah hanya selisih satu geseran dari hadiah, kamu mendapat geseran itu separuh waktu. Main otomatis melewatinya.',h3luck:'Keberuntunganmu di mesin ini',
   h2real:'Kisah di balik mesin ini',r0h:'Malam Bakso, meja untuk bertiga',r0p:'Satu makan malam yang dijadikan mesin slot: tiga teman, tiga piring bakso, segelas kola, jus jeruk, dan bendera kecil di atasnya. Dudukkan ketiga teman di garis untuk menang.',
@@ -800,6 +805,7 @@ const ID={h1:'Bandit Bertangan Satu',n1:'Main',n3:'Peluang dan sejarah',tw:'Tota
 for(const e of document.querySelectorAll('[data-t]'))EN[e.dataset.t]=e.innerHTML;
 const tabs=document.querySelectorAll('.tabs');
 function setLang(l){S.lang=l;document.documentElement.lang=l;
+  $('give').hidden=$('givenote').hidden=!DONATE;if(DONATE)$('give').href=DONATE+'?lang='+l;
   for(const e of document.querySelectorAll('[data-t]'))e.innerHTML=(l==='id'?ID:EN)[e.dataset.t];
   [...$('lang').children].forEach((e,i)=>e.className=(i===1)===(l==='id')?'on':'');
   const label=(e,...t)=>e.setAttribute('aria-label',T(...t));

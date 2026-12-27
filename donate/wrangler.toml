@@ -1,0 +1,14 @@
+name = "family-fund"
+main = "src/worker.js"
+compatibility_date = "2026-06-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "family-fund"
+database_id = "REPLACE_ME" # printed by: npx wrangler d1 create family-fund
+
+# Midtrans test mode. For real money use https://app.midtrans.com and https://api.midtrans.com.
+# Two secrets are set separately and never written here: OWNER_KEY and MIDTRANS_SERVER_KEY.
+[vars]
+MIDTRANS_SNAP = "https://app.sandbox.midtrans.com"
+MIDTRANS_API = "https://api.sandbox.midtrans.com"
