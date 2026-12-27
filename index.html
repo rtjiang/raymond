@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One-armed bandits</title>
+<meta name="claude:search" content="A playable slot machine game with three illustrated cabinets modelled on real ones: an 1899 Liberty Bell nickel machine, a 1930s fruit machine and a 1986 dollar machine with a growing progressive jackpot. Pull the lever, bet play money, win coins and jackpots, and see the true odds and reel strips. Also known as a one-armed bandit, fruit machine, pokies or casino slots.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Bungee&family=Chango&family=Rye&display=swap">
+<style>
+:root{color-scheme:only light;--ui:Archivo,system-ui,sans-serif}
+/* One palette per machine, the same in light and dark themes. */
+:root,[data-m=lb]{--bg:#7b1d22;--bg2:#6f181d;--deep:#4a0d12;--ink:#fff1dc;--card:#fbeed3;--cardink:#33140f;--hit:#f0b63f;--btn:#f0b63f;--btnink:#33140f;--show:Rye,Georgia,serif}
+[data-m=fr]{--bg:#ffc93a;--bg2:#ffd35c;--deep:#c51f2d;--ink:#3b0b10;--card:#fffaf0;--cardink:#3b0b10;--hit:#ffd35c;--btn:#c51f2d;--btnink:#fff;--show:Chango,Georgia,serif}
+[data-m=wd]{--bg:#007f7d;--bg2:#007371;--deep:#00403f;--ink:#fff;--card:#fff;--cardink:#0b2b2b;--hit:#ffc2d6;--btn:#e8125c;--btnink:#fff;--show:Bungee,Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--ui);overflow-x:clip}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2{font-family:var(--show);font-weight:400;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(20px,5.4vw,40px)}h2{font-size:clamp(25px,3.6vw,40px)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+button{font:600 16px/1.2 var(--ui);min-height:46px;padding:8px 16px;border:0;border-radius:10px;background:color-mix(in srgb,var(--ink) 16%,transparent);color:inherit;cursor:pointer;touch-action:manipulation}
+button:hover{background:color-mix(in srgb,var(--ink) 26%,transparent)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button:disabled,[aria-disabled=true]{opacity:.5;cursor:default}
+
+#stage{padding-top:16px;padding-bottom:32px}
+[data-m=lb] #stage{background:repeating-linear-gradient(90deg,var(--bg) 0 46px,var(--bg2) 46px 92px)}
+[data-m=fr] #stage{background:repeating-conic-gradient(from 3deg at 30% 48%,var(--bg) 0 9deg,var(--bg2) 9deg 18deg)}
+[data-m=wd] #stage{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none' stroke-width='9' stroke-linecap='round'%3E%3Cpath d='M10 40q20-30 40 0t40 0' stroke='%23009a96'/%3E%3Cpath d='M130 150q20-30 40 0t40 0' stroke='%23006a69'/%3E%3Ccircle cx='160' cy='50' r='20' stroke='%23006a69'/%3E%3Cpath d='M40 120l34 50H14z' stroke='%23009a96' stroke-linejoin='round'/%3E%3C/svg%3E")}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-bottom:12px}
+header h1{flex:1 1 0}
+#tabs{display:flex;gap:6px;flex:0 1 auto}
+#tabs button{display:grid;padding:7px 14px;text-align:left}#tabs small{font-weight:400;font-size:13px}
+#tabs [aria-pressed=true]{background:var(--card);color:var(--cardink)}
+#mute{padding:8px 11px;line-height:0}#mute path+path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}#mute[aria-pressed=false] .son,#mute[aria-pressed=true] .soff{display:none}
+
+main{display:grid;gap:16px 40px;justify-items:center}
+#cab{position:relative;container-type:inline-size;aspect-ratio:600/720;width:min(100%,560px,max(300px,(100svh - 270px)*.833));user-select:none;-webkit-user-select:none}
+#cab>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#arm{pointer-events:none}
+.reel{position:absolute;top:32.64%;height:26.39%;width:17.33%;overflow:hidden;background:#fdf6e6}
+[data-m=wd] .reel{background:#fff}
+.reel>div{position:absolute;inset:0;will-change:transform}
+.reel svg{position:absolute;left:4%;width:92%;height:40%;padding:3% 0;overflow:visible}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(#000b,#0003 22%,#0000 40% 60%,#0003 78%,#000b)}
+#line{position:absolute;left:18%;width:59%;top:45.7%;height:2px;background:#d3122a;opacity:.7}
+#cab.won #line{height:4px;opacity:1}
+.m{position:absolute;top:61.6%;height:9.3%;display:grid;grid-template-rows:1fr auto;text-align:center}
+.m b{display:flex;align-items:center;justify-content:center;background:#120c0c;border-radius:1cqw;padding:.8cqw 1cqw;overflow:hidden}
+.m b svg{width:100%;height:100%}
+.m span{font:600 max(12px,2.3cqw)/1.35 var(--ui);color:#fff}
+#msg{position:absolute;left:19.2%;width:56.6%;top:72.3%;height:5.6%;display:grid;place-items:center;font:600 max(13px,2.9cqw)/1.1 var(--ui);color:#2a1210;text-align:center}
+#jpm{position:absolute;left:21%;width:53%;top:16.2%;height:8.4%;padding:1cqw;display:none}
+[data-m=wd] #jpm{display:block}#jpm svg{width:100%;height:100%}
+#tray{position:absolute;left:27%;width:41%;top:80.9%;height:9.6%;overflow:hidden;border-radius:0 0 5cqw 5cqw}
+#tray i,.pile i{position:absolute;width:6.4cqw;height:6.4cqw;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--c2) 0 52%,var(--c1) 54% 82%,var(--c3) 84%);transform:rotate(-20deg) scaleY(.62)}
+:root{--c1:#e9edf0;--c2:#b9c1c8;--c3:#8d969e}[data-m=wd]{--c1:#ffe08a;--c2:#e3a92c;--c3:#a86f10}
+#lever{position:absolute;left:81%;width:19%;top:20%;height:66%;padding:0;background:none!important;border-radius:20px;touch-action:none;cursor:grab}
+#bellknob{transform-origin:285px 10px}
+#cab.ring #pot{opacity:0}
+#cab.ring #bellknob{animation:ring .16s linear infinite alternate}
+@keyframes ring{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.bulb{fill:#ffe7a8}#cab.ring .bulb:nth-child(odd),#cab.go .bulb:nth-child(3n){fill:#fff;animation:blink .3s steps(2) infinite}
+@keyframes blink{50%{fill:#ff9ec0}}
+
+#side{width:100%;max-width:560px;display:grid;gap:16px;align-content:center}
+#deck{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+#deck>*{grid-column:span 2}
+#pull{grid-column:1/-1;min-height:62px;font:400 24px/1 var(--show);background:var(--btn);color:var(--btnink);box-shadow:0 5px 0 color-mix(in srgb,var(--btn) 60%,#000)}
+#pull:hover{background:color-mix(in srgb,var(--btn) 88%,#fff)}
+#pull:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--btn) 60%,#000)}
+#bets{grid-column:1/-1;display:none;grid-template-columns:repeat(3,1fr);gap:8px}
+[data-m=wd] #bets{display:grid}
+#deck [aria-pressed=true]{background:var(--card);color:var(--cardink)}
+#card{background:var(--card);color:var(--cardink);border-radius:14px;padding:16px 18px}
+#card h2{font-size:21px;margin-bottom:8px}
+#rows div{display:flex;align-items:center;gap:3px;padding:3px 8px;margin-inline:-8px}
+#rows div+div{border-top:1px solid color-mix(in srgb,var(--cardink) 14%,transparent)}
+#rows .on{background:var(--hit);border-radius:8px}
+#rows svg{width:32px;height:32px;flex:none}#rows span{flex:1;padding-left:10px;font-size:15px;line-height:1.2}#rows b{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+#rows div:first-child b{font-size:21px}
+#note{font-size:14px;margin-top:8px}
+
+@media(min-width:940px){main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}#cab{width:min(100%,620px,max(400px,(100svh - 120px)*.833))}}
+@media(max-width:860px){#tabs{order:3;width:100%}#tabs button{flex:1}}
+@media(max-width:560px){header{gap:8px}#tabs{width:100%}#tabs button{flex:1;padding:6px 9px;font-size:14px}#deck button{padding-inline:6px;font-size:15px}#pull{font-size:22px!important}#stage{padding-top:12px}}
+
+#odds{background:var(--deep);color:#fff}
+#odds button:focus-visible,#odds a:focus-visible{outline-color:#fff}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px 40px;margin:26px 0 34px}
+.nums b{display:block;font:400 clamp(34px,5vw,58px)/1 var(--show);margin-bottom:8px;font-variant-numeric:tabular-nums}
+.nums p{max-width:34ch}
+.scroll{overflow-x:auto;padding-bottom:10px}
+#strips>div{display:flex;gap:3px;margin-top:6px}
+#strips div div{flex:1 0 42px;background:#fff;color:#2a1210;border-radius:5px;padding:4px;text-align:center;font:600 14px/1.2 var(--ui)}
+#strips div .j{background:var(--hit);outline:0}#strips svg{width:100%;height:34px;display:block}
+#stripnote{max-width:66ch;margin:14px 0 40px}
+#tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;margin-top:16px}
+#tally dt{font-size:15px}#tally dd{font-weight:800;font-size:26px;font-variant-numeric:tabular-nums}
+#odds h3{font:400 22px/1.1 var(--show)}
+
+#real .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:32px 44px;margin-top:28px}
+#real article svg{width:92px;height:92px;display:block;margin-left:-8px}
+#real h3{font-size:21px;line-height:1.2;margin:8px 0}
+footer{margin-top:44px;font-size:15px}footer p{max-width:70ch}footer p+p{margin-top:8px}a{color:inherit}
+
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+#big{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--deep) 88%,transparent);color:#fff;text-align:center}
+#big[hidden]{display:none}#big>div{display:grid;gap:16px;justify-items:center;max-width:680px}
+#big h2{font-size:clamp(40px,10vw,92px)}#big b{font:400 clamp(34px,8vw,72px)/1 var(--show);font-variant-numeric:tabular-nums}
+#big button{background:#fff;color:#2a1210;min-width:180px}
+#big p{max-width:46ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="gold" x1="0" x2="1"><stop stop-color="#ffe27a"/><stop offset=".5" stop-color="#f2ad27"/><stop offset="1" stop-color="#b56a0c"/></linearGradient>
+<linearGradient id="steel" x1="0" x2="1" y2="1"><stop stop-color="#aeb9c4"/><stop offset="1" stop-color="#46525e"/></linearGradient>
+<radialGradient id="rch" cx=".35" cy=".3" r=".8"><stop stop-color="#ff5a5a"/><stop offset=".5" stop-color="#d5122a"/><stop offset="1" stop-color="#7f0518"/></radialGradient>
+<radialGradient id="ror" cx=".35" cy=".3" r=".8"><stop stop-color="#ffb84a"/><stop offset=".55" stop-color="#f98316"/><stop offset="1" stop-color="#c24d04"/></radialGradient>
+<radialGradient id="rpl" cx=".35" cy=".3" r=".8"><stop stop-color="#a77be0"/><stop offset=".5" stop-color="#6632a8"/><stop offset="1" stop-color="#341060"/></radialGradient>
+<radialGradient id="rle" cx=".35" cy=".3" r=".85"><stop stop-color="#fff27a"/><stop offset=".6" stop-color="#ffd91c"/><stop offset="1" stop-color="#d69a00"/></radialGradient>
+<linearGradient id="iron" x1="0" x2="1" y2="1"><stop stop-color="#6d747d"/><stop offset=".45" stop-color="#41464d"/><stop offset="1" stop-color="#1f2226"/></linearGradient>
+<linearGradient id="brass" x1="0" x2="1" y2="1"><stop stop-color="#ffe49a"/><stop offset=".5" stop-color="#d79b32"/><stop offset="1" stop-color="#8a5510"/></linearGradient>
+<linearGradient id="red" x1="0" x2="1"><stop stop-color="#ee3a42"/><stop offset=".6" stop-color="#cf1f2e"/><stop offset="1" stop-color="#93101f"/></linearGradient>
+<linearGradient id="chrome" x1="0" x2="1"><stop stop-color="#fdfefe"/><stop offset=".35" stop-color="#b8c4cb"/><stop offset=".5" stop-color="#6f7f89"/><stop offset=".62" stop-color="#e9eff2"/><stop offset="1" stop-color="#8596a0"/></linearGradient>
+<linearGradient id="pink" x2="0" y2="1"><stop stop-color="#ff5c93"/><stop offset="1" stop-color="#d30d50"/></linearGradient>
+<symbol id="s-bell" viewBox="0 0 100 100"><circle cx="50" cy="84" r="9" fill="#8a4d08"/><path d="M50 9C32 9 27 25 26 43 25 60 20 67 11 76H89C80 67 75 60 74 43 73 25 68 9 50 9Z" fill="url(#gold)"/><path d="M36 20Q31 36 32 58" stroke="#fff6c9" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M10 71H90V79Q50 86 10 79Z" fill="#c67d14"/><path d="M57 77 61 63 55 56 60 44" stroke="#5e3204" stroke-width="3" fill="none"/></symbol>
+<symbol id="s-horseshoe" viewBox="0 0 100 100"><path d="M31 85C15 60 16 17 50 17S85 60 69 85" fill="none" stroke="#333d47" stroke-width="21"/><path d="M31 83C16 60 17 18 50 18S84 60 69 83" fill="none" stroke="url(#steel)" stroke-width="16"/><g fill="#1f262d"><circle cx="24" cy="62" r="3"/><circle cx="24" cy="43" r="3"/><circle cx="33" cy="26" r="3"/><circle cx="67" cy="26" r="3"/><circle cx="76" cy="43" r="3"/><circle cx="76" cy="62" r="3"/></g></symbol>
+<symbol id="s-star" viewBox="0 0 100 100"><path d="M50 8 61 37 92 39 68 59 76 89 50 72 24 89 32 59 8 39 39 37Z" fill="#cf1f2e"/><path d="M50 8V52L39 37ZM8 39 50 52 32 59ZM24 89 50 52V72ZM76 89 50 52 68 59ZM92 39 50 52 61 37Z" fill="#8d1020"/></symbol>
+<symbol id="s-spade" viewBox="0 0 100 100"><path d="M50 8C60 28 90 42 88 62 86 80 62 80 54 66 55 80 60 88 66 92H34C40 88 45 80 46 66 38 80 14 80 12 62 10 42 40 28 50 8Z" fill="#1c2026"/><path d="M42 31Q22 45 21 58" stroke="#76808c" stroke-width="5" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="s-diamond" viewBox="0 0 100 100"><path d="M50 6 84 50 50 94 16 50Z" fill="#db2233"/><path d="M50 6 84 50 50 94Z" fill="#a91122"/><path d="M45 22 26 47" stroke="#ff9a96" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="s-heart" viewBox="0 0 100 100"><path d="M50 90C20 66 9 50 11 33 14 12 41 9 50 29 59 9 86 12 89 33 91 50 80 66 50 90Z" fill="#db2233"/><path d="M50 90C80 66 91 50 89 33 87 20 77 14 68 14 84 40 70 64 50 90Z" fill="#a91122"/><path d="M22 42Q20 27 32 23" stroke="#ff9a96" stroke-width="6" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="s-cherry" viewBox="0 0 100 100"><path d="M30 60Q38 28 62 12Q66 36 70 62" fill="none" stroke="#4e7a22" stroke-width="5"/><path d="M61 13Q80 2 94 20 78 32 61 13Z" fill="#3f9a36"/><circle cx="29" cy="70" r="21" fill="url(#rch)"/><circle cx="70" cy="73" r="21" fill="url(#rch)"/><path d="M17 65Q20 57 27 56M58 68Q61 60 68 59" stroke="#ffc9c4" stroke-width="4" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="s-lemon" viewBox="0 0 100 100"><path d="M8 62Q14 58 18 48C28 22 62 14 78 30 86 32 90 28 94 32 92 38 88 42 87 50 82 78 44 88 24 72 18 68 12 70 8 62Z" fill="url(#rle)"/><path d="M29 44Q39 29 56 28" stroke="#fffbd0" stroke-width="6" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="s-orange" viewBox="0 0 100 100"><circle cx="50" cy="55" r="37" fill="url(#ror)"/><path d="M50 21Q60 2 82 10 74 28 50 21Z" fill="#3f9a36"/><path d="M50 24V13" stroke="#6b4a12" stroke-width="5"/><path d="M22 52Q24 35 39 29" stroke="#ffe2b0" stroke-width="6" stroke-linecap="round" fill="none"/><g fill="#c85a08"><circle cx="58" cy="62" r="2"/><circle cx="44" cy="72" r="2"/><circle cx="68" cy="50" r="2"/><circle cx="61" cy="77" r="2"/></g></symbol>
+<symbol id="s-plum" viewBox="0 0 100 100"><path d="M50 22C78 16 90 38 86 58 82 80 66 92 50 90 32 92 16 80 14 58 11 36 26 16 50 22Z" fill="url(#rpl)"/><path d="M50 22Q66 52 52 90" stroke="#341060" stroke-width="3" fill="none"/><path d="M50 24Q48 12 56 6" stroke="#6b4a12" stroke-width="5" fill="none"/><path d="M56 14Q74 2 86 16 70 24 56 14Z" fill="#3f9a36"/><path d="M24 54Q24 38 36 32" stroke="#dcc6ff" stroke-width="6" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="s-bar" viewBox="0 0 100 100"><rect x="4" y="27" width="92" height="46" rx="6" fill="#17181c"/><rect x="9" y="32" width="82" height="36" rx="3" fill="none" stroke="#f2ad27" stroke-width="3"/><text x="50" y="61" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="30" fill="#fff">BAR</text></symbol>
+<symbol id="b1" viewBox="0 0 100 28"><rect x="3" y="1" width="94" height="26" rx="5" fill="#0c3f86"/><rect x="3" y="1" width="94" height="12" rx="5" fill="#2a6fc9"/><text x="50" y="22" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="23" fill="#fff">BAR</text></symbol>
+<symbol id="s-bar1" viewBox="0 0 100 100"><use href="#b1" y="35" width="100" height="30"/></symbol>
+<symbol id="s-bar2" viewBox="0 0 100 100"><use href="#b1" y="19" width="100" height="30"/><use href="#b1" y="51" width="100" height="30"/></symbol>
+<symbol id="s-bar3" viewBox="0 0 100 100"><use href="#b1" y="4" width="100" height="30"/><use href="#b1" y="35" width="100" height="30"/><use href="#b1" y="66" width="100" height="30"/></symbol>
+<symbol id="s-seven" viewBox="0 0 100 100"><path d="M16 10H86V30C66 48 58 68 57 92H30C32 68 42 50 58 34H30V44H16Z" fill="#7d0820" transform="translate(4 3)"/><path d="M16 10H86V30C66 48 58 68 57 92H30C32 68 42 50 58 34H30V44H16Z" fill="#ee1c3a" stroke="#ffce3a" stroke-width="4" stroke-linejoin="round"/><path d="M23 17H78" stroke="#ff93a0" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="s-wild" viewBox="0 0 100 100"><path d="M24 14H76L97 40 50 94 3 40Z" fill="#ff4f8b"/><path d="M24 14 3 40H30ZM50 14 30 40H70Z" fill="#ffc2d6"/><path d="M3 40H30L50 94Z" fill="#e8125c"/><path d="M70 40H97L50 94Z" fill="#a60540"/><path d="M76 14 97 40H70Z" fill="#ff7eab"/><rect x="6" y="39" width="88" height="27" rx="5" fill="#fff"/><text x="50" y="61" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="23" fill="#c00a4b">WILD</text></symbol>
+<symbol id="s-anybar" viewBox="0 0 100 100"><rect x="5" y="32" width="90" height="36" rx="5" fill="none" stroke="#0c3f86" stroke-width="4" stroke-dasharray="8 6"/><text x="50" y="58" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="24" fill="#0c3f86">BAR</text></symbol>
+<symbol id="s-any" viewBox="0 0 100 100"><circle cx="50" cy="50" r="7" fill="#8a8580"/></symbol>
+<symbol id="s-blank" viewBox="0 0 100 100"></symbol>
+</defs></svg>
+
+<section id="stage" class="band"><div class="in">
+<header>
+<h1>One-armed bandits</h1>
+<div id="tabs" role="group" aria-label="Choose a machine"></div>
+<button id="mute" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path class="son" d="M15.5 8.5q3 3.500 0 7M18.500 6q5 6 0 12"/><path class="soff" d="M16 9l6 6M22 9l-6 6"/></svg></button>
+</header>
+<main>
+<div id="cab">
+<svg id="art" viewBox="0 0 600 720" aria-hidden="true"></svg>
+<div id="jpm" role="img" aria-label="Progressive jackpot"></div>
+<div class="reel" style="left:19.17%"><div></div></div><div class="reel" style="left:38.83%"><div></div></div><div class="reel" style="left:58.5%"><div></div></div>
+<div id="line"></div>
+<div class="m" style="left:19.2%;width:26%"><b id="mc"></b><span>Cash</span></div>
+<div class="m" style="left:46.6%;width:10%"><b id="mb"></b><span>Bet</span></div>
+<div class="m" style="left:58%;width:17.8%"><b id="mw"></b><span>Win</span></div>
+<div id="msg"></div>
+<div id="tray"></div>
+<svg id="arm" viewBox="0 0 600 720" aria-hidden="true"></svg>
+<button id="lever" aria-label="Pull the lever"></button>
+</div>
+<div id="side">
+<div id="deck">
+<button id="pull">Pull</button>
+<div id="bets" role="group" aria-label="Bet"><button data-b="1">Bet $1</button><button data-b="2">Bet $2</button><button data-b="3">Bet max $3</button></div>
+<button id="auto" aria-pressed="false">Auto play</button>
+<button id="add">Insert $100</button>
+<button id="rig" aria-pressed="false">Rig a jackpot</button>
+</div>
+<div id="card"><h2>Pay card</h2><div id="rows"></div><p id="note"></p></div>
+</div>
+</main>
+<p id="live" class="sr" aria-live="polite"></p>
+</div></section>
+
+<section id="odds" class="band"><div class="in">
+<h2>What the house knows</h2>
+<div class="nums"><div><b id="n1"></b><p id="t1"></p></div><div><b id="n2"></b><p>One pull in this many pays something, even if it is less than you bet.</p></div><div><b id="n3"></b><p id="t3"></p></div></div>
+<h3>The three reels, unrolled</h3>
+<div class="scroll" id="strips" tabindex="0" aria-label="Reel strips"></div>
+<p id="stripnote"></p>
+<h3>Your luck on this machine</h3>
+<dl id="tally"></dl>
+</div></section>
+
+<section id="real" class="band"><div class="in">
+<h2>The machines behind these</h2>
+<div class="g">
+<article><svg><use href="#s-bell"/></svg><h3>Liberty Bell, San Francisco, about 1899</h3><p>Charles Fey, a mechanic, built the first three-reel machine that paid winners by itself. Three bells dropped ten nickels, the best prize it had. The pay card here is his: from a nickel for two horseshoes up to 50¢.</p></article>
+<article><svg><use href="#s-cherry"/></svg><h3>Fruit machines, 1910 onward</h3><p>Where cash prizes were banned, machines sold fruit gum. The flavours became the cherries, lemons, oranges and plums, and the gum maker's label became the BAR. Around 1930, makers added a jackpot: coins piled up behind glass where you could see them.</p></article>
+<article><svg><use href="#s-wild"/></svg><h3>Progressives, 1984 onward</h3><p>In 1984 Inge Telnaes patented letting a random number pick each reel's stop, with some stops given more numbers than others. That made huge jackpots possible. Megabucks linked machines across Nevada in 1986, and in 2003 one at the Excalibur paid $39.7 million.</p></article>
+</div>
+<footer><p>Play money only. You can't deposit, win or cash out anything real. The cabinets, reel strips and the two newer pay cards are original designs in the style of each era.</p>
+<p>Read more: <a href="https://en.wikipedia.org/wiki/Liberty_Bell_(game)">Liberty Bell</a>, <a href="https://patents.google.com/patent/US4448419A/en">the Telnaes patent</a>, <a href="https://www.lasvegasadvisor.com/question/megabucks-history/">Megabucks history</a>.</p></footer>
+</div></section>
+
+<div id="big" role="dialog" aria-modal="true" aria-labelledby="bigh" hidden><div><h2 id="bigh">Jackpot</h2><b id="bign"></b><p id="bigt"></p><button id="bigb">Collect</button></div></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+const $=i=>document.getElementById(i),W=s=>s.split(' '),use=s=>`<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-${s}"/></svg>`;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const NAME={bell:'bells',heart:'hearts',diamond:'diamonds',spade:'spades',plum:'plums',orange:'oranges',seven:'sevens',bar3:'triple bars',bar2:'double bars',bar1:'single bars'};
+const flat=a=>a.map(s=>W(s).map(x=>[x,1]));
+
+/* ---------- The machines. Money is whole cents. A strip is a list of [symbol, weight]. ---------- */
+const lbPay={bell:10,heart:8,diamond:6,spade:4}, wdPay={seven:80,bar3:40,bar2:25,bar1:10};
+// 22 physical stops, 64 virtual ones: blanks beside the wild carry extra weight, as real machines did.
+const virtual=order=>{let sevens=0;const sym={wild:2,bar1:3,bar2:3,bar3:4,cherry:2},gap=[8,2,2,2,2,3,2,2,2,2,8];
+  return W(order).flatMap((s,i)=>[[s,s==='seven'?2-sevens++:sym[s]],['blank',gap[i]]])};
+const M={
+lb:{name:'Liberty Bell',year:'1899, nickels',coin:5,jack:'bell',speed:15,
+  strips:flat(['bell horseshoe spade horseshoe horseshoe heart horseshoe diamond horseshoe horseshoe','bell horseshoe horseshoe diamond horseshoe spade horseshoe horseshoe heart horseshoe','bell star spade star star diamond star heart star star']),
+  pay([a,b,c]){if(a===b&&b===c&&lbPay[a])return[lbPay[a],a];if(a==='horseshoe'&&b===a)return c==='star'?[2,'hs']:[1,'h'];return[0]},
+  rows:[['bell','bell bell bell','Three bells',10],['heart','heart heart heart','Three hearts',8],['diamond','diamond diamond diamond','Three diamonds',6],['spade','spade spade spade','Three spades',4],['hs','horseshoe horseshoe star','Two horseshoes and a star',2],['h','horseshoe horseshoe any','Two horseshoes',1]],
+  note:'One nickel a pull. Fifty cents was the top prize.',
+  strip:'Ten stops on each reel, all equally likely. The bell appears once per reel, so three bells come up one pull in a thousand.',
+  big:'Ten nickels. In 1899 that was as good as it got.'},
+fr:{name:'Fruit machine',year:'1930s, quarters',coin:25,jack:'bar',speed:19,
+  strips:flat(['bar orange cherry plum lemon cherry orange plum cherry bell bar plum orange cherry plum lemon orange bell cherry plum','bar cherry bell orange cherry bell plum cherry bell orange bar cherry bell orange cherry lemon bell cherry plum orange','bar orange bell lemon plum orange bell lemon orange plum bar bell orange lemon plum bell orange lemon bell plum']),
+  pay([a,b,c]){if(a==='bar'&&b===a&&c===a)return[200,'bar'];const p={bell:18,plum:14,orange:10}[a];if(p&&b===a&&(c===a||c==='bar'))return[p,a];
+    if(a==='cherry'&&b===a)return c==='lemon'||c==='bell'?[5,'c5']:[3,'c3'];return[0]},
+  rows:[['bar','bar bar bar','Three bars win the jackpot',200],['bell','bell bell bell','Three bells',18],['plum','plum plum plum','Three plums',14],['orange','orange orange orange','Three oranges',10],['c5','cherry cherry lemon','Two cherries, then a lemon or bell',5],['c3','cherry cherry any','Two cherries',3]],
+  note:'One quarter a pull. A bar on the last reel also completes bells, plums and oranges.',
+  strip:'Twenty stops on each reel, all equally likely. Lemons pay nothing on their own, which is one story for how a "lemon" came to mean a dud.',
+  big:'Two hundred quarters, and the glass is empty. Mind your feet.'},
+wd:{name:'Double Wild',year:'1986, dollars',coin:100,jack:'wild',speed:24,
+  strips:['wild bar1 seven bar2 bar1 cherry bar3 bar1 seven bar2 bar1','wild seven bar1 bar2 bar1 bar3 bar1 cherry bar2 seven bar1','wild bar2 bar1 seven bar1 cherry bar1 bar3 seven bar1 bar2'].map(virtual),
+  pay(l){const n=l.filter(x=>x!=='wild'),k=3-n.length;if(k===3)return[1000,'wild'];let x=0,key;
+    if(wdPay[n[0]]&&n.every(s=>s===n[0])){x=wdPay[n[0]];key=n[0]}else if(n.every(s=>s.startsWith('bar'))){x=5;key='any'}
+    const c=n.filter(s=>s==='cherry').length;if(c&&[0,2,5,10][c+k]>x){x=[0,2,5,10][c+k];key='c'+(c+k)}
+    return[x*2**k,key,k]},
+  rows:[['wild','wild wild wild','Three wilds',1000],['seven','seven seven seven','Three sevens',80],['bar3','bar3 bar3 bar3','Three triple bars',40],['bar2','bar2 bar2 bar2','Three double bars',25],['bar1','bar1 bar1 bar1','Three single bars',10],['c3','cherry cherry cherry','Three cherries',10],['any','anybar anybar anybar','Any three bars',5],['c2','cherry cherry any','Two cherries',5],['c1','cherry any any','One cherry',2]],
+  note:'A wild stands in for any symbol and doubles the win. Two wilds pay four times. The progressive needs the $3 bet.',
+  strip:'The number under each stop is its share of 64. The blanks beside the wild get 8 each and the wild gets 2, so you see it just miss the line eight times as often as it lands.',
+  big:'Too big for the hopper, so this is a hand pay. An attendant is on the way.'}};
+const START=10000,RESET=1000000;
+
+/* ---------- State ---------- */
+const S={m:'wd',cash:START,bet:3,jp:RESET+123456,mute:false,st:{}};
+const stat=()=>S.st[S.m]??={n:0,in:0,out:0,best:0};
+let frozen=0; // jackpot being paid: hold the meter until it is
+let busy=false,auto=false,rig=false,shown=S.cash,winShown=0,pos=[0,0,0],cell=0,timer=0;
+const g=()=>M[S.m],stake=()=>g().coin*(S.m==='wd'?S.bet:1);
+const prize=(x,key)=>key==='wild'&&S.bet===3?Math.floor(S.jp):x*stake();
+const save=()=>{try{localStorage.setItem('bandits',JSON.stringify(S))}catch{}};
+const cash=c=>c<100?c+'¢':'$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------- Number displays: seven-segment lamps or enamel counter wheels ---------- */
+const SEG=['M5 3H15','M17 5V14','M17 18V27','M5 29H15','M3 18V27','M3 5V14','M5 16H15'],ON=['012345','12','01346','01236','1256','02356','023456','012','0123456','012356'];
+function digits(el,c,min){
+  const t=(c/100).toFixed(2);if(el.t===t+S.m)return;el.t=t+S.m;
+  const led=S.m==='wd',s=t.padStart(min,' ');let x=0,o='';
+  for(const ch of s){
+    if(ch==='.'){o+=led?`<circle cx="${x+1}" cy="29" r="2.2" fill="#ff4a3d"/>`:`<circle cx="${x+2}" cy="27" r="2" fill="#f7e6c4"/>`;x+=5;continue}
+    if(led)o+=SEG.map((d,i)=>`<path transform="translate(${x})" d="${d}" stroke="${ch!==' '&&ON[ch].includes(i)?'#ff4a3d':'#3a1210'}"/>`).join('');
+    else o+=`<rect x="${x}" y="1" width="19" height="30" rx="2" fill="#f7e6c4"/><rect x="${x}" y="1" width="19" height="7" fill="#c9ad7c"/><text x="${x+9.5}" y="25" text-anchor="middle" font-size="25" font-weight="800" font-family="Archivo,sans-serif" fill="#2a1210">${ch}</text>`;
+    x+=22}
+  el.innerHTML=`<svg viewBox="-2 0 ${x+2} 32" stroke-width="3.4" stroke-linecap="round" aria-hidden="true">${o}</svg>`}
+function meters(){digits($('mc'),shown,7);digits($('mb'),stake(),4);digits($('mw'),winShown,5);if(S.m==='wd')digits($('jpm'),frozen||Math.floor(S.jp),8)}
+const say=(t,loud)=>{$('msg').textContent=t;if(loud)$('live').textContent=t};
+
+/* ---------- Cabinet art ---------- */
+const coins=(n,cx,w,y)=>Array.from({length:n},(_,i)=>{const r=i%7,q=i/7|0;return`<ellipse cx="${cx-w/2+w*(r+.5+(q%2)*.4)/7.2}" cy="${y-q*11}" rx="15" ry="10" fill="#b9c1c8" stroke="#6d7780" stroke-width="2"/><ellipse cx="${cx-w/2+w*(r+.5+(q%2)*.4)/7.2-1}" cy="${y-q*11-1}" rx="9" ry="5.5" fill="#e9edf0"/>`}).join('');
+const frame=(a,b)=>`<rect x="103" y="223" width="364" height="214" rx="12" fill="${a}"/><rect x="111" y="231" width="348" height="198" rx="6" fill="${b}"/>`;
+const tray=(a,b)=>`<path d="M140 568H430V600Q430 676 370 676H200Q140 676 140 600Z" fill="${a}"/><path d="M158 582H412V604Q412 660 366 660H204Q158 660 158 604Z" fill="#160d0d"/><path d="M158 582H412V592H158Z" fill="${b}"/>`;
+const ART={
+lb:()=>`<ellipse cx="300" cy="700" rx="260" ry="16" fill="#0004"/>
+<path d="M70 700Q62 664 104 650H150Q150 690 128 704H80ZM500 700Q508 664 466 650H420Q420 690 442 704H490Z" fill="url(#brass)"/>
+<g id="bellknob"><rect x="279" y="30" width="12" height="32" fill="#8a5510"/><path d="M245 50Q247 12 285 12T325 50Z" fill="url(#brass)"/><path d="M256 42Q260 22 278 19" stroke="#fff6cf" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="285" cy="9" r="6" fill="#d79b32"/></g>
+<path d="M75 214Q82 58 285 54 488 58 495 214V660H75Z" fill="url(#iron)"/><path d="M88 216Q96 72 285 68 474 72 482 216V647H88Z" fill="none" stroke="#8d959e" stroke-width="3"/><path d="M470 130Q490 170 495 214V660H470Z" fill="#0004"/>
+<path id="la" d="M122 186Q285 44 448 186" fill="none"/><text font-family="Rye,Georgia,serif" font-size="47" fill="url(#brass)" text-anchor="middle"><textPath href="#la" startOffset="50%">Liberty Bell</textPath></text>
+<path d="M176 158H394L408 183 394 208H176L162 183Z" fill="url(#brass)"/><path d="M181 164H389L400 183 389 202H181L170 183Z" fill="#7b1d22"/><text x="285" y="191" text-anchor="middle" font-family="Rye,Georgia,serif" font-size="19" fill="#fff1dc">Three bells pay 50¢</text>
+${frame('url(#brass)','#1a1210')}
+<rect x="107" y="517" width="356" height="46" rx="6" fill="url(#brass)"/><rect x="113" y="522" width="344" height="36" rx="3" fill="#fbeed3"/>
+${tray('url(#brass)','#4a4038')}
+<g fill="none" stroke="url(#brass)" stroke-width="6" stroke-linecap="round"><path d="M96 480V600Q96 640 122 636T116 606M474 480V600Q474 640 448 636T454 606"/></g>
+<g fill="url(#brass)"><path id="sx" d="M92 232 95 240 103 240 97 246 99 254 92 249 85 254 87 246 81 240 89 240Z"/><use href="#sx" y="180"/><use href="#sx" x="386"/><use href="#sx" x="386" y="180"/></g>`,
+fr:()=>`<ellipse cx="300" cy="700" rx="260" ry="16" fill="#0003"/>
+<rect x="60" y="664" width="450" height="38" rx="8" fill="#7d0c1a"/><rect x="60" y="664" width="450" height="10" rx="5" fill="#ee3a42"/>
+<clipPath id="dome"><path d="M75 214C75 90 165 26 285 26S495 90 495 214Z"/></clipPath>
+<g clip-path="url(#dome)"><rect x="75" y="20" width="420" height="200" fill="#fff3d6"/>${Array.from({length:9},(_,i)=>{const a=Math.PI*(1+i/9),b=a+Math.PI/18;return`<path d="M285 214L${285+260*Math.cos(a)} ${214+260*Math.sin(a)} ${285+260*Math.cos(b)} ${214+260*Math.sin(b)}Z" fill="#2f8f4e"/>`}).join('')}</g>
+<path d="M75 214C75 90 165 26 285 26S495 90 495 214" fill="none" stroke="url(#red)" stroke-width="16"/>
+<path d="M67 206H503V640Q503 672 480 672H90Q67 672 67 640Z" fill="url(#red)"/><path d="M80 218V650M490 218V650" stroke="#fff3d6" stroke-width="5"/>
+<path d="M165 212V150Q165 82 285 82T405 150V212Z" fill="url(#chrome)"/><path d="M176 206V152Q176 94 285 94T394 152V206Z" fill="#2c0a10"/><g id="pot">${coins(24,285,206,198)}</g><path d="M196 200V152Q200 116 246 108L222 200Z" fill="#fff3"/>
+<path d="M150 62H420L436 86 420 110H150L134 86Z" fill="#c51f2d" stroke="#fff3d6" stroke-width="5"/><text x="285" y="97" text-anchor="middle" font-family="Chango,Georgia,serif" font-size="28" fill="#fff">Jackpot $50</text>
+${frame('url(#chrome)','#2c0a10')}
+<rect x="107" y="517" width="356" height="46" rx="23" fill="url(#chrome)"/><rect x="113" y="522" width="344" height="36" rx="18" fill="#fff3d6"/>
+${tray('url(#chrome)','#5d6a73')}
+<g transform="translate(92 590) scale(.44)"><use href="#s-cherry" width="100" height="100"/></g><g transform="translate(434 590) scale(.44)"><use href="#s-orange" width="100" height="100"/></g>`,
+wd:()=>`<ellipse cx="300" cy="702" rx="260" ry="16" fill="#0004"/>
+<rect x="265" y="0" width="40" height="22" rx="5" fill="#ffce3a"/><rect x="265" y="0" width="14" height="22" rx="5" fill="#fff0b8"/>
+<rect x="60" y="16" width="450" height="190" rx="24" fill="url(#chrome)"/><rect x="92" y="42" width="386" height="146" rx="10" fill="url(#pink)"/><path d="M92 120V52Q92 42 102 42H250L170 188H102Q92 188 92 178Z" fill="#fff2"/>
+<g id="bulbs">${Array.from({length:12},(_,i)=>`<circle class="bulb" cx="${88+i*35.8}" cy="29" r="7"/>`).join('')}${Array.from({length:4},(_,i)=>`<circle class="bulb" cx="76" cy="${62+i*36}" r="7"/><circle class="bulb" cx="494" cy="${62+i*36}" r="7"/>`).join('')}</g>
+<text x="285" y="100" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="46" fill="#7d0530" transform="translate(3 4)">Double Wild</text><text x="285" y="100" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="46" fill="#fff">Double Wild</text>
+<rect x="118" y="112" width="334" height="68" rx="8" fill="#ffce3a"/><rect x="124" y="118" width="322" height="56" rx="4" fill="#1c0707"/>
+<path d="M75 206H495V690H75Z" fill="url(#pink)"/><path d="M60 206H92V700H60ZM478 206H510V700H478Z" fill="url(#chrome)"/><rect x="60" y="680" width="450" height="22" fill="#24363a"/>
+${frame('url(#chrome)','#14080c')}
+<rect x="107" y="517" width="356" height="46" rx="8" fill="url(#chrome)"/><rect x="113" y="522" width="344" height="36" rx="4" fill="#ffe7a8"/>
+${tray('url(#chrome)','#5d6a73')}`};
+function drawArm(t){ // t in radians: 0 upright, about 2.1 fully down. The knob grows as it swings toward you.
+  const y=410-200*Math.cos(t),x=546+10*Math.sin(t),r=23+9*Math.max(0,Math.sin(t)),knob=S.m==='lb'?'url(#brass)':S.m==='fr'?'#1c1c20':'url(#rch)';
+  const box=`<path d="M494 376H528Q548 376 548 396V436Q548 456 528 456H494Z" fill="url(#${S.m==='lb'?'brass':'chrome'})"/>`,arm=`<path d="M546 ${410}L${x} ${y}" stroke="#4c575f" stroke-width="17" stroke-linecap="round"/><path d="M543 ${410}L${x-3} ${y}" stroke="#e6edf0" stroke-width="6" stroke-linecap="round"/><circle cx="546" cy="410" r="17" fill="#5d6a73"/><circle cx="543" cy="407" r="8" fill="#dfe7ea"/><circle cx="${x}" cy="${y}" r="${r}" fill="${knob}"/><ellipse cx="${x-r*.35}" cy="${y-r*.4}" rx="${r*.28}" ry="${r*.2}" fill="#fff" opacity=".75"/>`;
+  $('arm').innerHTML=box+arm}
+
+/* ---------- Sound, all synthesised ---------- */
+let ac,noiseBuf;
+function audio(){if(S.mute)return;try{ac??=new AudioContext();if(ac.state==='suspended')ac.resume().catch(()=>{});if(!noiseBuf){noiseBuf=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}}catch{ac=null}}
+function out(v,len,at){const n=ac.createGain(),t=ac.currentTime+at;n.gain.setValueAtTime(v,t);n.gain.exponentialRampToValueAtTime(.0001,t+len);n.connect(ac.destination);return[n,t]}
+function tone(f,len,v=.1,type='sine',at=0){if(S.mute||!ac)return;const[n,t]=out(v,len,at),o=ac.createOscillator();o.type=type;o.frequency.value=f;o.connect(n);o.start(t);o.stop(t+len)}
+function hiss(f,len,v=.2,at=0){if(S.mute||!ac)return;const[n,t]=out(v,len,at),s=ac.createBufferSource(),b=ac.createBiquadFilter();s.buffer=noiseBuf;b.type='bandpass';b.frequency.value=f;s.connect(b).connect(n);s.start(t);s.stop(t+len)}
+const snd={
+  crank(){for(let i=0;i<6;i++)hiss(1800,.03,.3,i*.045)},
+  tick(){hiss(2600,.018,.1)},
+  stop(i){hiss(420,.09,.9);tone(110-i*10,.1,.25,'triangle')},
+  coin(at=0){const f=2100+Math.random()*700;tone(f,.16,.05,'sine',at);tone(f*1.52,.12,.03,'sine',at)},
+  bell(at=0){[1,2.01,2.76,5.4].forEach((k,i)=>tone(880*k,.5/(i+1),.1/(i+1),'sine',at))},
+  tease(k){tone(500+k*40,.07,.05,'triangle')},
+  win(){[0,4,7,12].forEach((n,i)=>tone(523*2**(n/12),.16,.08,S.m==='wd'?'square':'triangle',i*.08))},
+  jackpot(){for(let i=0;i<32;i++)this.bell(i*.11);[0,4,7,12,7,12,16,19].forEach((n,i)=>tone(392*2**(n/12),.3,.09,'triangle',i*.17))}};
+
+/* ---------- Reels ---------- */
+const reels=[...document.querySelectorAll('.reel>div')],mod=(a,n)=>((a%n)+n)%n;
+function place(i){const n=g().strips[i].length;reels[i].style.transform=`translate3d(0,${cell*(.75-mod(pos[i],n)-2)}px,0)`}
+function buildReels(){reels.forEach((el,i)=>{const s=g().strips[i],n=s.length;el.innerHTML=Array.from({length:n+5},(_,k)=>{const x=s[mod(k-2,n)][0];return x==='blank'?'':use(x).replace('<svg',`<svg style="top:${k*40}%"`)}).join('');pos[i]=mod(pos[i],n);place(i)})}
+function rand(n){const u=new Uint32Array(1),lim=2**32-2**32%n;do crypto.getRandomValues(u);while(u[0]>=lim);return u[0]%n}
+function draw(strip){let r=rand(strip.reduce((a,x)=>a+x[1],0));return strip.findIndex(x=>(r-=x[1])<0)}
+function roll(stops,tease){
+  return new Promise(done=>{
+    const n=g().strips.map(s=>s.length),T=[850,1300,tease?3100:1750],from=[...pos],v=g().speed/1000,last=[...pos].map(Math.floor),halted=[0,0,0];
+    const D=stops.map((s,i)=>{const d=mod(from[i]-s,n[i]);return d+n[i]*Math.max(1,Math.round((T[i]*v-d)/n[i]))});
+    if(calm.matches){stops.forEach((s,i)=>{pos[i]=s;place(i)});snd.stop(0);return setTimeout(done,350)}
+    const t0=performance.now(),a=.12;
+    const step=now=>{const t=now-t0;let live=false;
+      for(let i=0;i<3;i++){
+        if(t<T[i]){live=true;const u=Math.max(0,t/T[i]),e=(u<a?u*u/(2*a):u-a/2)/(1-a/2);pos[i]=from[i]-D[i]*e;
+          const f=Math.floor(pos[i]);if(f!==last[i]){last[i]=f;if(i===2&&tease&&t>T[1])snd.tease(Math.min(30,(t-T[1])/60));else if(i===2||t>T[i+1]||f%2)snd.tick()}}
+        else{if(!halted[i]){halted[i]=1;snd.stop(i)}const x=(t-T[i])/240;if(x<1)live=true;pos[i]=stops[i]-(x<1?.2*Math.sin(x*Math.PI*2)*(1-x):0)}
+        place(i)}
+      live?requestAnimationFrame(step):done()};
+    requestAnimationFrame(step)})}
+
+/* ---------- Coins ---------- */
+function drop(k){const el=document.createElement('i'),row=Math.min(3,k/9|0);el.style.left=(k%9)*10.3+(row%2)*3+Math.random()*3+'%';el.style.bottom=row*17-6+'%';$('tray').append(el);
+  if(!calm.matches)el.animate([{translate:'0 -14cqw'},{translate:'0 0',easing:'ease-out'},{translate:'0 -2cqw',easing:'ease-in'},{translate:'0 0'}],{duration:380,easing:'ease-in'})}
+let rainId=0;
+function rain(){if(calm.matches)return;cancelAnimationFrame(rainId);const c=$('fx'),x=c.getContext('2d'),d=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight,cs=getComputedStyle(document.documentElement),col=['--c3','--c1','--c2'].map(v=>cs.getPropertyValue(v));
+  c.width=w*d;c.height=h*d;const P=Array.from({length:Math.min(170,w/6|0)},()=>({x:Math.random()*w,y:-40-Math.random()*h*1.8,v:250+Math.random()*250,r:11+Math.random()*12,a:Math.random()*6,s:3+Math.random()*6}));let t0=performance.now();
+  const f=now=>{const dt=Math.min(.05,(now-t0)/1000);t0=now;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);let live=false;
+    for(const p of P){p.v+=420*dt;p.y+=p.v*dt;p.a+=p.s*dt;if(p.y<h+30)live=true;const k=Math.max(.12,Math.abs(Math.cos(p.a)));[1,.86,.55].forEach((q,i)=>{x.fillStyle=col[i];x.beginPath();x.ellipse(p.x,p.y,p.r*q*k,p.r*q,0,0,7);x.fill()})}
+    if(live)rainId=requestAnimationFrame(f);else x.clearRect(0,0,w,h)};rainId=requestAnimationFrame(f)}
+
+/* ---------- One pull ---------- */
+const lines=()=>g().rows.reduce((o,r)=>(o[r[0]]=r[2],o),{});
+async function spin(){
+  if(busy||!$('big').hidden)return;clearTimeout(timer);audio();
+  const cost=stake();
+  if(S.cash<cost){setAuto(false);say(S.cash>=g().coin?'Not enough for that bet':'Out of money. Insert $100',true);$('add').focus({preventScroll:true});return}
+  busy=true;lock();
+  const rigged=rig;setRig(false);
+  const stops=g().strips.map(s=>rigged?s.findIndex(x=>x[0]===g().jack):draw(s)),syms=stops.map((s,i)=>g().strips[i][s][0]);
+  if(S.m==='wd')S.jp+=cost*.03;
+  const[x,key,wilds]=g().pay(syms),won=x?prize(x,key):0,jack=key===g().jack,paidBig=jack&&won;
+  // Settle the books now, so closing the page mid-spin loses nothing. The meters catch up later.
+  S.cash+=won-cost;if(jack&&S.m==='wd'&&S.bet===3)S.jp=RESET;
+  if(!rigged){const s=stat();s.n++;s.in+=cost;s.out+=won;s.best=Math.max(s.best,won)}
+  save();shown-=cost;winShown=0;const hold=jack&&S.m==='wd'&&S.bet===3?won:0;
+  if(hold)frozen=hold;meters();
+  $('tray').textContent='';$('cab').className='go';$('rows').querySelector('.on')?.classList.remove('on');say(rigged?'The fix is in':'Good luck');
+  await swing();
+  await roll(stops,syms[0]===g().jack&&syms[1]===g().jack);
+  $('cab').className=won?'won':'';
+  if(won){
+    [...$('rows').children].find(r=>r.dataset.k===key)?.classList.add('on');
+    say(jack?'Jackpot!':lines()[key]+(wilds?`, ${wilds===2?'four times':'doubled'}`:'')+': '+cash(won),true);
+    const n=Math.min(jack?36:30,Math.max(1,Math.round(won/g().coin)));
+    if(jack){$('cab').classList.add('ring');snd.jackpot();rain()}else{snd.win();if(S.m==='lb'){snd.bell();$('cab').classList.add('ring');setTimeout(()=>$('cab').classList.remove('ring'),500)}}
+    const base=shown;
+    for(let k=1;k<=n;k++){drop(k-1);snd.coin();winShown=Math.round(won*k/n);shown=base+winShown;meters();await wait(calm.matches?0:Math.max(28,110-n*3))}
+  }else say(syms.filter(s=>s===g().jack).length===2?'So close':'No win. Pull again',true);
+  shown=S.cash;frozen=0;meters();tally();odds();busy=false;lock();
+  if(paidBig){setAuto(false);$('bign').textContent=cash(won);$('bigt').textContent=(rigged?'You rigged it, but the coins don\'t know that. ':'')+(S.m==='wd'&&!hold?'Nice, but the $3 bet would have won the progressive.':g().big);$('big').hidden=false;$('bigb').focus()}
+  else if(auto)timer=setTimeout(spin,won?900:450)}
+
+/* ---------- Lever ---------- */
+let ang=0,drag=null,armId=0,pulled=false;
+const DOWN=2.05;
+function armTo(to,ms){cancelAnimationFrame(armId);if(calm.matches){drawArm(ang=to);return Promise.resolve()}return new Promise(r=>{const a=ang,t0=performance.now(),f=n=>{const u=Math.min(1,Math.max(0,(n-t0)/ms)),e=1-(1-u)**2;drawArm(ang=a+(to-a)*e);u<1?armId=requestAnimationFrame(f):r()};armId=requestAnimationFrame(f)})}
+async function swing(){snd.crank();if(!pulled)await armTo(DOWN,230);if(!drag)armTo(0,420)}
+const L=$('lever');
+L.addEventListener('pointerdown',e=>{if(busy||e.button)return;audio();drag={y:e.clientY,h:$('cab').clientHeight*.38,moved:false};try{L.setPointerCapture(e.pointerId)}catch{}cancelAnimationFrame(armId)});
+L.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientY-drag.y;if(Math.abs(d)>6)drag.moved=true;if(busy&&!drag.fired)return;drawArm(ang=Math.max(0,Math.min(DOWN,d/drag.h*DOWN)));
+  if(ang>DOWN*.85&&!drag.fired){drag.fired=true;pulled=true;spin().finally(()=>{});pulled=false}});
+const drop1=()=>{if(!drag)return;const d=drag;drag=null;if(d.moved)armTo(0,350);L.skip=d.moved};
+L.addEventListener('pointerup',drop1);L.addEventListener('pointercancel',drop1);
+L.addEventListener('click',()=>{if(L.skip){L.skip=false;return}spin()});
+
+/* ---------- Panels ---------- */
+function rows(){const r=g().rows;$('rows').innerHTML=r.map(([k,s,t,x])=>`<div data-k="${k}">${W(s).map(use).join('')}<span>${t}</span><b>${k==='wild'&&S.bet===3?'Progressive':cash(x*stake())}</b></div>`).join('');$('note').textContent=g().note}
+function odds(){
+  const s=g().strips,tot=s.map(r=>r.reduce((a,x)=>a+x[1],0)),all=tot.reduce((a,b)=>a*b);let paid=0,hits=0,jacks=0;
+  for(const[a,p]of s[0])for(const[b,q]of s[1])for(const[c,r]of s[2]){const[x,k]=g().pay([a,b,c]);if(x){const w=p*q*r;hits+=w;paid+=w*prize(x,k);if(k===g().jack)jacks+=w}}
+  const ret=paid/all/stake()*100;
+  $('n1').textContent=ret.toFixed(1)+'%';$('n2').textContent='1 in '+(all/hits).toFixed(1);$('n3').textContent='1 in '+Math.round(all/jacks).toLocaleString('en-US');
+  $('t1').textContent=`Of every $100 bet, this machine pays back about $${ret.toFixed(0)} over the long run${S.m!=='wd'?'.':S.bet===3?', at the jackpot showing now.':' at this bet, which can\'t win the progressive.'}`;
+  $('t3').textContent=`The odds of the jackpot on any pull, no matter what came before it.`}
+function strips(){$('strips').innerHTML=g().strips.map(s=>`<div>${s.map(([x,w])=>`<div class="${x===g().jack?'j':''}">${use(x)}${S.m==='wd'?w:''}</div>`).join('')}</div>`).join('');$('stripnote').textContent=g().strip}
+function tally(){const s=stat();$('tally').innerHTML=[['Pulls',s.n.toLocaleString('en-US')],['Put in',cash(s.in)],['Paid out',cash(s.out)],['Biggest win',cash(s.best)],['Paid back so far',s.in?(s.out/s.in*100).toFixed(0)+'%':'No pulls yet']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}
+function lock(){for(const b of document.querySelectorAll('#tabs button,#bets button,#rig'))b.disabled=busy;$('pull').setAttribute('aria-disabled',busy&&!auto);$('pull').textContent=busy?'Spinning':'Pull'}
+function setAuto(v){auto=v;clearTimeout(timer);$('auto').setAttribute('aria-pressed',v);$('auto').textContent=v?'Stop auto':'Auto play'}
+function setRig(v){rig=v;$('rig').setAttribute('aria-pressed',v);$('rig').textContent=v?'Rigged. Pull!':'Rig a jackpot'}
+function setBet(b){S.bet=b;for(const x of $('bets').children)x.setAttribute('aria-pressed',+x.dataset.b===b);rows();odds();meters();save()}
+function setMute(v){S.mute=v;$('mute').setAttribute('aria-pressed',!v);save()}
+function show(m){S.m=m;document.documentElement.dataset.m=m;for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.m===m);
+  setAuto(false);setRig(false);pos=[0,0,0];winShown=0;$('art').innerHTML=ART[m]();drawArm(ang=0);buildReels();$('tray').textContent='';$('cab').className='';setBet(S.bet);strips();tally();
+  say(m==='lb'?'Drop a nickel, pull the handle':m==='fr'?'One quarter to play':'$3 plays for the progressive')}
+
+$('tabs').innerHTML=Object.entries(M).map(([k,v])=>`<button data-m="${k}">${v.name}<small>${v.year}</small></button>`).join('');
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b&&!busy&&b.dataset.m!==S.m)show(b.dataset.m)};
+$('bets').onclick=e=>{const b=e.target.closest('button');if(b&&!busy){audio();snd.tick();setBet(+b.dataset.b)}};
+$('pull').onclick=spin;
+$('auto').onclick=()=>{setAuto(!auto);if(auto)spin()};
+$('rig').onclick=()=>{if(S.m==='wd'&&!rig)setBet(3);setRig(!rig);if(rig)say('Your next pull is a sure thing')};
+$('add').onclick=()=>{audio();S.cash+=START;shown+=START;snd.coin();snd.coin(.07);if(!busy)say('$100 in. Good luck');meters();save()};
+$('mute').onclick=()=>{setMute(!S.mute);if(ac)S.mute?ac.suspend():ac.resume()};
+const collect=()=>{$('big').hidden=true;cancelAnimationFrame(rainId);$('fx').width=0;$('cab').className='';$('pull').focus({preventScroll:true})};
+$('bigb').onclick=collect;
+addEventListener('keydown',e=>{if(!$('big').hidden){if(e.key==='Escape')collect();if(e.key==='Tab')e.preventDefault();return}
+  if(e.code==='Space'&&!e.target.closest('button,a,.scroll')){e.preventDefault();if(!e.repeat)spin()}});
+// The progressive creeps up as if other people were playing the linked machines.
+setInterval(()=>{if(document.hidden||S.m!=='wd'||frozen)return;S.jp+=1+Math.random()*6;meters()},220);
+setInterval(()=>{if(!document.hidden)save()},10000);
+const sizer=new ResizeObserver(()=>{cell=reels[0].parentNode.clientHeight*.4;reels.forEach((_,i)=>place(i))});sizer.observe($('cab'));
+
+const start=d=>{let old;try{old=JSON.parse(localStorage.getItem('bandits'))}catch{}Object.assign(S,old,d?.S);if(!M[S.m])S.m='wd';shown=S.cash;cell=reels[0].parentNode.clientHeight*.4;setMute(S.mute);show(S.m)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
