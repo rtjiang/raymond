@@ -7,5 +7,5 @@ CREATE TABLE IF NOT EXISTS donations(
   status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN('pending','paid','failed','refunded')),
   created INTEGER NOT NULL, paid INTEGER, url TEXT, test INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS by_member ON donations(member,created);
--- The owner signs in with the OWNER_KEY secret and adds everyone else.
+-- The owner claims this row once with the OWNER_KEY secret, then adds everyone else.
 INSERT OR IGNORE INTO members(id,name,owner) VALUES(1,'Owner',1);

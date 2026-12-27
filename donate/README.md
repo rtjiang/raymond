@@ -23,7 +23,8 @@ npx wrangler secret put MIDTRANS_SERVER_KEY   # the sandbox server key
 ```
 
 1. In the Midtrans sandbox dashboard, set the payment notification URL to `https://<site>/midtrans`.
-2. Open `https://<site>/j/<OWNER_KEY>` to sign in, then add each person and send them their link.
+2. Open `https://<site>/j/<OWNER_KEY>` and press Start. It works once. Then add each person and send them their link.
+   If the owner loses access: clear `key_hash` on the owner's row, set a new `OWNER_KEY`, and open the new link.
 3. In the game's `index.html`, set `DONATE` to `https://<site>/` to show the Donate button.
 
 ## Going live

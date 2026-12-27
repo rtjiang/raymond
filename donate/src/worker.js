@@ -1,5 +1,5 @@
 // A private family fund. Members sign in with a personal link, and Midtrans takes the payment (GoPay or QRIS).
-import { page, closed } from './page.js';
+import { page, closed, welcome } from './page.js';
 import { AMOUNTS, LIMIT } from './limits.js';
 
 const DAY = 864e5;
@@ -21,10 +21,10 @@ const go = (to, set = []) => { const r = new Response(null, {status: 303, header
 
 async function who(env, key) {
   if (!key || !/^[\w-]{16,100}$/.test(key)) return null;
-  const h = await digest('SHA-256', key);
-  if (env.OWNER_KEY && h === await digest('SHA-256', env.OWNER_KEY)) return env.DB.prepare('SELECT * FROM members WHERE owner=1').first();
-  return env.DB.prepare('SELECT * FROM members WHERE key_hash=? AND active=1').bind(h).first();
+  return env.DB.prepare('SELECT * FROM members WHERE key_hash=? AND active=1').bind(await digest('SHA-256', key)).first();
 }
+// OWNER_KEY works once, to claim the fund. After that the owner has a key of their own, like everyone else.
+const unclaimed = async (env, key) => !!env.OWNER_KEY && await digest('SHA-256', key) === await digest('SHA-256', env.OWNER_KEY) && !!await env.DB.prepare('SELECT 1 FROM members WHERE owner=1 AND key_hash IS NULL').first();
 
 // What this member has used of the limit: paid in the last 24 hours, plus payments still open.
 const USED = `(status='paid' AND paid>?2-${DAY}) OR (status='pending' AND created>?2-${HOLD})`;
@@ -96,9 +96,14 @@ export default {
     if (path === '/midtrans' && post) return notified(env, req);
     const want = url.searchParams.get('lang'), lang = ['en', 'id'].includes(want) ? want : jar.lang ?? (/^(id|ms)/i.test(req.headers.get('accept-language') ?? '') ? 'id' : 'en');
     const keep = (k, v) => `${k}=${v}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax${url.protocol === 'https:' ? '; Secure' : ''}`;
-    if (!post && path.startsWith('/j/')) { const k = path.slice(3); return await who(env, k) ? go('/', [keep('key', k)]) : html(env, closed(lang, true), 404); }
+    if (!post && path.startsWith('/j/')) { const k = path.slice(3); if (await unclaimed(env, k)) return html(env, welcome(lang, k)); return await who(env, k) ? go('/', [keep('key', k)]) : html(env, closed(lang, true), 404); }
     if (!post && want === lang && jar.lang !== lang) { url.searchParams.delete('lang'); return go(url.pathname + url.search, [keep('lang', lang)]); }
     if (post && req.headers.get('origin') !== url.origin) return new Response('wrong origin', {status: 403});
+    if (post && path === '/claim') { // a button press, so a link preview can't use the link up
+      const k = String((await req.formData()).get('key')), mine = newKey();
+      const done = await unclaimed(env, k) && (await env.DB.prepare('UPDATE members SET key_hash=? WHERE owner=1 AND key_hash IS NULL').bind(await digest('SHA-256', mine)).run()).meta.changes;
+      return done ? go('/', [keep('key', mine)]) : html(env, closed(lang, true), 404);
+    }
     const me = await who(env, jar.key);
     if (!me) return html(env, closed(lang), 401);
     if (!post) return path === '/' ? home(env, me, lang, url.searchParams.get('m')) : go('/');
@@ -109,7 +114,7 @@ export default {
     if (!me.owner) return new Response('owner only', {status: 403});
     const key = newKey(), hash = await digest('SHA-256', key), id = Number(form.get('member'));
     if (path === '/people/add' && name) { await env.DB.prepare('INSERT INTO members(name,key_hash) VALUES(?,?)').bind(name, hash).run(); return home(env, me, lang, null, {name, url: `${url.origin}/j/${key}`}); }
-    if (path === '/people/link') { const p = await env.DB.prepare('UPDATE members SET key_hash=? WHERE id=? AND owner=0 AND active=1 RETURNING name').bind(hash, id).first(); if (p) return home(env, me, lang, null, {name: p.name, url: `${url.origin}/j/${key}`}); }
+    if (path === '/people/link') { const p = await env.DB.prepare('UPDATE members SET key_hash=? WHERE id=? AND active=1 RETURNING name').bind(hash, id).first(); if (p) { const r = await home(env, me, lang, null, {name: p.name, url: `${url.origin}/j/${key}`}); if (id === me.id) r.headers.append('set-cookie', keep('key', key)); return r; } } // stay signed in here after replacing your own
     if (path === '/people/remove') await env.DB.prepare('UPDATE members SET active=0,key_hash=NULL WHERE id=? AND owner=0').bind(id).run();
     return go('/');
   }

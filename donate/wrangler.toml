@@ -5,7 +5,7 @@ compatibility_date = "2026-06-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "family-fund"
-database_id = "REPLACE_ME" # printed by: npx wrangler d1 create family-fund
+database_id = "da7a261c-1966-4a89-8a16-b9571b51769f"
 
 # Midtrans test mode. For real money use https://app.midtrans.com and https://api.midtrans.com.
 # Two secrets are set separately and never written here: OWNER_KEY and MIDTRANS_SERVER_KEY.

@@ -3,14 +3,14 @@
 import { spawn } from 'node:child_process';
 import http from 'node:http';
 import { createHash } from 'node:crypto';
-const PORT = 8787, MOCK = 8790, U = `http://localhost:${PORT}`, OWNER = 'owner-key-for-tests-only', SERVER = 'SB-test-key', pays = {}, bodies = [];
+const PORT = 8787, MOCK = 8790, U = `http://localhost:${PORT}`, CLAIM = 'owner-key-for-tests-only', SERVER = 'SB-test-key', pays = {}, bodies = [];
 let down = false;
 const mock = http.createServer((q, r) => { let b = ''; q.on('data', x => b += x).on('end', () => {
   const send = (c, o) => { r.writeHead(c, {'content-type': 'application/json'}); r.end(JSON.stringify(o)); };
   if (q.headers.authorization !== 'Basic ' + Buffer.from(SERVER + ':').toString('base64')) return send(401, {status_code: '401'});
   if (q.url === '/snap/v1/transactions') { if (down) return send(500, {}); const p = JSON.parse(b); bodies.push(p); return send(201, {token: 't', redirect_url: `http://localhost:${MOCK}/pay/${p.transaction_details.order_id}`}); }
   const id = q.url.match(/^\/v2\/(.+)\/status$/)?.[1], p = pays[id]; p ? send(200, {status_code: '200', order_id: id, gross_amount: p.amount + '.00', transaction_status: p.status, settlement_time: p.time}) : send(200, {status_code: '404'}); }); }).listen(MOCK);
-const wr = spawn('npx', ['wrangler', 'dev', '--local', '--port', PORT, '--persist-to', process.argv[2], '--var', `OWNER_KEY:${OWNER}`, `MIDTRANS_SERVER_KEY:${SERVER}`, `MIDTRANS_SNAP:http://localhost:${MOCK}`, `MIDTRANS_API:http://localhost:${MOCK}`], {stdio: ['ignore', 'pipe', 'pipe'], detached: true});
+const wr = spawn('npx', ['wrangler', 'dev', '--local', '--port', PORT, '--persist-to', process.argv[2], '--var', `OWNER_KEY:${CLAIM}`, `MIDTRANS_SERVER_KEY:${SERVER}`, `MIDTRANS_SNAP:http://localhost:${MOCK}`, `MIDTRANS_API:http://localhost:${MOCK}`], {stdio: ['ignore', 'pipe', 'pipe'], detached: true});
 let log = ''; wr.stdout.on('data', x => log += x); wr.stderr.on('data', x => log += x);
 let bad = 0; const ok = (n, c, x = '') => { if (!c) bad++; console.log(c ? 'ok  ' : 'FAIL', n, c ? '' : x); };
 const call = (path, {key, form, origin = U, ...o} = {}) => fetch(U + path, {redirect: 'manual', method: form ? 'POST' : 'GET', headers: {cookie: key ? `key=${key}; lang=en` : 'lang=en', ...(form ? {origin} : {})}, body: form && new URLSearchParams(form), ...o});
@@ -21,7 +21,11 @@ try {
   for (let i = 0; i < 120; i++) { try { await fetch(U); break; } catch { await new Promise(r => setTimeout(r, 250)); } }
   ok('strangers see no fund', (await call('/')).status === 401 && !(await text('/')).includes('collected'));
   ok('made-up link refused', (await call('/j/aaaaaaaaaaaaaaaaaaaaaaaaaaaa')).status === 404);
-  const j = await call('/j/' + OWNER); ok('owner link signs in', j.status === 303 && /HttpOnly; SameSite=Lax/.test(j.headers.get('set-cookie')));
+  ok('opening the owner link does not use it up', (await text('/j/' + CLAIM)).includes('/claim') && (await text('/j/' + CLAIM)).includes('/claim'));
+  const js = await Promise.all([1, 2, 3].map(() => call('/claim', {form: {key: CLAIM}}))), won = js.filter(x => x.status === 303); ok('it can be claimed only once', won.length === 1, won.length);
+  ok('sign-in cookie is protected', /HttpOnly; SameSite=Lax/.test(won[0].headers.get('set-cookie')));
+  let OWNER = won[0].headers.get('set-cookie').match(/key=([0-9a-f]{32})/)[1];
+  ok('used owner link is dead', (await call('/j/' + CLAIM)).status === 404 && (await call('/', {key: CLAIM})).status === 401);
   const add = async n => (await text('/people/add', {key: OWNER, form: {name: n}})).match(/\/j\/([0-9a-f]{32})/)[1];
   const [ani, budi, xss] = await Promise.all(['Ani', 'Budi', '<b>Cici'].map(add));
   ok('member page', (await text('/', {key: ani})).includes('Add to the fund')); ok('members can\'t see people tools', !(await text('/', {key: ani})).includes('/people/add'));
@@ -55,6 +59,7 @@ try {
   ok('new link replaces the old', (await call('/', {key: ani})).status === 401 && (await call('/', {key: nl})).status === 200);
   await call('/people/remove', {key: OWNER, form: {member: mid}}); ok('removed member is out, donation stays', (await call('/', {key: nl})).status === 401 && total(await text('/', {key: OWNER})) === '15.000');
   ok('owner can\'t be removed', (await call('/people/remove', {key: OWNER, form: {member: 1}})) && (await call('/', {key: OWNER})).status === 200);
+  const own = await call('/people/link', {key: OWNER, form: {member: 1}}), nk = own.headers.get('set-cookie').match(/key=([0-9a-f]{32})/)[1]; ok('owner can link another device and stays signed in', (await own.text()).includes('/j/' + nk) && (await call('/', {key: OWNER})).status === 401 && (await call('/people/add', {key: nk, form: {name: 'Dedi'}})).status === 200); OWNER = nk;
   if (process.env.SHOTS) await (await import(process.env.SHOTS)).default(U, OWNER, budi, xss);
 } catch (e) { bad++; console.log('FAIL', e.stack, log.slice(-1500)); }
 console.log(bad ? bad + ' failed' : 'all passed'); process.kill(-wr.pid); process.exit(bad ? 1 : 0);
