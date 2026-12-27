@@ -20,6 +20,8 @@ Total winnings add up across all machines and climb through ranks (`RANKS`). **D
 - **Dinner rush** (`HEAT`, `FOOD`): pulls charge up a 20-second catching game with a best score for each friend.
 - **Shop** (`SHOP`): spends the points earned in the dinner rush. It sells looks and a nudge charm, never tokens, so it can't get around the wait.
 
+There are three pages in the one file: play (with the leaderboard), `#shop`, and `#machines` for the odds and history.
+
 The page is in English and Indonesian. Text is written as `T('English','Indonesian')`, and fixed text is in `ID`.
 
 The **leaderboard** uses the shared store of a Claude artifact (`scores/<player>`, one row each).
