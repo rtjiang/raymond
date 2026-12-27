@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>One-armed bandits</title>
-<meta name="claude:search" content="A playable slot machine game with four illustrated cabinets: Meatball Night, starring three cartoon friends at a meatball dinner, and three modelled on real machines, an 1899 Liberty Bell nickel machine, a 1930s fruit machine and a 1986 dollar machine with a growing progressive jackpot. Pull the lever with free tokens, ten every five minutes or a refill for solving a math question, win jackpots and see the true odds. Also known as a one-armed bandit, fruit machine, pokies or casino slots.">
+<meta name="claude:search" content="A playable slot machine game with four illustrated cabinets: Meatball Night, starring three cartoon friends at a meatball dinner, and three modelled on real machines, an 1899 Liberty Bell nickel machine, a 1930s fruit machine and a 1986 dollar machine with a growing progressive jackpot. Pull the lever with free tokens, ten every five minutes or a refill for solving a logic puzzle, nudge near misses, complete orders and play a meatball-catching bonus game. Also known as a one-armed bandit, fruit machine, pokies or casino slots.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Bungee&family=Lilita+One&family=Chango&family=Rye&display=swap">
@@ -75,6 +75,30 @@ main{display:grid;gap:16px 40px;justify-items:center}
 .bulb{fill:#ffe7a8}#cab.ring .bulb:nth-child(odd),#cab.go .bulb:nth-child(3n){fill:#fff;animation:blink .3s steps(2) infinite}
 @keyframes blink{50%{fill:#ff9ec0}}
 
+#nudges{position:absolute;inset:0;pointer-events:none}#nudges[hidden]{display:none}
+#nudges button{position:absolute;width:17.33%;height:13.2%;min-height:0;padding:0;border-radius:0;background:none;pointer-events:auto}
+#nudges button:hover{background:#ffd21f40}#nudges svg{position:absolute;right:2%;bottom:18%;width:31%;animation:tap .5s ease-in-out infinite alternate}#nudges button:nth-child(even) svg{bottom:auto;top:18%;animation-direction:alternate-reverse}@keyframes tap{to{transform:translateY(5px)}}
+#cab.pick .reel::after{opacity:.2}
+#talk{position:absolute;top:.5%;transform:translateX(-50%);max-width:58%;padding:5px 11px;border-radius:14px;background:#fff;color:#10253c;font:600 14px/1.25 var(--ui);width:max-content;opacity:0;transition:opacity .15s;pointer-events:none}
+#talk.on{opacity:1}#talk::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#fff}
+.pal{transform-box:fill-box;transform-origin:50% 100%}#cab.won .pal{animation:hop .3s ease-out infinite alternate}#cab.won .pal:nth-of-type(2){animation-delay:.1s}#cab.won .pal:nth-of-type(3){animation-delay:.2s}@keyframes hop{to{transform:translateY(-9px)}}
+#deck #rushb{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(60px,1fr);align-items:center;gap:14px;text-align:left}
+#rushb>i{height:10px;border-radius:5px;background:color-mix(in srgb,var(--ink) 25%,transparent);overflow:hidden}#rushb i i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s}
+#rushb:disabled{opacity:1}#deck #rushb.full{background:var(--ink);color:var(--deep);grid-template-columns:1fr;text-align:center;font:400 20px/1 var(--show);min-height:54px;animation:glow .6s infinite alternate}#rushb.full>i{display:none}@keyframes glow{to{background:color-mix(in srgb,var(--ink) 78%,var(--btn))}}
+#orders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#orders div{background:var(--card);color:var(--cardink);padding:10px 11px 9px;border-radius:4px 4px 10px 10px;border-top:5px dashed color-mix(in srgb,var(--cardink) 30%,var(--card));display:grid;align-content:space-between;gap:7px;font-size:14px;line-height:1.25}
+#orders p+p{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 6px;font-size:13px;font-variant-numeric:tabular-nums}#orders .new{animation:drop .35s}@keyframes drop{from{transform:translateY(-14px) rotate(-3deg);opacity:0}}
+#toast{position:fixed;z-index:10;left:50%;top:18px;width:max-content;max-width:calc(100vw - 32px);padding:12px 20px;border-radius:14px;background:#fff;color:#10253c;font:800 18px/1.25 var(--ui);text-align:center;box-shadow:0 6px 24px #0006;transform:translate(-50%,-90px);opacity:0;pointer-events:none}
+#rush{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:#0a5fae;color:#fff}#rush[hidden]{display:none}
+#rbox{position:relative;width:min(100%,560px);height:min(100%,900px);overflow:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='170'%3E%3Cpath d='M95 0V84' stroke='%232d6c93' stroke-width='4'/%3E%3Cpath d='M55 122Q55 82 95 82T135 122Z' fill='%23ffd21f'/%3E%3Cpath d='M113 86Q135 94 135 122H115Z' fill='%23d9a900'/%3E%3Ccircle cx='95' cy='124' r='12' fill='%23fff6cf'/%3E%3C/svg%3E") 50% 56px/190px 170px repeat-x,linear-gradient(#5fb0d8 0 16%,#8fd0ee 16% 60%,#b9e2f4 60% 88%,#4a5059 88% 89.5%,#23262c 89.5%);touch-action:none;user-select:none;-webkit-user-select:none}
+#hud{position:absolute;z-index:2;inset:0 0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;background:#083a6b;padding:8px;font-size:14px}#hud b{display:block;font:400 30px/1 "Lilita One",Impact,sans-serif;font-variant-numeric:tabular-nums}
+#field{position:absolute;inset:0}#field>*{position:absolute;left:0;top:0;will-change:transform}
+#field .it svg{display:block;width:100%;height:100%}#field .me{width:104px;height:140px}#field .me svg{width:100%;height:100%;overflow:visible}
+#field .pt{font:400 26px/1 "Lilita One",Impact,sans-serif;color:#10253c;-webkit-text-stroke:5px #fff;paint-order:stroke fill}
+#rmenu{position:absolute;inset:0;z-index:3;display:grid;align-content:center;justify-items:center;gap:16px;padding:20px;text-align:center;background:#083a6be8;overflow:auto}#rmenu[hidden]{display:none}
+#rmenu h2{font:400 clamp(34px,9vw,52px)/1 "Lilita One",Impact,sans-serif}#rmenu p{max-width:38ch;text-wrap:balance}
+#rmenu .key,#rmenu .who{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(100%,420px);font-size:14px}#rmenu .key svg{width:46px;height:46px;display:block;margin:0 auto 4px}
+#rmenu .who{grid-template-columns:repeat(3,1fr)}#rmenu button{background:#ffd21f;color:#10253c}#rmenu button:hover{background:#ffe15e}#rmenu .who button{padding:8px 4px;font-size:15px;background:#fff}#rmenu .who button:hover{background:#ffe99a}#rmenu .who svg{width:100%;max-width:100px;display:block;margin:auto}#rmenu .who small{display:block;font-weight:400;font-size:13px}
 #side{width:100%;max-width:560px;display:grid;gap:16px;align-content:center}
 #deck{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 #deck>*{grid-column:span 2}
@@ -109,6 +133,7 @@ main{display:grid;gap:16px 40px;justify-items:center}
 #strips>div{display:flex;gap:3px;margin-top:6px}
 #strips div div{flex:1 0 42px;background:#fff;color:#2a1210;border-radius:5px;padding:4px;text-align:center;font:600 14px/1.2 var(--ui)}
 #strips div .j{background:var(--hit);outline:0}#strips svg{width:100%;height:34px;display:block}
+#nudgenote{max-width:66ch;margin:8px 0 14px}
 #stripnote{max-width:66ch;margin:14px 0 40px}
 #tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;margin-top:16px}
 #tally dt{font-size:15px}#tally dd{font-weight:800;font-size:26px;font-variant-numeric:tabular-nums}
@@ -176,6 +201,7 @@ footer{margin-top:44px;font-size:15px}footer p{max-width:70ch}footer p+p{margin-
 <symbol id="s-tee" viewBox="0 0 100 100"><path d="M5 100C7 86 24 82 40 79Q50 90 60 79C76 82 93 86 95 100Z" fill="#24262c"/><path d="M70 82C82 85 93 88 95 100H74Z" fill="#121318"/><path d="M41 70H59V84Q50 92 41 84Z" fill="#d6976a"/><circle cx="27" cy="53" r="6.500" fill="#e0a478"/><circle cx="73" cy="53" r="6.500" fill="#d6976a"/><path d="M28 40C27 64 33 81 50 82 67 81 73 64 72 40Q50 22 28 40Z" fill="#f3c199"/><path d="M72 40C73 64 67 81 50 82 62 76 66 62 65 38Z" fill="#e0a478"/><g fill="#23191a"><ellipse cx="40" cy="54" rx="3.300" ry="3.800"/><ellipse cx="60" cy="54" rx="3.300" ry="3.800"/></g><g fill="#fff"><circle cx="41.200" cy="52.600" r="1.200"/><circle cx="61.200" cy="52.600" r="1.200"/></g><path d="M33 47Q39 43 45 47M55 47Q61 43 67 47" stroke="#23191a" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M50 57Q53 62 49 63" stroke="#c07f55" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M40 68Q50 79 61 67Q50 71 40 68Z" fill="#fff" stroke="#9c4a3c" stroke-width="2" stroke-linejoin="round"/><path d="M27 54C24 42 22 34 25 26L19 25 27 19 23 13 32 14 32 6 40 10 45 3 50 9 57 3 60 10 68 6 68 14 77 13 73 19 81 24 75 27C78 35 76 44 73 54L71 42 65 35 60 40 55 34 49 39 44 34 38 39 34 35 29 42Z" fill="#1d1718"/><path d="M32 20 38 15M44 16 48 11M56 14 61 13" stroke="#5a4c4d" stroke-width="2.500" stroke-linecap="round"/></symbol>
 <symbol id="plate" viewBox="0 0 100 100"><ellipse cx="50" cy="72" rx="47" ry="20" fill="#b9c3c9"/><ellipse cx="50" cy="69" rx="47" ry="20" fill="#fff" stroke="#c9d2d7" stroke-width="1.500"/><path d="M16 68Q22 54 50 55 80 54 84 68 78 82 50 82 24 82 16 68Z" fill="#c98a45"/><circle cx="36" cy="51" r="11" fill="url(#rmb)"/><path d="M30 47Q33 43 38 44" stroke="#e8b27a" stroke-width="2.500" stroke-linecap="round" fill="none"/><circle cx="56" cy="49" r="11" fill="url(#rmb)"/><path d="M50 45Q53 41 58 42" stroke="#e8b27a" stroke-width="2.500" stroke-linecap="round" fill="none"/><circle cx="28" cy="65" r="11" fill="url(#rmb)"/><path d="M22 61Q25 57 30 58" stroke="#e8b27a" stroke-width="2.500" stroke-linecap="round" fill="none"/><circle cx="48" cy="65" r="12" fill="url(#rmb)"/><path d="M42 61Q45 57 50 58" stroke="#e8b27a" stroke-width="2.500" stroke-linecap="round" fill="none"/><circle cx="69" cy="63" r="11" fill="url(#rmb)"/><path d="M63 59Q66 55 71 56" stroke="#e8b27a" stroke-width="2.500" stroke-linecap="round" fill="none"/></symbol>
 <symbol id="s-meat" viewBox="0 0 100 100"><path d="M62 52V12" stroke="#c99a5b" stroke-width="3"/><rect x="62" y="10" width="28" height="19" rx="1.1" fill="#0a5fae" stroke="#fff" stroke-width="3"/><path d="M72.1 10V29M62 19.5H90" stroke="#ffd21f" stroke-width="3.8"/><use href="#plate" width="100" height="100"/></symbol>
+<symbol id="s-ball" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="url(#rmb)"/><path d="M26 38Q34 22 52 22" stroke="#e8b27a" stroke-width="8" stroke-linecap="round" fill="none"/></symbol>
 <symbol id="s-flag" viewBox="0 0 100 100"><path d="M17 95V8" stroke="#a87436" stroke-width="6" stroke-linecap="round"/><rect x="17" y="14" width="72" height="46" rx="2.9" fill="#0a5fae" stroke="#fff" stroke-width="3"/><path d="M42.9 14V60M17 37.0H89" stroke="#ffd21f" stroke-width="9.2"/><path d="M17 14H89V22H17Z" fill="#fff3"/></symbol>
 <symbol id="s-juice" viewBox="0 0 100 100"><path d="M24 12H76L70 84Q69 92 60 92H40Q31 92 30 84Z" fill="#dcebf2" stroke="#8fa9b6" stroke-width="3"/><path d="M29 28H71L67 82Q66 88 59 88H41Q34 88 33 82Z" fill="url(#ror)"/><ellipse cx="50" cy="28" rx="21" ry="5" fill="#ffd07a"/><path d="M38 38 41 74" stroke="#ffe2b0" stroke-width="5" stroke-linecap="round"/></symbol>
 <symbol id="s-cola" viewBox="0 0 100 100"><path d="M22 10H78Q80 58 58 70V82H70Q74 92 66 92H34Q26 92 30 82H42V70Q20 58 22 10Z" fill="#dcebf2" stroke="#8fa9b6" stroke-width="3"/><path d="M26 24H74Q74 54 56 66H44Q26 54 26 24Z" fill="#4a1a10"/><ellipse cx="50" cy="24" rx="24" ry="5" fill="#8a4a2c"/><path d="M34 33Q35 47 43 56" stroke="#c98a6a" stroke-width="5" stroke-linecap="round" fill="none"/></symbol>
@@ -198,6 +224,7 @@ footer{margin-top:44px;font-size:15px}footer p{max-width:70ch}footer p+p{margin-
 <div id="jpm" role="img" aria-label="Progressive jackpot"></div>
 <div class="reel" style="left:19.17%"><div></div></div><div class="reel" style="left:38.83%"><div></div></div><div class="reel" style="left:58.5%"><div></div></div>
 <div id="line"></div>
+<div id="nudges" hidden></div><p id="talk" aria-hidden="true"></p>
 <div class="m" style="left:19.2%;width:23%"><b id="mc"></b><span>Winnings</span></div>
 <div class="m" style="left:43%;width:14.2%"><b id="mb"></b><span>Tokens</span></div>
 <div class="m" style="left:58%;width:17.8%"><b id="mw"></b><span>Win</span></div>
@@ -214,7 +241,9 @@ footer{margin-top:44px;font-size:15px}footer p{max-width:70ch}footer p+p{margin-
 <button id="auto" aria-pressed="false">Auto play</button>
 <button id="add">Refill</button>
 <button id="rig" aria-pressed="false">Rig a jackpot</button>
+<button id="rushb"><span id="rushl"></span><i><i id="rushf"></i></i></button>
 </div>
+<div id="orders" aria-label="Orders"></div>
 <div id="card"><h2>Pay card</h2><div id="rows"></div><p id="note"></p></div>
 </div>
 </main>
@@ -223,8 +252,9 @@ footer{margin-top:44px;font-size:15px}footer p{max-width:70ch}footer p+p{margin-
 
 <section id="odds" class="band"><div class="in">
 <h2>What the house knows</h2>
-<div class="nums"><div><b id="n1"></b><p id="t1"></p></div><div><b id="n2"></b><p>One pull in this many pays something, even if it is less than you bet.</p></div><div><b id="n3"></b><p id="t3"></p></div></div>
+<div class="nums"><div><b id="n1"></b><p id="t1"></p></div><div><b id="n2"></b><p>One pull in this many pays something, counting wins you nudge into place yourself.</p></div><div><b id="n3"></b><p id="t3"></p></div></div>
 <h3>The three reels, unrolled</h3>
+<p id="nudgenote">A nudge moves one reel one stop. When a losing pull is one nudge from a win, you get that nudge half the time. Auto play skips them.</p>
 <div class="scroll" id="strips" tabindex="0" aria-label="Reel strips"></div>
 <p id="stripnote"></p>
 <h3>Your luck on this machine</h3>
@@ -245,6 +275,8 @@ footer{margin-top:44px;font-size:15px}footer p{max-width:70ch}footer p+p{margin-
 
 <div id="big" role="dialog" aria-modal="true" aria-labelledby="bigh" hidden><div><h2 id="bigh">Jackpot</h2><b id="bign"></b><p id="bigt"></p><button id="bigb">Collect</button></div></div>
 <div id="quiz" role="dialog" aria-modal="true" aria-labelledby="qh" hidden><form autocomplete="off"><h2 id="qh">Refill your tokens</h2><p id="qt"></p><p id="qm" aria-live="polite"></p><label for="ans" id="qq"></label><input id="ans" name="answer" type="text" inputmode="numeric" maxlength="6" aria-describedby="qm"><div><button id="qok">Check answer</button><button type="button" id="qx">Not now</button></div></form></div>
+<div id="rush" role="dialog" aria-modal="true" aria-labelledby="rh" hidden><div id="rbox"><div id="hud"><span>Score<b id="rs">0</b></span><span>Multiplier<b id="rc">×1</b></span><span>Time<b id="rt">20</b></span></div><div id="field"></div><div id="rmenu"></div></div></div>
+<p id="toast" aria-hidden="true"></p>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <script>
@@ -300,9 +332,11 @@ const RESET=1000000,FULL=10,EVERY=5*60e3; // ten free tokens, back again five mi
 
 /* ---------- State ---------- */
 // tok: tokens left. due: when the free refill lands (ms), or 0 while the set is full.
-const S={v:3,m:'mt',cash:0,tok:FULL,due:0,bet:1,jp:RESET+123456,mute:false,st:{}};
+const S={v:3,m:'mt',cash:0,tok:FULL,due:0,bet:1,jp:RESET+123456,mute:false,st:{},fun:0,ord:[],heat:0,top:{}};
+// fun: cents won in the dinner rush. ord: open orders. heat: pulls banked toward a rush. top: best rush per friend.
 const stat=()=>S.st[S.m]??={n:0,in:0,out:0,best:0};
 let frozen=0; // jackpot being paid: hold the meter until it is
+let offer=null; // the losing stops a nudge can still rescue
 let busy=false,auto=false,rig=false,shown=S.cash,winShown=0,pos=[0,0,0],cell=0,timer=0;
 const g=()=>M[S.m],stake=()=>g().coin*(S.m==='wd'?S.bet:1);
 const prize=(x,key)=>key==='wild'&&S.bet===3?Math.floor(S.jp):x*stake();
@@ -341,7 +375,7 @@ mt:()=>`<ellipse cx="300" cy="702" rx="260" ry="16" fill="#0004"/>
 <rect x="80" y="50" width="410" height="146" rx="14" fill="url(#birch)"/><clipPath id="scene"><rect x="90" y="60" width="390" height="126" rx="6"/></clipPath>
 <g clip-path="url(#scene)"><rect x="90" y="60" width="390" height="126" fill="#8fd0ee"/><path d="M90 60H480V72H90Z" fill="#5fb0d8"/><path d="M90 132H480V186H90Z" fill="#b9e2f4"/>
 <g stroke="#2d6c93" stroke-width="2"><path d="M212 60V78M362 60V78"/></g><path d="M198 92Q198 77 212 77T226 92ZM348 92Q348 77 362 77T376 92Z" fill="#ffd21f"/><circle cx="212" cy="93" r="5" fill="#fff6cf"/><circle cx="362" cy="93" r="5" fill="#fff6cf"/>
-<use href="#s-cap" x="236" y="62" width="98" height="98"/><use href="#s-red" x="106" y="62" width="112" height="112"/><use href="#s-tee" x="352" y="60" width="116" height="116"/>
+<use class="pal" href="#s-cap" x="236" y="62" width="98" height="98"/><use class="pal" href="#s-red" x="106" y="62" width="112" height="112"/><use class="pal" href="#s-tee" x="352" y="60" width="116" height="116"/>
 <ellipse cx="285" cy="196" rx="222" ry="40" fill="#23262c"/><ellipse cx="285" cy="193" rx="216" ry="36" fill="#343941"/>
 <use href="#plate" x="150" y="134" width="54" height="54"/><use href="#plate" x="258" y="126" width="54" height="54"/><use href="#plate" x="372" y="134" width="54" height="54"/><use href="#s-cola" x="212" y="142" width="36" height="36"/><use href="#s-juice" x="326" y="140" width="36" height="36"/></g>
 <path d="M150 176H420Q430 176 430 186V210Q430 220 420 220H150Q140 220 140 210V186Q140 176 150 176Z" fill="#0a5fae" stroke="#fff" stroke-width="4"/><text x="285" y="208" text-anchor="middle" font-family="Lilita One,Impact,sans-serif" font-size="29" fill="#fff">Meatball Night</text>
@@ -437,46 +471,146 @@ function rain(){if(calm.matches)return;cancelAnimationFrame(rainId);const c=$('f
 /* ---------- One pull ---------- */
 const lines=()=>g().rows.reduce((o,r)=>(o[r[0]]=r[2],o),{});
 async function spin(){
-  if(busy||!$('big').hidden||!$('quiz').hidden)return;clearTimeout(timer);audio();
+  if(busy||!$('big').hidden||!$('quiz').hidden||!$('rush').hidden)return;clearTimeout(timer);audio();
   refill();const cost=stake(),used=S.m==='wd'?S.bet:1;
   if(S.tok<used){const was=auto;setAuto(false);say(S.tok?'Not enough tokens for that bet':'Out of tokens',true);if(!S.tok&&!was)ask();return}
-  busy=true;lock();
-  const rigged=rig;setRig(false);
+  busy=true;endOffer();lock();
+  const rigged=rig,manual=!auto;setRig(false);
   const fixed=rigged&&(g().fix?.()??Array(3).fill(g().jack)),stops=g().strips.map((s,i)=>fixed?s.findIndex(x=>x[0]===fixed[i]):draw(s)),syms=stops.map((s,i)=>g().strips[i][s][0]);
   if(S.m==='wd')S.jp+=cost*.03;
-  const[x,key,wilds]=g().pay(syms),won=x?prize(x,key):0,jack=key===g().jack,paidBig=jack&&won;
+  const[x,key,wilds]=g().pay(syms),won=x?prize(x,key):0,jack=key===g().jack;
   // Settle the books now, so closing the page mid-spin loses nothing. The meters catch up later.
-  S.tok-=used;S.due||=Date.now()+EVERY;if(!rigged)S.cash+=won;if(!rigged&&jack&&S.m==='wd'&&S.bet===3)S.jp=RESET;
+  S.tok-=used;if(S.tok<FULL)S.due||=Date.now()+EVERY;if(!rigged)S.heat=Math.min(HEAT,S.heat+(won?2:1));if(!rigged)S.cash+=won;if(!rigged&&jack&&S.m==='wd'&&S.bet===3)S.jp=RESET;
   if(!rigged){const s=stat();s.n++;s.in+=cost;s.out+=won;s.best=Math.max(s.best,won)}
   save();tokens();winShown=0;const hold=!rigged&&jack&&S.m==='wd'&&S.bet===3?won:0;
   if(hold)frozen=hold;meters();
-  $('tray').textContent='';$('cab').className='go';$('rows').querySelector('.on')?.classList.remove('on');say(rigged?'The fix is in':'Good luck');
+  $('tray').textContent='';$('cab').className='go';$('rows').querySelector('.on')?.classList.remove('on');say(rigged?'The fix is in':'Good luck');$('talk').className='';
   await swing();
   const hot=l=>g().fix?new Set(l.filter(pal)).size:l.filter(s=>g().hot.includes(s)).length; // how many jackpot symbols are in place
   await roll(stops,hot(syms.slice(0,2))===2);
-  $('cab').className=won?'won':'';
-  if(won){
-    [...$('rows').children].find(r=>r.dataset.k===key)?.classList.add('on');
-    say(jack?'Jackpot!':lines()[key]+(wilds?`, ${wilds===2?'four times':'doubled'}`:'')+': '+cash(won),true);
-    const n=Math.min(jack?36:30,Math.max(1,Math.round(won/g().coin)));
-    if(jack){$('cab').classList.add('ring');snd.jackpot();rain()}else{snd.win();if(S.m==='lb'){snd.bell();$('cab').classList.add('ring');setTimeout(()=>$('cab').classList.remove('ring'),500)}}
-    const base=shown,was=rankOf(base);if(!rigged){$('total').className='';void $('total').offsetWidth;$('total').className='up'}
-    for(let k=1;k<=n;k++){drop(k-1);snd.coin();winShown=Math.round(won*k/n);if(!rigged)shown=base+winShown;meters();await wait(calm.matches?0:Math.max(28,110-n*3))}
-    const now=rankOf(base+(rigged?0:won));if(now>was){say('New rank: '+RANKS[now][1]+'!',true);snd.win()}
-  }else say(hot(syms)===2?g().near??'So close':'No win. Pull again',true);
-  shown=S.cash;frozen=0;meters();tally();odds();busy=false;lock();
-  if(paidBig){setAuto(false);$('bign').textContent=cash(won);$('bigt').textContent=(rigged?'You rigged it, so it doesn\'t count toward your total. ':`Total winnings: ${cash(S.cash)}. `)+(S.m==='wd'&&S.bet<3?'Nice, but a 3-token bet would have won the progressive.':g().big);$('big').hidden=false;$('bigb').focus()}
+  const near=hot(syms)===2;
+  if(won)await award(won,key,wilds,rigged);
+  else{
+    const n=rigged||!manual?null:best(stops);
+    if(n&&Math.random()<NUDGE){offer={stops};say('Nudge! There is a win in there',true);talk('nudge');snd.bell()}
+    else{say(near?g().near??'So close':'No win. Pull again',true);if(near||Math.random()<.4)talk(near?'near':'lose')}}
+  $('cab').classList.toggle('won',!!won);settle();
+  if(!rigged)event({pull:1,won,syms,m:S.m});
+  if(won&&jack)jackpot(won,rigged);
   else if(auto)timer=setTimeout(spin,won?900:450)}
+// Pay a win out: light the row, drop the coins, count the meters up.
+async function award(won,key,wilds,rigged){
+  const jack=key===g().jack;$('cab').className='won';
+  [...$('rows').children].find(r=>r.dataset.k===key)?.classList.add('on');
+  say(jack?'Jackpot!':lines()[key]+(wilds?`, ${wilds===2?'four times':'doubled'}`:'')+': '+cash(won),true);talk(jack?'big':'win');
+  const n=Math.min(jack?36:30,Math.max(1,Math.round(won/g().coin)));
+  if(jack){$('cab').classList.add('ring');snd.jackpot();rain()}else{snd.win();if(S.m==='lb'){snd.bell();$('cab').classList.add('ring');setTimeout(()=>$('cab').classList.remove('ring'),500)}}
+  const base=shown;if(!rigged)lift();
+  for(let k=1;k<=n;k++){drop(k-1);snd.coin();winShown=Math.round(won*k/n);if(!rigged)shown=base+winShown;meters();await wait(calm.matches?0:Math.max(28,110-n*3))}
+  if(!rigged)ranked(base,base+won)}
+const lift=()=>{$('total').className='';void $('total').offsetWidth;$('total').className='up'};
+function ranked(a,b){const now=rankOf(b);if(now>rankOf(a))toast('New rank: '+RANKS[now][1])}
+function settle(){shown=S.cash;frozen=0;meters();tally();odds();busy=false;lock();save()}
+function jackpot(won,rigged){setAuto(false);$('bign').textContent=cash(won);$('bigt').textContent=(rigged?'You rigged it, so it doesn\'t count toward your total. ':`Total winnings: ${cash(S.cash)}. `)+(S.m==='wd'&&S.bet<3?'Nice, but a 3-token bet would have won the progressive.':g().big);$('big').hidden=false;$('bigb').focus()}
+
+/* ---------- Nudges: move one reel one stop to rescue a losing pull ---------- */
+const NUDGE=.5; // how often a losing pull that one nudge could fix gets that nudge
+const at=(i,k)=>g().strips[i][mod(k,g().strips[i].length)][0];
+// The best single nudge from these stops, as [multiplier, key, reel, direction], or null. The progressive can't be nudged into place.
+function best(st){let b=null;const l=st.map((k,i)=>at(i,k));
+  for(let i=0;i<3;i++)for(const d of[-1,1]){const t=[...l];t[i]=at(i,st[i]+d);const[x,k]=g().pay(t);if(x&&k==='wild')return null;if(x&&(!b||x>b[0]))b=[x,k,i,d]}return b}
+function endOffer(){offer=null;$('nudges').hidden=true;$('cab').classList.remove('pick')}
+function showOffer(){const on=!!offer&&!busy;$('nudges').hidden=!on;$('cab').classList.toggle('pick',on)}
+async function nudge(i,d){
+  if(!offer||busy)return;const st=[...offer.stops];endOffer();busy=true;lock();audio();
+  const a=st[i],n=g().strips[i].length;st[i]=mod(a+d,n);
+  const syms=st.map((k,j)=>at(j,k)),[x,key,wilds]=g().pay(syms),won=x?prize(x,key):0;
+  if(won){S.cash+=won;const t=stat();t.out+=won;t.best=Math.max(t.best,won);save()}
+  snd.tick();if(!calm.matches)await new Promise(r=>{const t0=performance.now(),f=t=>{const u=Math.min(1,Math.max(0,(t-t0)/170));pos[i]=a+d*u*u*(3-2*u);place(i);u<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
+  pos[i]=st[i];place(i);snd.stop(i);
+  if(won)await award(won,key,wilds,false);else{say('Wrong nudge. The win got away',true);talk('lose')}
+  settle();if(won)event({won,nudge:1,m:S.m});if(won&&key===g().jack)jackpot(won,false)}
+$('nudges').innerHTML=[19.17,38.83,58.5].map((x,i)=>[-1,1].map(d=>`<button data-i="${i}" data-d="${d}" style="left:${x}%;top:${d<0?32.64:45.83}%" aria-label="Nudge reel ${i+1} ${d<0?'down':'up'}"><svg viewBox="0 0 40 30"><path d="${d<0?'M5 5H35L20 26Z':'M5 25H35L20 4Z'}" fill="#ffd21f" stroke="#10253c" stroke-width="4" stroke-linejoin="round"/></svg></button>`).join('')).join('');
+$('nudges').onclick=e=>{const b=e.target.closest('button');if(b)nudge(+b.dataset.i,+b.dataset.d)};
+
+/* ---------- Table talk ---------- */
+const SAY={win:['Get in!','More gravy!','That one was mine','Pass it here','Told you'],lose:['Nope','Carrots again?','One more','Who touched my plate?','I blame the lever','Not my fault'],near:['So close!','I saved you a seat!','Where is everyone?'],nudge:['Nudge it!','Look above the line','Look below the line... maybe','I can see it!'],big:['DINNER!','WOOO!','Drinks are on you!']};
+let talkId=0;
+function talk(k){if(S.m!=='mt')return;const i=rand(3),t=SAY[k];$('talk').textContent=t[rand(t.length)];$('talk').style.left=[27,47.5,68][i]+'%';$('talk').className='on';clearTimeout(talkId);talkId=setTimeout(()=>$('talk').className='',k==='nudge'?4000:1900)}
+let toasts=Promise.resolve();
+function toast(t){toasts=toasts.then(()=>{const e=$('toast');e.textContent=t;$('live').textContent=t;snd.win();const q=calm.matches?'translate(-50%,0)':'translate(-50%,-90px)';
+  return e.animate([{transform:q,opacity:0},{transform:'translate(-50%,0)',opacity:1,offset:.12},{transform:'translate(-50%,0)',opacity:1,offset:.88},{transform:q,opacity:0}],{duration:2200}).finished.catch(()=>{})})}
+function give(n){S.tok+=n;if(S.tok>=FULL)S.due=0}
+
+/* ---------- Orders: three goals at a time, paid in tokens ---------- */
+// [id, text, how many, tokens, what one event adds (-1 starts it over)]
+const count=(m,...x)=>e=>e.pull&&e.m===m?e.syms.filter(s=>x.includes(s)).length:0;
+const ORDERS=[
+  ['win3','Win 3 times',3,2,e=>e.won?1:0],['row','Win 2 pulls in a row',2,3,e=>e.pull?(e.won?1:-1):0],['nudge','Win with a nudge',1,2,e=>e.nudge?1:0],['pulls','Make 8 pulls',8,2,e=>e.pull?1:0],
+  ['ten','Win $10 or more in one go',1,3,e=>e.won>=1000?1:0],['pals','Land 3 friends on Meatball Night',3,2,count('mt',...PALS)],['juice','Land 3 juices on Meatball Night',3,2,count('mt','juice')],
+  ['bells','Land 2 bells on Liberty Bell',2,3,count('lb','bell')],['cherry','Land 4 cherries on Fruit machine',4,3,count('fr','cherry')],['seven','Land a seven on Double Wild',1,3,count('wd','seven')],
+  ['rush','Score 40 in a dinner rush',1,3,e=>e.rush>=40?1:0],['solve','Solve a logic puzzle',1,2,e=>e.solved?1:0]];
+const order=id=>ORDERS.find(o=>o[0]===id);
+function deal(skip){while(S.ord.length<3){const o=ORDERS[rand(ORDERS.length)][0];if(o!==skip&&!S.ord.some(x=>x.id===o))S.ord.push({id:o,n:0})}}
+function event(e){S.ord.forEach((x,i)=>{const o=order(x.id),k=o[4](e);x.n=k<0?0:x.n+k;
+    if(x.n>=o[2]){give(o[3]);toast(`Order up! ${o[1]}: +${o[3]} tokens`);const keep=S.ord.filter(y=>y!==x);S.ord=keep;deal(x.id);const fresh=S.ord.pop();S.ord.splice(i,0,{...fresh,fresh:1})}});
+  orders();tokens();meters();save()}
+function orders(){$('orders').innerHTML=S.ord.map(x=>{const o=order(x.id),c=x.fresh?' class="new"':'';delete x.fresh;return`<div${c}><p>${o[1]}</p><p><span>${o[2]>1?`${x.n} of ${o[2]}`:'To do'}</span><b>+${o[3]} tokens</b></p></div>`}).join('')}
+
+/* ---------- Dinner rush: catch the meatballs ---------- */
+const HEAT=10,WHO={red:'White cap',cap:'Yellow cap',tee:'Spiky hair'},FOOD={ball:[1,.6],carrot:[2,.15],flag:[5,.07],lemon:[-3,.18]};
+let R=null;
+function heat(){const f=S.heat>=HEAT;$('rushb').className=f?'full':'';$('rushb').disabled=!f||busy;$('rushl').textContent=f?'Dinner rush! Play now':`Dinner rush ${S.heat} of ${HEAT}`;$('rushf').style.width=S.heat/HEAT*100+'%'}
+function openRush(){if(busy||S.heat<HEAT)return;setAuto(false);endOffer();audio();$('field').textContent='';$('rs').textContent=0;$('rc').textContent='×1';$('rt').textContent=20;
+  $('rmenu').innerHTML=`<h2 id="rh">Dinner rush</h2><p>Slide to catch the food and dodge the lemons. Every four catches in a row raise your multiplier.</p><div class="key">${Object.entries(FOOD).map(([k,v])=>`<span>${use(k)}${v[0]>0?'+':'−'}${Math.abs(v[0])}</span>`).join('')}</div><p>Points pay 10¢ each. Score 40 for 2 tokens, 80 for 4.</p><div class="who">${PALS.map(k=>`<button data-who="${k}">${use(k)}${WHO[k]}<small>Best ${S.top[k]??0}</small></button>`).join('')}</div>`;
+  $('rmenu').hidden=false;$('rush').hidden=false;$('rmenu').querySelector('button').focus()}
+function play(who){
+  const f=$('field'),W=f.clientWidth,H=f.clientHeight,me=document.createElement('div'),size=Math.min(60,W*.15);
+  S.heat=0;save();heat();$('rmenu').hidden=true;me.className='me';
+  me.innerHTML=`<svg viewBox="0 0 104 140"><path d="M12 134Q-6 78 18 20M92 134Q110 78 86 20" stroke="#e0a478" stroke-width="10" stroke-linecap="round" fill="none"/><svg x="2" y="38" width="100" height="100" viewBox="0 0 100 100"><use href="#s-${who}"/></svg><ellipse cx="52" cy="19" rx="50" ry="10" fill="#b9c3c9"/><ellipse cx="52" cy="16" rx="50" ry="10" fill="#fff"/><ellipse cx="52" cy="16" rx="34" ry="6" fill="#e4eaed"/></svg>`;f.append(me);
+  R={who,W,H,me,size,x:W/2,to:W/2,dir:0,t:20,next:.3,last:W/2,score:0,run:0,items:[],then:performance.now(),plate:H-128};requestAnimationFrame(tick)}
+const mult=()=>Math.min(4,1+Math.floor(R.run/4));
+function pop(t,x,y){const e=document.createElement('span');e.className='pt';e.textContent=t;$('field').append(e);e.animate([{transform:`translate(${x-14}px,${y-30}px)`,opacity:1},{transform:`translate(${x-14}px,${y-90}px)`,opacity:0}],{duration:650}).onfinish=()=>e.remove()}
+function tick(now){
+  if(!R)return;const r=R,dt=Math.min(.05,Math.max(0,(now-r.then)/1000)),p=1-r.t/20;r.then=now;r.t-=dt;
+  if(r.dir){r.to=r.x+r.dir*r.W*1.25*dt;r.x=r.to}else r.x+=(r.to-r.x)*Math.min(1,dt*22);
+  r.x=Math.max(40,Math.min(r.W-40,r.x));r.me.style.transform=`translate(${r.x-52}px,${r.plate-16}px)`;
+  if((r.next-=dt)<=0&&r.t>1.2){r.next=.5-.26*p;let q=Math.random(),k='ball';for(const[n,v]of Object.entries(FOOD)){if((q-=v[1])<0){k=n;break}}
+    // Good food never lands out of reach of the last piece. Lemons fall anywhere.
+    const pad=r.size/2+6,span=r.W*.55,x=Math.max(pad,Math.min(r.W-pad,k==='lemon'?pad+Math.random()*(r.W-2*pad):r.last+(Math.random()*2-1)*span));if(k!=='lemon')r.last=x;
+    const el=document.createElement('div');el.className='it';el.innerHTML=use(k);el.style.width=el.style.height=r.size+'px';$('field').insertBefore(el,r.me);r.items.push({k,x,y:40,v:r.H*(.44+.34*p)*(k==='flag'?1.25:1),a:Math.random()*360,el})}
+  r.items=r.items.filter(i=>{const was=i.y;i.y+=i.v*dt;i.a+=120*dt;i.el.style.transform=`translate(${i.x-r.size/2}px,${i.y-r.size/2}px) rotate(${i.k==='flag'||i.k==='ball'?0:i.a}deg)`;
+    const v=FOOD[i.k][0];
+    if(was<r.plate&&i.y>=r.plate&&Math.abs(i.x-r.x)<50+r.size*.25){
+      if(v>0){r.run++;const g=v*mult();r.score+=g;pop('+'+g,i.x,r.plate);tone(420*2**(Math.min(r.run,20)/12),.12,.1,'triangle');if(v===5)snd.coin()}
+      else{r.score=Math.max(0,r.score+v);r.run=0;pop('Sour!',i.x-20,r.plate);tone(130,.25,.2,'sawtooth');if(!calm.matches)$('rbox').animate([{translate:'0 0'},{translate:'-8px 0'},{translate:'8px 0'},{translate:'0 0'}],180)}
+      i.el.remove();return false}
+    if(i.y>r.H+40){i.el.remove();if(v>0)r.run=Math.max(0,r.run-4);return false}
+    return true});
+  $('rs').textContent=r.score;$('rc').textContent='×'+mult();$('rt').textContent=Math.max(0,Math.ceil(r.t));
+  r.t>0?requestAnimationFrame(tick):endRush()}
+function endRush(){
+  const{score,who}=R,won=score*10,tk=score>=80?4:score>=40?2:0,old=S.top[who]??0,a=S.cash;R=null;$('field').textContent='';
+  S.fun+=won;S.cash+=won;S.top[who]=Math.max(old,score);give(tk);shown=S.cash;save();
+  $('rmenu').innerHTML=`<h2 id="rh">${score} points</h2><p>${score>old?`A new best for ${WHO[who]}. `:''}That is ${cash(won)} for your total${tk?` and ${tk} tokens to play with`:'. Score 40 next time for tokens'}.</p><div class="who">${PALS.map(k=>`<span>${use(k)}${WHO[k]}<small>Best ${S.top[k]??0}</small></span>`).join('')}</div><button id="rdone">Back to the machine</button>`;
+  $('rmenu').hidden=false;$('rdone').focus();snd.win();if(score>=40)rain();
+  meters();tokens();lift();ranked(a,S.cash);event({rush:score})}
+function shutRush(){$('rush').hidden=true;$('pull').focus({preventScroll:true})}
+$('rushb').onclick=openRush;
+$('rmenu').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.who?play(b.dataset.who):shutRush()};
+const steer=e=>{if(R){R.dir=0;R.to=e.clientX-$('rbox').getBoundingClientRect().left}};
+$('rush').addEventListener('pointermove',steer);$('rush').addEventListener('pointerdown',steer);
+addEventListener('keyup',e=>{if(R&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))R.dir=0,R.to=R.x});
 
 /* ---------- Tokens: a free set every five minutes, or a math question for one now ---------- */
 const left=()=>{const t=Math.max(0,Math.ceil((S.due-Date.now())/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
-function fill(why){S.tok=FULL;S.due=0;save();tokens();meters();snd.coin();snd.coin(.07);snd.coin(.14);if(!busy)say(why,true)}
+function fill(why){S.tok=Math.max(S.tok,FULL);S.due=0;save();tokens();meters();snd.coin();snd.coin(.07);snd.coin(.14);if(!busy)say(why,true)}
 function refill(){if(S.due>Date.now()+EVERY)S.due=Date.now()+EVERY; // the clock was moved back
   if(S.due&&Date.now()>=S.due){fill('Ten fresh tokens');if(!$('quiz').hidden)shut()}}
 function tokens(){
   $('pips').innerHTML=Array.from({length:FULL},(_,i)=>`<i class="${i<S.tok?'on':''}"></i>`).join('');
-  $('tt').textContent=S.due?`${S.tok} left, free set in ${left()}`:'10 free tokens';
-  $('add').disabled=busy||S.tok>=FULL;
+  $('tt').textContent=S.due?`${S.tok} left, free set in ${left()}`:S.tok>FULL?S.tok+' tokens':'10 free tokens';
+  $('add').disabled=busy||S.tok>=FULL;heat();showOffer();
   $('qt').textContent=`Work this out for ${FULL} tokens now, or wait ${left()} for free ones.`}
 const from=(a,b)=>a+rand(b-a+1),one=a=>a[rand(a.length)],nth=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]??'th');
 // Each puzzle gives [question, answer, why]. The work is in seeing how to set it up, not in the arithmetic.
@@ -504,7 +638,7 @@ function ask(){next();$('qm').textContent='';tokens();$('quiz').hidden=false;$('
 function shut(){$('quiz').hidden=true;$('pull').focus({preventScroll:true})}
 $('quiz').onsubmit=e=>{e.preventDefault();audio();const v=$('ans').value.trim();$('quiz').className='';
   if(!/^\d+$/.test(v)){$('qm').textContent='Type your answer as a whole number.'}
-  else if(+v===sum[1]){shut();fill('Correct! Ten more tokens');return}
+  else if(+v===sum[1]){shut();fill('Correct! Back to ten tokens');event({solved:1});return}
   else{const was=sum;next();$('qm').textContent=`Not quite. It was ${was[1]}: ${was[2]}. Here is another.`;void $('quiz').offsetWidth;$('quiz').className='no'}
   $('ans').focus()};
 $('qx').onclick=shut;
@@ -525,19 +659,21 @@ L.addEventListener('click',()=>{if(L.skip){L.skip=false;return}spin()});
 
 /* ---------- Panels ---------- */
 function rows(){const r=g().rows;$('rows').innerHTML=r.map(([k,s,t,x])=>`<div data-k="${k}">${W(s).map(use).join('')}<span>${t}</span><b>${k==='wild'&&S.bet===3?'Progressive':cash(x*stake())}</b></div>`).join('');$('note').textContent=g().note}
+const rescue={}; // per machine: what perfect nudging adds, in multiples of the bet, and how often it wins
+function nudged(){return rescue[S.m]??=(()=>{let v=0,h=0,t=0;const s=g().strips;s[0].forEach((a,i)=>s[1].forEach((b,j)=>s[2].forEach((c,k)=>{const w=a[1]*b[1]*c[1];t+=w;if(g().pay([a[0],b[0],c[0]])[0])return;const n=best([i,j,k]);if(n){v+=w*n[0];h+=w}})));return{v:v/t*NUDGE,h:h/t*NUDGE}})()}
 function odds(){
   const s=g().strips,tot=s.map(r=>r.reduce((a,x)=>a+x[1],0)),all=tot.reduce((a,b)=>a*b);let paid=0,hits=0,jacks=0;
   for(const[a,p]of s[0])for(const[b,q]of s[1])for(const[c,r]of s[2]){const[x,k]=g().pay([a,b,c]);if(x){const w=p*q*r;hits+=w;paid+=w*prize(x,k);if(k===g().jack)jacks+=w}}
-  const ret=paid/all/stake()*100;
-  $('n1').textContent=ret.toFixed(1)+'%';$('n2').textContent='1 in '+(all/hits).toFixed(1);$('n3').textContent='1 in '+Math.round(all/jacks).toLocaleString('en-US');
-  $('t1').textContent=`For every $100 worth of tokens, this machine pays about $${ret.toFixed(0)} over the long run${S.m!=='wd'?'.':S.bet===3?', at the jackpot showing now.':' at this bet, which can\'t win the progressive.'}`;
-  $('t3').textContent=`The odds of the jackpot on any pull, no matter what came before it.`}
+  const extra=nudged(),ret=(paid/all/stake()+extra.v)*100;
+  $('n1').textContent=ret.toFixed(1)+'%';$('n2').textContent='1 in '+(1/(hits/all+extra.h)).toFixed(1);$('n3').textContent='1 in '+Math.round(all/jacks).toLocaleString('en-US');
+  $('t1').textContent=`For every $100 worth of tokens, this machine pays about $${ret.toFixed(0)} over the long run if you spot the best nudge every time${S.m!=='wd'?'.':S.bet===3?', at the jackpot showing now.':' at this bet, which can\'t win the progressive.'}${ret>100?' No real casino would offer nudges this kind.':''}`;
+  $('t3').textContent=`The odds of the jackpot landing by itself on any pull, no matter what came before.`}
 function strips(){$('strips').innerHTML=g().strips.map(s=>`<div>${s.map(([x,w])=>`<div class="${g().hot.includes(x)?'j':''}">${use(x)}${S.m==='wd'?w:''}</div>`).join('')}</div>`).join('');$('stripnote').textContent=g().strip}
 function tally(){const s=stat();$('tally').innerHTML=[['Pulls',s.n.toLocaleString('en-US')],['Tokens used',(s.in/g().coin).toLocaleString('en-US')],['Won',cash(s.out)],['Biggest win',cash(s.best)],['Return so far',s.in?(s.out/s.in*100).toFixed(0)+'%':'No pulls yet']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}
 function lock(){for(const b of document.querySelectorAll('#tabs button,#bets button,#rig'))b.disabled=busy;$('pull').setAttribute('aria-disabled',busy&&!auto);$('pull').textContent=busy?'Spinning':'Pull';tokens()}
 function setAuto(v){auto=v;clearTimeout(timer);$('auto').setAttribute('aria-pressed',v);$('auto').textContent=v?'Stop auto':'Auto play'}
 function setRig(v){rig=v;$('rig').setAttribute('aria-pressed',v);$('rig').textContent=v?'Rigged. Pull!':'Rig a jackpot'}
-function setBet(b){S.bet=b;for(const x of $('bets').children)x.setAttribute('aria-pressed',+x.dataset.b===b);rows();odds();meters();save()}
+function setBet(b){endOffer();S.bet=b;for(const x of $('bets').children)x.setAttribute('aria-pressed',+x.dataset.b===b);rows();odds();meters();save()}
 function setMute(v){S.mute=v;$('mute').setAttribute('aria-pressed',!v);save()}
 function show(m){S.m=m;document.documentElement.dataset.m=m;for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.m===m);
   setAuto(false);setRig(false);pos=[0,0,0];winShown=0;$('art').innerHTML=ART[m]();drawArm(ang=0);buildReels();$('tray').textContent='';$('cab').className='';setBet(S.bet);strips();tally();
@@ -553,7 +689,10 @@ $('add').onclick=()=>{audio();if(!busy&&S.tok<FULL){setAuto(false);ask()}};
 $('mute').onclick=()=>{setMute(!S.mute);if(ac)S.mute?ac.suspend():ac.resume()};
 const collect=()=>{$('big').hidden=true;cancelAnimationFrame(rainId);$('fx').width=0;$('cab').className='';$('pull').focus({preventScroll:true})};
 $('bigb').onclick=collect;
-addEventListener('keydown',e=>{if(!$('quiz').hidden){if(e.key==='Escape')shut();
+addEventListener('keydown',e=>{if(!$('rush').hidden){
+    if(R){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){R.dir=e.key==='ArrowLeft'?-1:1}else if(e.key==='Escape')R.t=0;e.preventDefault()}
+    else if(e.key==='Escape')shutRush();else if(e.key==='Tab'){const f=[...$('rmenu').querySelectorAll('button')];e.preventDefault();f[mod(f.indexOf(document.activeElement)+(e.shiftKey?-1:1),f.length)].focus()}return}
+  if(!$('quiz').hidden){if(e.key==='Escape')shut();
     if(e.key==='Tab'){const f=[$('ans'),$('qok'),$('qx')],i=f.indexOf(document.activeElement);e.preventDefault();f[mod(i+(e.shiftKey?-1:1),3)].focus()}return}
   if(!$('big').hidden){if(e.key==='Escape')collect();if(e.key==='Tab')e.preventDefault();return}
   if(e.code==='Space'&&!e.target.closest('button,a,.scroll')){e.preventDefault();if(!e.repeat)spin()}});
@@ -561,14 +700,15 @@ addEventListener('keydown',e=>{if(!$('quiz').hidden){if(e.key==='Escape')shut();
 setInterval(()=>{if(document.hidden||S.m!=='wd'||frozen)return;S.jp+=1+Math.random()*6;meters()},220);
 setInterval(()=>{if(!document.hidden)save()},10000);
 // Another tab played: take over its tokens and winnings instead of overwriting them.
-addEventListener('storage',e=>{if(e.key!=='bandits'||busy||!e.newValue)return;try{const{cash,tok,due,jp,st}=JSON.parse(e.newValue);Object.assign(S,{cash,tok,due,jp,st});shown=cash;tokens();meters();tally()}catch{}});
+addEventListener('storage',e=>{if(e.key!=='bandits'||busy||R||!e.newValue)return;try{const{m,bet,mute,...o}=JSON.parse(e.newValue);Object.assign(S,o);shown=S.cash;tokens();meters();tally();orders()}catch{}});
 const sizer=new ResizeObserver(()=>{cell=reels[0].parentNode.clientHeight*.4;reels.forEach((_,i)=>place(i))});sizer.observe($('cab'));
 
 const start=d=>{let old;try{old=JSON.parse(localStorage.getItem('bandits'))}catch{}Object.assign(S,old,d?.S);const v=d?.S?.v??old?.v;
   if((old||d?.S)&&v!==3){if(v!==2)S.m='mt'; // v2 added Meatball Night: show it once to returning players
     S.bet=1;S.v=3} // v3 swapped the $100 float for tokens
-  S.cash=Object.values(S.st).reduce((a,x)=>a+x.out,0); // the total is what the tallies say was won, so old saves count too
+  S.cash=Object.values(S.st).reduce((a,x)=>a+x.out,S.fun); // the total is what the tallies say was won, so old saves count too
   if(!M[S.m])S.m='mt';
+  S.ord=S.ord.filter(x=>order(x.id));deal();orders();
   shown=S.cash;cell=reels[0].parentNode.clientHeight*.4;setMute(S.mute);show(S.m);refill();tokens()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
 hot?.ready?hot.ready(start):start(hot?.data??{});

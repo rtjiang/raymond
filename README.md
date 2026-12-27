@@ -4,7 +4,7 @@ A slot machine website, just for fun. Everything in it is free and pretend.
 
 Open `index.html` in a browser. There is nothing to install or build.
 
-| Machine | Modelled on | Token worth | Jackpot | Long-run return |
+| Machine | Modelled on | Token worth | Jackpot | Long-run return, before nudges |
 | --- | --- | --- | --- | --- |
 | Meatball Night | Three cartoon friends at a meatball dinner | $1 | $300 | about 91% |
 | Liberty Bell | Charles Fey's machine, about 1899, with his pay card | 5¢ | 50¢ | about 60% |
@@ -14,6 +14,11 @@ Open `index.html` in a browser. There is nothing to install or build.
 Each pull costs a token. You get 10, and a free set lands 5 minutes after you spend the first.
 To refill sooner, solve a random logic puzzle (`PUZZLES`).
 Total winnings add up across all machines and climb through ranks (`RANKS`). Rigged wins don't count.
+
+- **Nudges** (`NUDGE`): when a losing pull is one stop from a win, you often get to move one reel and find it.
+- **Orders** (`ORDERS`): three goals at a time, paid in tokens.
+- **Dinner rush** (`HEAT`, `FOOD`): pulls charge up a 20-second catching game with a best score for each friend.
+
 Tokens and winnings are kept in the browser (`FULL` and `EVERY` in `index.html` set the amounts).
 
 Pull the lever by dragging or clicking it, use the Pull button, or press Space.
