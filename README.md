@@ -1,15 +1,20 @@
 # One-armed bandits
 
-A slot machine website, just for fun. Play money only.
+A slot machine website, just for fun. Everything in it is free and pretend.
 
 Open `index.html` in a browser. There is nothing to install or build.
 
-| Machine | Modelled on | Coin | Jackpot | Long-run return |
+| Machine | Modelled on | Token worth | Jackpot | Long-run return |
 | --- | --- | --- | --- | --- |
 | Meatball Night | Three cartoon friends at a meatball dinner | $1 | $300 | about 91% |
 | Liberty Bell | Charles Fey's machine, about 1899, with his pay card | 5¢ | 50¢ | about 60% |
 | Fruit machine | Mechanical fruit machines of the 1930s | 25¢ | $50 | about 90% |
-| Double Wild | 1980s dollar machines with weighted reels | $1 to $3 | Progressive, from $10,000 | about 97%, rising with the jackpot |
+| Double Wild | 1980s dollar machines with weighted reels | $1, bet 1 to 3 | Progressive, from $10,000 | about 97%, rising with the jackpot |
+
+Each pull costs a token. You get 10, and a free set lands 5 minutes after you spend the first.
+To refill sooner, solve a random logic puzzle (`PUZZLES`).
+Total winnings add up across all machines and climb through ranks (`RANKS`). Rigged wins don't count.
+Tokens and winnings are kept in the browser (`FULL` and `EVERY` in `index.html` set the amounts).
 
 Pull the lever by dragging or clicking it, use the Pull button, or press Space.
 The machines are defined in the `M` object in `index.html`: reel strips, weights and pay rules.
